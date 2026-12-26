@@ -34,12 +34,12 @@ button:disabled{opacity:.45;cursor:default}
 #colores button[aria-checked=true]{border-color:var(--seri)}
 .teclas{margin:20px 0 0;color:var(--gris);font-size:15px;line-height:1.9}
 kbd{font:inherit;color:var(--seri);border:1px solid var(--linea);padding:1px 6px;margin-right:2px}
-.circuitos{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-bottom:20px;clear:both}
+.circuitos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px;clear:both}
 .circuitos button{display:flex;flex-direction:column;background:var(--noche);color:var(--seri);border-color:var(--linea);padding:10px;text-align:left;line-height:1.25;font-weight:400}
 .circuitos button[aria-pressed=true]{border-color:var(--cobre);background:#e2b264;box-shadow:0 0 0 2px var(--cobre)}
 .circuitos button:disabled{opacity:1}.circuitos button:disabled:not([aria-pressed=true]){opacity:.35}
 .circuitos canvas{width:100%;display:block;margin-bottom:8px}.circuitos b{display:block;font-size:18px}.circuitos small{display:block;color:var(--gris);font-size:15px}
-.circuitos.mini{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}.mini button{padding:7px}.mini b{font-size:15px}
+.circuitos.mini{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}.mini button{padding:7px}.mini b{font-size:15px}
 .fila{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-bottom:18px}.fila label{margin:0}
 .check{display:flex;gap:9px;align-items:center}
 .dos{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:32px;clear:both;margin-bottom:8px}
@@ -50,9 +50,9 @@ kbd{font:inherit;color:var(--seri);border:1px solid var(--linea);padding:1px 6px
 .pt{width:15px;height:15px;flex:none;display:inline-block}.gr{color:var(--gris)}
 #lsalas{margin-bottom:22px}
 #urls b{color:var(--cobre);font-size:24px;user-select:all}
-#res table{border-collapse:collapse;width:100%;margin-bottom:24px;font-variant-numeric:tabular-nums}
+#res table,#tRec{border-collapse:collapse;width:100%;margin-bottom:24px;font-variant-numeric:tabular-nums}
 #res{overflow-x:auto}#res caption{text-align:left;font-size:20px;font-weight:700;margin-bottom:6px}
-#res th{text-align:left;color:var(--gris);font-weight:400}#res td,#res th{padding:5px 14px 5px 0;border-bottom:1px solid var(--linea);white-space:nowrap}
+#res th,#tRec th{text-align:left;color:var(--gris);font-weight:400}#res td,#res th,#tRec th{padding:5px 14px 5px 0;border-bottom:1px solid var(--linea);white-space:nowrap}
 #res tr.yo td{color:var(--cobre)}
 #hud{position:fixed;inset:0;pointer-events:none;font-variant-numeric:tabular-nums}
 #hud button{pointer-events:auto}
@@ -67,11 +67,19 @@ kbd{font:inherit;color:var(--seri);border:1px solid var(--linea);padding:1px 6px
 #mapa{position:absolute;border:2px solid var(--seri);border-radius:10px 4px 12px 5px;right:16px;bottom:16px;background:#e3d3aaeb}
 #tactil{display:none;position:absolute;left:14px;right:14px;bottom:14px;justify-content:space-between}
 #tactil div{display:flex;gap:10px}#tactil button{width:68px;height:68px;font-size:26px;padding:0;background:#e3d3aad0;color:var(--seri);border-color:var(--linea);touch-action:none;user-select:none}
-@media(pointer:coarse){#tactil{display:flex}#mapa{bottom:96px;transform:scale(.7);transform-origin:right bottom}}
+@media(pointer:coarse){#tactil{display:flex}#mapa{top:66px;bottom:auto;transform:scale(.62);transform-origin:right top}}
 #aviso{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--seri);color:#f0e4c3;padding:12px 20px;font-weight:700;max-width:90vw}
 @media(max-width:760px){.dos{grid-template-columns:1fr}.panel{padding:22px}.circuitos,.circuitos.mini{grid-template-columns:1fr 1fr}#hIzq{padding:8px 11px;min-width:150px;font-size:14px}#hIzq .g{font-size:24px}#hCen{font-size:30px}}
 .pt{border:1.5px solid var(--seri);border-radius:50%}#colores button{border:2px solid var(--seri);border-radius:50%}#colores button[aria-checked=true]{border-color:var(--seri);box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--cobre)}.circuitos button,.circuitos button:hover{color:var(--seri)}.circuitos button{border-radius:10px 4px 12px 5px}
 #zonaDirecta{grid-template-columns:1fr 1fr}#zonaDirecta input{width:100%}#zonaDirecta p{margin-top:14px;font-size:15px}#codigo{font-size:34px!important;letter-spacing:.18em;text-align:center}#urls .cod{font-size:38px;letter-spacing:.14em}#urls small{display:block}@media(max-width:760px){#zonaDirecta{grid-template-columns:1fr}}
+#tactil{align-items:flex-end;pointer-events:none}#tactil button{width:78px;height:78px}#tactil .col{flex-direction:column}#tactil .res{width:52px;height:52px;font-size:20px;font-weight:700}#tactil .puls{background:#edb350}html{touch-action:manipulation}
+.circuitos button{position:relative}.orden{position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:var(--cobre);color:#fbf0d2;border:2px solid var(--seri);font-weight:700;display:grid;place-items:center;line-height:1}.circuitos .hecho{opacity:.6!important}
+.modos{gap:8px 10px;margin-bottom:10px}.modos h3{margin:0 8px 0 0}.modos button{padding:4px 14px}.modos button[aria-pressed=true]{background:#e2b264;border-color:var(--cobre)}
+.gana{font-size:30px;font-weight:700;color:var(--cobre)}.tabla{overflow-x:auto}summary{cursor:pointer;font-weight:700;margin:8px 0 14px}#fGh input:not([type=checkbox]){width:min(460px,100%);display:block;margin-bottom:12px}#fGh .check{margin-bottom:14px}.cod{color:var(--cobre);font-size:28px;letter-spacing:.12em}#relTxt{font-size:21px}
+@media(max-height:480px){#hIzq{padding:5px 9px;min-width:130px;font-size:12px;line-height:1.25}#hIzq .g{font-size:20px}#hIzq hr{margin:3px 0}#hCen{font-size:28px}#hCen .num{font-size:90px}#tactil button{width:68px;height:68px}#tactil .res{width:46px;height:46px}.pantalla{padding:10px}.panel{padding:16px 20px}}
+@media(max-width:760px) and (min-height:481px){.circuitos,.circuitos.mini{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){#hDer button{font-size:12px;padding:5px 8px}#hIzq{min-width:0;font-size:12px}#mapa{top:50px}}
+@media(max-width:480px){#hCen{top:27%;padding:0 12px}}
 </style>
 </head>
 <body>
@@ -87,6 +95,7 @@ kbd{font:inherit;color:var(--seri);border:1px solid var(--linea);padding:1px 6px
     <div id="colores" role="radiogroup" aria-labelledby="rotColor"></div>
     <button class="grande" id="bEntreno">Entrenamiento</button>
     <button class="grande sec" id="bMulti">Multijugador en red</button>
+    <button class="grande sec" id="bRecords">Récords</button>
     <p class="teclas"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> o <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> para conducir. <kbd>R</kbd> te devuelve a la pista.</p>
   </div>
 </section>
@@ -135,7 +144,7 @@ kbd{font:inherit;color:var(--seri);border:1px solid var(--linea);padding:1px 6px
         <label class="check"><input type="checkbox" id="oMirar"> Solo mirar (ideal para el proyector)</label>
       </div>
       <div id="ajustes">
-        <h3>Carrera</h3>
+        <div class="fila modos"><h3>Carrera</h3><button id="mSuelta" class="sec">Suelta</button><button id="mTorneo" class="sec">Torneo</button><span id="ayTorneo" class="gr"></span></div>
         <div class="circuitos mini" id="cmCirc"></div>
         <p id="record"></p>
         <div class="fila">
@@ -145,7 +154,35 @@ kbd{font:inherit;color:var(--seri);border:1px solid var(--linea);padding:1px 6px
         </div>
       </div>
     </div>
-    <div class="fila"><button class="grande" id="bEmpezar">Empezar carrera</button><button id="bCeros" class="sec">Poner puntos a cero</button><span id="esperaJefe"></span></div>
+    <div class="fila"><button class="grande" id="bEmpezar">Empezar carrera</button><button id="bCeros" class="sec">Poner puntos a cero</button><button id="bCancelar" class="sec">Cancelar torneo</button><span id="esperaJefe"></span></div>
+  </div>
+</section>
+
+<section id="records" class="pantalla oculto">
+  <div class="panel ancho">
+    <button class="volver" data-ir="menu">Volver</button>
+    <h2>Récords</h2>
+    <p class="gr">Mejores vueltas en carreras en red.</p>
+    <div class="tabla"><table id="tRec"></table></div>
+    <details id="zonaGh"><summary>Guardar los récords en GitHub (solo el profesor)</summary>
+      <p id="ghPend"></p>
+      <form id="fGh" autocomplete="off">
+        <label for="ghRepo">Repositorio (usuario/nombre)</label><input id="ghRepo" spellcheck="false">
+        <label for="ghClave">Clave de acceso de GitHub</label><input id="ghClave" type="password" autocomplete="off">
+        <label class="check"><input type="checkbox" id="ghRec"> Recordar la clave en este navegador (no lo marques en un equipo compartido)</label>
+        <div class="fila"><button>Guardar clave y publicar</button><button type="button" class="sec" id="ghBorra">Olvidar la clave</button><button type="button" class="sec" id="ghBaja">Descargar records.json</button></div>
+        <p id="ghEst" role="status"></p>
+      </form>
+    </details>
+  </div>
+</section>
+
+<section id="relevo" class="pantalla oculto">
+  <div class="panel ancho">
+    <h2>Se ha ido el anfitrión</h2>
+    <p>Sala <b id="relCod" class="cod"></b>. Los puntos y el torneo se conservan; si había una carrera a medias, se repite.</p>
+    <p id="relTxt" role="status"></p>
+    <div class="fila"><button class="grande" id="relSi">Sí, sigo yo</button><button class="grande sec" id="relNo">No, que siga otro</button><button class="sec" id="relSalir">Salir</button></div>
   </div>
 </section>
 
@@ -154,7 +191,7 @@ kbd{font:inherit;color:var(--seri);border:1px solid var(--linea);padding:1px 6px
   <div id="hCen" role="status"></div>
   <div id="hDer"><button id="bSon" class="sec">Sonido: no</button><button id="bPausa" class="sec">Menú</button></div>
   <canvas id="mapa" width="220" height="150" aria-hidden="true"></canvas>
-  <div id="tactil"><div><button data-k="1" aria-label="Izquierda">◀</button><button data-k="2" aria-label="Derecha">▶</button></div><div><button data-k="16" aria-label="Volver a la pista">R</button><button data-k="8" aria-label="Frenar">▼</button><button data-k="4" aria-label="Acelerar">▲</button></div></div>
+  <div id="tactil"><div class="col"><button data-k="4" aria-label="Acelerar">▲</button><button data-k="8" aria-label="Frenar">▼</button></div><button class="res" data-k="16" aria-label="Volver a la pista">R</button><div><button data-k="1" aria-label="Izquierda">◀</button><button data-k="2" aria-label="Derecha">▶</button></div></div>
 </div>
 
 <section id="pausa" class="pantalla centro oculto">
@@ -175,6 +212,7 @@ kbd{font:inherit;color:var(--seri);border:1px solid var(--linea);padding:1px 6px
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
+  const FISICA = 3;     // súbelo si cambias la conducción o un trazado: los récords viejos dejan de valer
   const HZ = 60, DT = 1 / HZ, PASO = 10;            // PASO: píxeles entre muestras del trazado
   const E = { IZQ: 1, DER: 2, GAS: 4, FRENO: 8, RESCATE: 16 };
 
@@ -214,7 +252,16 @@ kbd{font:inherit;color:var(--seri);border:1px solid var(--linea);padding:1px 6px
       turbo: [{ s: .735, o: 0 }], pasta: [{ s: .29, o: 28 }, { s: .93, o: -28 }] },
     { id: 'disco', nombre: 'Disco Duro', nivel: 'Medio', ancho: 150, r: 210, tam: [2400, 1500], color: '#a3324a', semilla: 59,
       v: [[250,250],[2150,250],[2150,1250],[1250,1250],[1250,900],[1750,900],[1750,600],[700,600],[700,1250],[250,1250]],
-      turbo: [{ s: .05, o: 34 }, { s: .67, o: 0 }], pasta: [{ s: .2, o: 0 }] }
+      turbo: [{ s: .05, o: 34 }, { s: .67, o: 0 }], pasta: [{ s: .2, o: 0 }] },
+    { id: 'ram', nombre: 'Memoria RAM', nivel: 'Medio', ancho: 150, r: 190, tam: [3000, 1300], color: '#2f6f6a', semilla: 67,
+      v: [[250,250],[2750,250],[2750,1050],[2350,1050],[2350,620],[1950,620],[1950,1050],[1150,1050],[1150,620],[750,620],[750,1050],[250,1050]],
+      turbo: [{ s: .06, o: -30 }, { s: .585, o: 30 }], pasta: [{ s: .35, o: 0 }] },
+    { id: 'red', nombre: 'Tarjeta de Red', nivel: 'Difícil', ancho: 140, r: 170, tam: [2700, 1700], color: '#4d6b8a', semilla: 73,
+      v: [[250,250],[1000,250],[1350,600],[1700,250],[2450,250],[2450,650],[2050,1050],[2450,1450],[1650,1450],[1300,1100],[950,1450],[250,1450],[250,1050],[500,850],[250,650]],
+      turbo: [{ s: .535, o: 0 }], pasta: [{ s: .2, o: -30 }, { s: .71, o: 30 }] },
+    { id: 'ventilador', nombre: 'Ventilador', nivel: 'Rápido', ancho: 164, r: 250, tam: [2500, 1700], color: '#7a7a3a', semilla: 83,
+      v: [[700,220],[1800,220],[2280,700],[2280,1100],[1900,1480],[1550,1480],[1550,1000],[1250,700],[950,1000],[950,1480],[600,1480],[220,1100],[220,700]],
+      turbo: [{ s: .05, o: 35 }], pasta: [{ s: .27, o: 30 }] }
   ];
 
   function azar(sem) { return function () { sem = (sem + 0x6D2B79F5) | 0; let t = Math.imul(sem ^ (sem >>> 15), 1 | sem); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -422,7 +469,7 @@ kbd{font:inherit;color:var(--seri);border:1px solid var(--linea);padding:1px 6px
   const empaquetar = c => CAMPOS.map(k => Math.round(c[k] * 1000) / 1000);
   const desempaquetar = (c, a) => { CAMPOS.forEach((k, i) => { c[k] = a[i]; }); return c; };
 
-  return { HZ, DT, E, F, CIRCUITOS, pista, nuevoCoche, colocar, parrilla, paso, piloto, referencia, orden, empaquetar, desempaquetar, azar, mod, cerca };
+  return { FISICA, HZ, DT, E, F, CIRCUITOS, pista, nuevoCoche, colocar, parrilla, paso, piloto, referencia, orden, empaquetar, desempaquetar, azar, mod, cerca };
 });
 </script><script id="srcNucleo" type="text/plain">/* Pista Impresa - salas y carreras. Es "el servidor" de verdad, sin nada de red:
    lo ejecuta Node (servidor.js) o un hilo del navegador del anfitrión (hilo.js). */
@@ -439,14 +486,14 @@ const BOTS = ['Resistor', 'Diodo', 'Bobina', 'Triac', 'Zener', 'Fusible', 'Relé
 
 return function crear(op) {
 /* ---------- Jugadores y salas ---------- */
-const clientes = new Map(), salas = new Map(), records = {};
+const clientes = new Map(), salas = new Map(), records = Object.assign({}, op.records), directo = op.maxSalas === 1;
 let sigId = 1, sigSala = 1;
 const texto = (t, n, defecto) => (typeof t === 'string' ? t.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]/g, '').trim().slice(0, n) : '') || defecto;
 const entero = (v, a, b, d) => Number.isFinite(v) ? Math.max(a, Math.min(b, Math.round(v))) : d;
 
 /* env(texto, esFoto): cómo se le envía algo a este jugador. Lo pone quien conecta: WebSocket, WebRTC... */
 function nuevoCliente(env) {
-  const c = { id: sigId++, env, nombre: 'Piloto', color: 0, sala: null, mira: false, puntos: 0, cola: [], ack: 0, ultima: 0, vacio: 0, lleno: false, vivo: Date.now() };
+  const c = { id: sigId++, env, nombre: 'Piloto', color: 0, sala: null, mira: false, k: '', puntos: 0, cola: [], ack: 0, ultima: 0, vacio: 0, lleno: false, vivo: Date.now() };
   clientes.set(c.id, c); enviar(c, { t: 'hola', id: c.id, urls: op.urls ? op.urls() : [] }); return c;
 }
 const enviar = (c, o) => c.env(JSON.stringify(o), false);
@@ -455,23 +502,48 @@ function adios(c) { if (!clientes.delete(c.id)) return; salir(c); }
 const listaSalas = () => ({ t: 'salas', l: [...salas.values()].map(s => ({ id: s.id, n: s.nombre, p: s.pista, j: s.gente.length, f: s.fase })) });
 function avisarSalas() { const m = listaSalas(); for (const c of clientes.values()) if (!c.sala) enviar(c, m); }
 function estadoSala(s) {
-  return { t: 'sala', id: s.id, n: s.nombre, jefe: s.jefe, pista: s.pista, vueltas: s.vueltas, choques: s.choques, bots: s.bots, fase: s.fase, record: records[s.pista] || null,
-    g: s.gente.map(c => ({ id: c.id, n: c.nombre, c: c.color, m: c.mira, p: c.puntos })) };
+  return { t: 'sala', id: s.id, n: s.nombre, jefe: s.jefe, pista: s.pista, vueltas: s.vueltas, choques: s.choques, bots: s.bots, fase: s.fase, record: records[s.pista] || null, modo: s.modo, sel: s.sel, torneo: s.torneo, pb: s.pb, records: directo ? records : undefined,
+    g: s.gente.map(c => ({ id: c.id, n: c.nombre, c: c.color, m: c.mira, p: c.puntos, k: directo ? c.k : undefined })) };
 }
 const atodos = (s, o) => { for (const c of s.gente) enviar(c, o); };
 function avisar(s) { atodos(s, estadoSala(s)); avisarSalas(); }
 
 function entrar(c, s) {
-  salir(c); c.sala = s; c.puntos = 0; c.mira = false; s.gente.push(c);
+  salir(c); c.sala = s; c.puntos = s.previo.get(c.k) || 0;      // quien vuelve recupera sus puntos
+  c.mira = false; s.gente.push(c);
   avisar(s); if (s.fase === 'carrera') enviar(c, s.anuncio);
 }
 function salir(c) {
   const s = c.sala; if (!s) return; c.sala = null;
+  if (c.k) s.previo.set(c.k, c.puntos);
   s.gente = s.gente.filter(g => g !== c);
   if (s.m) s.m.coches = s.m.coches.filter(k => k.id !== c.id);
   if (!s.gente.length) { salas.delete(s.id); return avisarSalas(); }
   if (s.jefe === c.id) s.jefe = s.gente[0].id;
   avisar(s);
+}
+
+const circuitos = l => Array.isArray(l) ? [...new Set(l)].filter(i => M.CIRCUITOS.some(k => k.id === i)) : [];
+const enTorneo = s => !!s.torneo && !s.torneo.fin;
+function ajustar(s, m) {
+  s.vueltas = entero(m.vueltas, 1, 30, s.vueltas); if (typeof m.choques === 'boolean') s.choques = m.choques;
+  if (enTorneo(s)) return;                       // a mitad de torneo no se cambian los circuitos ni los rivales
+  if (circuitos([m.pista]).length) s.pista = m.pista;
+  s.bots = entero(m.bots, 0, 15, s.bots);
+  if (m.modo === 'suelta' || m.modo === 'torneo') s.modo = m.modo;
+  if (m.sel) s.sel = circuitos(m.sel);
+}
+/* Relevo: otro navegador continúa la sala con los puntos y el torneo que llevaban */
+function heredar(s, v) {
+  ajustar(s, v); const t = v.torneo, l = t && circuitos(t.l);
+  if (l && l.length > 1) s.torneo = { l, i: entero(t.i, 0, l.length, 0), fin: !!t.fin };
+  for (const g of Array.isArray(v.g) ? v.g : []) if (g.k) s.previo.set(g.k, entero(g.p, 0, 1e5, 0));
+  for (const k in v.pb || {}) s.pb[k] = entero(v.pb[k], 0, 1e5, 0);
+}
+function clasificacion(s) {
+  const l = s.gente.filter(g => !g.mira || g.puntos).map(g => ({ id: g.id, n: g.nombre, c: g.color, p: g.puntos }));
+  if (s.anuncio) for (const k of s.anuncio.meta) if (k.b) l.push({ id: k.id, n: k.n, c: k.c, p: s.pb[k.id] || 0 });
+  return l.sort((a, b) => b.p - a.p);
 }
 
 function recibir(c, m) {
@@ -484,10 +556,11 @@ function recibir(c, m) {
       return;
     }
     case 'p': return enviar(c, { t: 'p' });       // latido
-    case 'yo': c.nombre = texto(m.n, 14, 'Piloto ' + c.id); c.color = entero(m.c, 0, COLORES - 1, 0); if (s) avisar(s); else enviar(c, listaSalas()); return;
+    case 'yo': c.nombre = texto(m.n, 14, 'Piloto ' + c.id); c.color = entero(m.c, 0, COLORES - 1, 0); c.k = texto(m.k, 24, ''); if (s) avisar(s); else enviar(c, listaSalas()); return;
     case 'crear': {
       if (salas.size >= (op.maxSalas || MAX_SALAS)) return enviar(c, { t: 'error', x: 'Hay demasiadas salas abiertas. Entra en una de ellas.' });
-      const n = { id: sigSala++, nombre: texto(m.n, 24, 'Sala de ' + c.nombre), jefe: c.id, pista: 'placa', vueltas: 5, choques: true, bots: 0, fase: 'sala', gente: [], m: null };
+      const n = { id: sigSala++, nombre: texto(m.n, 24, 'Sala de ' + c.nombre), jefe: c.id, pista: 'placa', vueltas: 5, choques: true, bots: 0, fase: 'sala', gente: [], m: null, modo: 'suelta', sel: [], torneo: null, pb: {}, previo: new Map() };
+      if (directo && m.previo) heredar(n, m.previo);
       salas.set(n.id, n); return entrar(c, n);
     }
     case 'entrar': { const d = salas.get(m.id); return d ? entrar(c, d) : enviar(c, listaSalas()); }
@@ -495,11 +568,10 @@ function recibir(c, m) {
     case 'mirar': if (s && s.fase === 'sala') { c.mira = !!m.v; avisar(s); } return;
     case 'ajustes':
       if (!jefe || s.fase !== 'sala') return;
-      if (M.CIRCUITOS.some(k => k.id === m.pista)) s.pista = m.pista;
-      s.vueltas = entero(m.vueltas, 1, 30, s.vueltas); s.bots = entero(m.bots, 0, 15, s.bots);
-      if (typeof m.choques === 'boolean') s.choques = m.choques;
+      ajustar(s, m);
       return avisar(s);
-    case 'ceros': if (jefe) { s.gente.forEach(g => { g.puntos = 0; }); avisar(s); } return;
+    case 'ceros': if (jefe && !enTorneo(s)) { ceros(s); avisar(s); } return;
+    case 'cancelar': if (jefe && s.fase === 'sala') { s.torneo = null; avisar(s); } return;
     case 'fuera': { const g = jefe && s.gente.find(k => k.id === m.id && k !== c); if (g) { salir(g); enviar(g, { t: 'error', x: 'El anfitrión te ha sacado de la sala.', salas: 1 }); enviar(g, listaSalas()); } return; }
     case 'empezar': if (jefe && s.fase === 'sala') empezar(s, c); return;
     case 'acabar': if (jefe && s.fase === 'carrera') terminar(s, true); return;
@@ -507,10 +579,15 @@ function recibir(c, m) {
 }
 
 /* ---------- Carreras ---------- */
+const ceros = s => { s.gente.forEach(g => { g.puntos = 0; }); s.previo.clear(); s.pb = {}; };
 function empezar(s, c) {
   const pilotos = s.gente.filter(g => !g.mira).slice(0, MAX_COCHES);
   const nb = Math.min(s.bots, MAX_COCHES - pilotos.length);
   if (!pilotos.length && !nb) return enviar(c, { t: 'error', x: 'No hay nadie en la parrilla: añade bots o deja de ser espectador.' });
+  if (s.modo === 'torneo') {
+    if (!enTorneo(s)) { if (s.sel.length < 2) return enviar(c, { t: 'error', x: 'Elige al menos dos circuitos para el torneo.' }); s.torneo = { l: s.sel.slice(), i: 0, fin: false }; ceros(s); }
+    s.pista = s.torneo.l[s.torneo.i];
+  }
   // Salen delante los que llevan menos puntos; a igualdad, por sorteo
   const orden = pilotos.map(g => [g, g.puntos + Math.random() * .9]).sort((a, b) => a[1] - b[1]).map(k => k[0]);
   const p = M.pista(s.pista), coches = [], meta = [];
@@ -521,7 +598,7 @@ function empezar(s, c) {
   coches.reverse(); M.parrilla(p, coches);
   s.m = { pista: p, coches, tick: -4 * M.HZ, choques: s.choques, vueltas: s.vueltas };
   s.fase = 'carrera'; s.tope = 0; s.limite = Math.max(180, M.referencia(p) * s.vueltas * 4) * M.HZ; s.puntuados = new Set();
-  s.anuncio = { t: 'carrera', pista: s.pista, vueltas: s.vueltas, choques: s.choques, meta };
+  s.anuncio = { t: 'carrera', pista: s.pista, vueltas: s.vueltas, choques: s.choques, meta, tor: s.modo === 'torneo' ? [s.torneo.i + 1, s.torneo.l.length] : null };
   avisar(s); atodos(s, s.anuncio);
 }
 function teclas(s, c) {
@@ -538,7 +615,7 @@ function tic(s) {
   if (m.tick < 0) m.tick++;
   else {
     M.paso(m, c => teclas(s, c));
-    for (const c of m.coches) if (c.id > 0 && c.mejor && (!records[s.pista] || c.mejor < records[s.pista].t)) records[s.pista] = { t: c.mejor, n: clientes.get(c.id).nombre };
+    for (const c of m.coches) if (c.id > 0 && c.mejor && (!records[s.pista] || c.mejor < records[s.pista].t)) { records[s.pista] = { t: Math.round(c.mejor * 1000) / 1000, n: clientes.get(c.id).nombre, f: new Date().toISOString().slice(0, 10) }; if (op.alRecord) op.alRecord(s.pista, records[s.pista]); }
     if (!s.tope && m.coches.some(c => c.fin)) s.tope = m.tick + ESPERA_FINAL * M.HZ;
     const humanos = m.coches.filter(c => c.id > 0), espera = humanos.length ? humanos : m.coches;
     if (!m.coches.length || espera.every(c => c.fin) || (s.tope && m.tick > s.tope) || m.tick > s.limite) {
@@ -554,11 +631,12 @@ function tic(s) {
 function terminar(s, anulada) {
   const m = s.m, orden = m.coches.slice().sort(M.orden), nombre = new Map(s.anuncio.meta.map(k => [k.id, k]));
   const r = orden.map((c, i) => {
-    const pts = !anulada && c.fin ? PUNTOS[i] || 0 : 0, g = clientes.get(c.id); if (g && g.sala === s) g.puntos += pts;
+    const pts = !anulada && c.fin ? PUNTOS[i] || 0 : 0, g = clientes.get(c.id); if (g && g.sala === s) g.puntos += pts; else if (c.id < 0) s.pb[c.id] = (s.pb[c.id] || 0) + pts;
     return { id: c.id, n: nombre.get(c.id).n, c: nombre.get(c.id).c, fin: c.fin, mejor: c.mejor, v: Math.max(0, c.v), pts };
   });
-  s.fase = 'sala'; s.m = null; s.cola = 0;
-  avisar(s); atodos(s, { t: 'fin', r, anulada: !!anulada });
+  s.fase = 'sala'; s.m = null; s.cola = 0; let tor = null;
+  if (s.modo === 'torneo' && s.torneo) { if (!anulada && ++s.torneo.i >= s.torneo.l.length) s.torneo.fin = true; tor = { i: s.torneo.i, n: s.torneo.l.length, fin: s.torneo.fin, clas: clasificacion(s) }; }
+  avisar(s); atodos(s, { t: 'fin', r, anulada: !!anulada, tor });
 }
 
 /* ---------- Reloj ---------- */
@@ -573,10 +651,11 @@ return { clientes, nuevoCliente, adios, recibir };
 </script><script id="srcHilo" type="text/plain">/* Hilo (Web Worker) que hace de servidor dentro del navegador del anfitrión.
    Mensajes de la página: { n, alta | baja | d }, donde n es el número de conexión y d el texto recibido. */
 if (!self.Nucleo) importScripts('motor.js', 'nucleo.js');
-const servidor = Nucleo({ maxSalas: 1 }), quien = new Map();
+let servidor = null; const quien = new Map();
 const baja = n => { const c = quien.get(n); if (c) { quien.delete(n); servidor.adios(c); } };
 onmessage = e => {
   const { n, d } = e.data;
+  if (!servidor) { servidor = Nucleo({ maxSalas: 1, records: e.data.records, alRecord: (id, r) => postMessage({ record: id, r }) }); return; }   // primer mensaje: récords conocidos
   if (e.data.alta) quien.set(n, servidor.nuevoCliente((t, foto) => postMessage({ n, d: t, foto })));
   else if (e.data.baja) baja(n);
   else { const c = quien.get(n); if (!c) return; c.vivo = Date.now(); let j; try { j = JSON.parse(d); } catch (x) { return; } if (j && typeof j === 'object') try { servidor.recibir(c, j); } catch (x) { console.error('Mensaje no válido:', x.message); } }
@@ -606,7 +685,7 @@ const punto = c => { const n = nodo('span', null, 'pt'); n.style.background = CO
 /* ================= Dibujo: tinta, aguada y óxido ================= */
 const FUENTE = '"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif', ESC = 1.25, TAU = Math.PI * 2;
 const TINTA = '#231c17', PAPEL = '#dccba2', AMBAR = '#ffb845', COBRE = '#b06a3a';
-const TINTE = { placa: '#6f7f5c', fuente: '#b0893f', bus: '#5f7480', grafica: '#76636a', disco: '#94503a' };   // pintura desconchada de cada circuito
+const TINTE = { placa: '#6f7f5c', fuente: '#b0893f', bus: '#5f7480', grafica: '#76636a', disco: '#94503a', ram: '#4f7a72', red: '#7d6a4e', ventilador: '#8a8048' };   // pintura desconchada de cada circuito
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function camino(p) { const c = new Path2D(); p.P.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); return c; }
 const lienzoN = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -846,10 +925,11 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => puls.delete(e.code));
 addEventListener('blur', () => { puls.clear(); toq.clear(); });
-document.querySelectorAll('#tactil button').forEach(b => {
-  b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); toq.set(e.pointerId, +b.dataset.k); e.preventDefault(); });
-  for (const t of ['pointerup', 'pointercancel']) b.addEventListener(t, e => toq.delete(e.pointerId));
-});
+const zt = $('tactil'), dedo = e => { const b = document.elementFromPoint(e.clientX, e.clientY), k = b && b.closest && b.closest('#tactil button'); if (k) toq.set(e.pointerId, +k.dataset.k); else toq.delete(e.pointerId); zt.querySelectorAll('button').forEach(q => q.classList.toggle('puls', [...toq.values()].includes(+q.dataset.k))); };
+zt.addEventListener('pointerdown', e => { if (e.target.releasePointerCapture && e.target.hasPointerCapture(e.pointerId)) e.target.releasePointerCapture(e.pointerId); dedo(e); e.preventDefault(); });
+addEventListener('pointermove', e => { if (toq.has(e.pointerId) || (e.pointerType === 'touch' && e.target.closest && e.target.closest('#tactil'))) dedo(e); });      // se puede deslizar el dedo entre botones
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => { if (toq.delete(e.pointerId)) zt.querySelectorAll('button').forEach(q => q.classList.toggle('puls', [...toq.values()].includes(+q.dataset.k))); });
+zt.addEventListener('contextmenu', e => e.preventDefault());
 function teclas() {
   let e = 0; for (const k of puls) e |= TEC[k]; for (const v of toq.values()) e |= v;
   const gp = navigator.getGamepads && [...navigator.getGamepads()].find(Boolean);
@@ -873,10 +953,11 @@ function sonar(c) { if (!au || !sonido) return; const v = c ? Math.hypot(c.vx, c
 function pitar(f, d) { if (!au || !sonido) return; const o = au.A.createOscillator(), g = au.A.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.value = .05; o.connect(g).connect(au.A.destination); o.start(); g.gain.setTargetAtTime(0, au.A.currentTime + d, .03); o.stop(au.A.currentTime + d + .2); }
 
 /* ================= Pantallas ================= */
-const PANT = ['menu', 'entreno', 'salas', 'sala', 'hud', 'pausa'];
+const PANT = ['menu', 'entreno', 'salas', 'sala', 'hud', 'pausa', 'records', 'relevo'];
 function ver(...q) { PANT.forEach(p => $(p).classList.toggle('oculto', !q.includes(p))); puls.clear(); toq.clear(); }
 let tAviso; function avisar(t) { $('aviso').textContent = t; $('aviso').classList.remove('oculto'); clearTimeout(tAviso); tAviso = setTimeout(() => $('aviso').classList.add('oculto'), 4500); }
 function pausar(v) { $('pausa').classList.toggle('oculto', !v); puls.clear(); toq.clear(); $('pAcabar').classList.toggle('oculto', !(modo === 'red' && red && red.sala && red.sala.jefe === red.id)); $('pReset').classList.toggle('oculto', modo !== 'entreno'); $('pSalir').textContent = modo === 'red' ? (red && red.anfitrion ? 'Cerrar la sala para todos' : 'Salir de la sala') : 'Elegir otro circuito'; if (v) $('pSeguir').focus(); else document.activeElement.blur(); }
+let CLAVE; try { CLAVE = sessionStorage.getItem('pi_k'); } catch (e) {} if (!CLAVE) { CLAVE = Array.from(crypto.getRandomValues(new Uint32Array(3)), v => v.toString(36)).join('').slice(0, 20); try { sessionStorage.setItem('pi_k', CLAVE); } catch (e) {} }   // para recuperar los puntos si hay que volver a entrar
 const perfil = leer('yo', { n: '', c: Math.floor(Math.random() * 8) });
 $('nombre').value = perfil.n; $('nombre').oninput = () => { perfil.n = $('nombre').value.trim(); guardar('yo', perfil); };
 COL.forEach((c, i) => { const b = nodo('button'); b.style.backgroundColor = c; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', NCOL[i]); b.onclick = () => { perfil.c = i; guardar('yo', perfil); marcaColor(); }; $('colores').append(b); });
@@ -897,7 +978,8 @@ function refrescaEntreno() {
   [...$('ceCirc').children].forEach(b => { const r = leer('mejor3_' + b.dataset.id, null), n = M.CIRCUITOS.find(k => k.id === b.dataset.id).nivel; b.querySelector('.niv').textContent = n + (r ? '. Tu récord: ' + seg(r.t) + (medalla(b.dataset.id, r.t) ? ' (' + medalla(b.dataset.id, r.t) + ')' : '') : ''); });
 }
 tarjetas($('ceCirc'), id => { elegida = id; guardar('pista', id); refrescaEntreno(); });
-tarjetas($('cmCirc'), id => enviar({ t: 'ajustes', pista: id }));
+tarjetas($('cmCirc'), id => { const s = red && red.sala; if (!s) return; if (s.modo !== 'torneo') return enviar({ t: 'ajustes', pista: id }); enviar({ t: 'ajustes', sel: s.sel.includes(id) ? s.sel.filter(k => k !== id) : s.sel.concat(id) }); });
+$('mSuelta').onclick = () => enviar({ t: 'ajustes', modo: 'suelta' }); $('mTorneo').onclick = () => enviar({ t: 'ajustes', modo: 'torneo' }); $('bCancelar').onclick = () => enviar({ t: 'cancelar' });
 document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => { if (red && red.directo) cerrarDirecto(); if (red) { red.adrede = true; red.ws.close(); red = null; } ver(b.dataset.ir); });
 $('bEntreno').onclick = () => { refrescaEntreno(); ver('entreno'); };
 $('bRodar').onclick = () => rodar(elegida);
@@ -948,10 +1030,61 @@ function dibFantasma(g, alfa) {
   dibCoche(g, a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] / 100 + dif(b[2] / 100, a[2] / 100) * f, '#f1e6c8', 0, .45);
 }
 
+/* ================= Récords compartidos (records.json) =================
+   Todos lo leen. Solo lo escribe quien tenga una clave de GitHub en su navegador; la clave nunca va en la página. */
+let RECS = {}; const RUTA = 'records.json';
+const mejorDe = (a, b) => !a ? b : !b ? a : b.t < a.t ? b : a;
+const sanos = o => { const r = {}; if (o && typeof o === 'object') for (const k of M.CIRCUITOS) { const v = o[k.id]; if (v && typeof v.t === 'number' && v.t > 3 && v.t < 999) r[k.id] = { t: v.t, n: String(v.n || '').slice(0, 14), f: String(v.f || '').slice(0, 10) }; } return r; };
+const mezcla = (a, b) => { const r = Object.assign({}, a); for (const k in b) r[k] = mejorDe(r[k], b[k]); return r; };
+const pendientes = () => sanos(leer('pend' + M.FISICA, {}));
+const todosRec = () => mezcla(RECS, pendientes());
+function anotaRecord(id, r) { guardar('pend' + M.FISICA, mezcla(pendientes(), sanos({ [id]: r }))); pintaRecords(); }
+async function leeRecords() { if (!/^http/.test(location.protocol)) return; try { const q = await fetch(RUTA + '?' + Date.now(), { cache: 'no-store' }); if (!q.ok) return; const j = await q.json(); if (j.fisica === M.FISICA) RECS = sanos(j.records); } catch (e) {} pintaRecords(); }
+const lineaRec = r => r ? `${seg(r.t)}, de ${r.n}` : 'sin marca';
+function pintaRecords() {
+  const t = $('tRec'), R = todosRec(); t.replaceChildren(); const h = nodo('tr'); ['Circuito', 'Récord', 'Piloto', 'Fecha'].forEach(x => h.append(nodo('th', x))); t.append(h);
+  for (const k of M.CIRCUITOS) { const r = R[k.id], f = nodo('tr'); [k.nombre, r ? seg(r.t) : '--', r ? r.n : '', r && r.f ? r.f.split('-').reverse().join('/') : ''].forEach(x => f.append(nodo('td', x))); t.append(f); }
+  const n = Object.keys(pendientes()).length; $('ghPend').textContent = n ? (n === 1 ? 'Hay 1 récord' : `Hay ${n} récords`) + ' en este navegador sin publicar.' : 'No hay récords pendientes de publicar.';
+}
+const gh = Object.assign({ repo: '', clave: '' }, leer('gh', {}));
+try { gh.clave = gh.clave || sessionStorage.getItem('pi_ghclave') || ''; } catch (e) {}
+if (!gh.repo && /\.github\.io$/.test(location.hostname)) { const u = location.hostname.split('.')[0], d = location.pathname.split('/')[1]; gh.repo = u + '/' + (d && !/\./.test(d) ? d : location.hostname); }
+const b64 = t => btoa(String.fromCharCode(...new TextEncoder().encode(t))), des64 = t => new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g, '')), c => c.charCodeAt(0)));
+let publicando = false, ultimaPub = 0;
+/* Lee el archivo actual, conserva el mejor tiempo de cada circuito y lo guarda; si otro escribió a la vez, repite */
+async function publicar() {
+  if (publicando) return; if (!gh.clave || !/^[\w.-]+\/[\w.-]+$/.test(gh.repo)) { $('ghEst').textContent = 'Falta el repositorio (usuario/nombre) o la clave.'; return; }
+  publicando = true; $('ghEst').textContent = 'Publicando…'; const env = pendientes();
+  const url = `https://api.github.com/repos/${gh.repo}/contents/${RUTA}`, cab = { Authorization: 'Bearer ' + gh.clave, Accept: 'application/vnd.github+json' };
+  try {
+    for (let i = 0; ; i++) {
+      let sha, base = {}; const q = await fetch(url, { headers: cab, cache: 'no-store' });
+      if (q.ok) { const j = await q.json(); sha = j.sha; try { const d = JSON.parse(des64(j.content)); if (d.fisica === M.FISICA) base = sanos(d.records); } catch (e) {} } else if (q.status !== 404) throw q.status;
+      const nuevo = mezcla(base, env);
+      if (sha && JSON.stringify(nuevo) === JSON.stringify(base)) { RECS = base; break; }
+      const p = await fetch(url, { method: 'PUT', headers: cab, body: JSON.stringify({ message: 'Actualiza récords', content: b64(JSON.stringify({ fisica: M.FISICA, records: nuevo }, null, 2) + '\n'), sha }) });
+      if (p.ok) { RECS = nuevo; break; } if ((p.status !== 409 && p.status !== 422) || i > 2) throw p.status;
+    }
+    const aun = pendientes(); for (const k in aun) if (RECS[k] && RECS[k].t <= aun[k].t) delete aun[k]; guardar('pend' + M.FISICA, aun);
+    ultimaPub = Date.now(); $('ghEst').textContent = 'Récords guardados en GitHub. Los demás los verán en un par de minutos.';
+  } catch (e) { $('ghEst').textContent = e === 401 ? 'GitHub no reconoce la clave: puede estar mal copiada o caducada.' : e === 403 || e === 404 ? 'La clave no tiene permiso de escritura en ese repositorio, o el nombre no es correcto.' : 'No se ha podido publicar' + (typeof e === 'number' ? ' (error ' + e + ')' : '') + '. Los récords siguen guardados en este navegador.'; }
+  publicando = false; pintaRecords();
+}
+// GitHub Pages limita las publicaciones por hora: como mucho, una cada 7 minutos
+setInterval(() => { if (gh.clave && Object.keys(pendientes()).length && modo !== 'red' && Date.now() - ultimaPub > 420000) { ultimaPub = Date.now(); publicar(); } }, 5000);
+$('ghRepo').value = gh.repo; $('ghClave').value = gh.clave; $('ghRec').checked = !!leer('gh', {}).clave;
+$('fGh').onsubmit = e => {
+  e.preventDefault(); gh.repo = $('ghRepo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, ''); gh.clave = $('ghClave').value.trim();
+  guardar('gh', { repo: gh.repo, clave: $('ghRec').checked ? gh.clave : '' }); try { sessionStorage.setItem('pi_ghclave', gh.clave); } catch (x) {} publicar();
+};
+$('ghBorra').onclick = () => { gh.clave = $('ghClave').value = ''; guardar('gh', { repo: gh.repo, clave: '' }); try { sessionStorage.removeItem('pi_ghclave'); } catch (x) {} $('ghEst').textContent = 'Clave borrada de este navegador.'; };
+$('ghBaja').onclick = () => { const a = nodo('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ fisica: M.FISICA, records: todosRec() }, null, 2)], { type: 'application/json' })); a.download = RUTA; a.click(); };
+$('bRecords').onclick = () => { $('zonaGh').classList.toggle('oculto', !window.SOLO); pintaRecords(); leeRecords(); ver('records'); };
+
 /* ================= Red directa entre navegadores (WebRTC) =================
    El anfitrión ejecuta el servidor en un hilo propio (hilo.js) y los demás se conectan a su navegador.
    PeerServer solo presenta a los equipos. Para usar uno propio: window.PI_PEER = { host, port, path, secure } */
-const PREF = 'pista-impresa-v1-', LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', MAX_INVITADOS = 24;
+const PREF = 'pista-impresa-v2-', LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', MAX_INVITADOS = 24;
 const opPeer = () => Object.assign({ debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] } }, window.PI_PEER || {});
 const limpio = t => t.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
 function estadoDirecto(t, ocupado) { $('conex').textContent = t; $('zonaDirecta').classList.toggle('oculto', !!ocupado); }
@@ -960,10 +1093,12 @@ function hiloServidor() {
   return new Worker(u);
 }
 function cerrarDirecto(msj) {
+  finRelevo();
   const r = red; if (!r || !r.directo) return; red = null; r.adrede = true; clearInterval(r.lat); clearTimeout(r.plazo);
-  for (const c of r.con ? r.con.values() : []) try { c.close(); } catch (e) {}
+  for (const c of r.con ? r.con.values() : []) try { c.dataChannel.send('{"t":"cierre"}'); } catch (e) {}      // cierre voluntario: sin relevo
   try { if (r.canal) r.canal.close(); } catch (e) {}
-  if (r.hilo) r.hilo.terminate(); if (r.peer) r.peer.destroy();
+  if (r.hilo) r.hilo.terminate(); if (r.peer) r.con && r.con.size ? setTimeout(() => r.peer.destroy(), 400) : r.peer.destroy();
+  if (r.anfitrion) try { sessionStorage.removeItem('pi_cod'); } catch (e) {}
   demo(); ver('salas'); estadoDirecto(msj || '');
 }
 function fallo(r, e) {
@@ -974,26 +1109,28 @@ function fallo(r, e) {
     : t === 'browser-incompatible' ? 'Este navegador no admite conexiones directas (WebRTC).'
     : 'No se ha podido contactar con el servicio que une a los equipos. Comprueba que hay internet y que el filtro del centro no lo bloquea.');
 }
-function abrirSala(nombre, intento) {
-  estadoDirecto('Abriendo la sala…', true);
-  const cod = Array.from(crypto.getRandomValues(new Uint32Array(5)), v => LETRAS[v % LETRAS.length]).join('');
-  const r = red = { directo: true, anfitrion: true, codigo: cod, nombre, urls: [], con: new Map(), id: 0, sala: null }; let num = 0;
+function abrirSala(nombre, intento, rl) {
+  if (!rl) estadoDirecto('Abriendo la sala…', true);
+  const cod = rl ? rl.cod : Array.from(crypto.getRandomValues(new Uint32Array(5)), v => LETRAS[v % LETRAS.length]).join('');
+  const r = red = { directo: true, anfitrion: true, codigo: cod, nombre, urls: [], con: new Map(), id: 0, sala: null, probando: !!rl, previo: rl && rl.s }; let num = 0;
   const p = r.peer = new Peer(PREF + cod, opPeer());
-  r.plazo = setTimeout(() => { if (!r.dentro) fallo(r, {}); }, 15000);
-  p.on('error', e => { if (e.type === 'unavailable-id' && r === red && (intento || 0) < 4) { cerrarDirecto(); abrirSala(nombre, (intento || 0) + 1); } else fallo(r, e); });
+  r.plazo = setTimeout(() => { if (!r.dentro) rl ? sueltaPrueba(r) : fallo(r, {}); }, 15000);
+  p.on('error', e => { if (rl && !r.dentro) return sueltaPrueba(r);      // el código aún figura ocupado: se busca la sala y se reintenta
+    if (e.type === 'unavailable-id' && r === red && (intento || 0) < 4) { cerrarDirecto(); abrirSala(nombre, (intento || 0) + 1); } else fallo(r, e); });
   p.on('open', () => {
-    if (r !== red || r.hilo) return; r.dentro = true;
+    if (r !== red || r.hilo) return; r.dentro = true; r.probando = false; finRelevo(); try { sessionStorage.setItem('pi_cod', cod); } catch (e) {}
     const h = r.hilo = hiloServidor();
     h.onerror = () => { if (r === red) cerrarDirecto('Este navegador no ha podido arrancar el servidor interno.'); };
     h.onmessage = e => {
-      const { n, d, foto: f, cortar } = e.data; if (r !== red) return;
+      const { n, d, foto: f, cortar, record } = e.data; if (record) return anotaRecord(record, e.data.r); if (r !== red) return;
       if (!n) return recibir(JSON.parse(d));
       const c = r.con.get(n); if (!c) return;
       if (cortar) { r.con.delete(n); return c.close(); }
       const dc = c.dataChannel; if (dc && dc.readyState === 'open' && (!f || dc.bufferedAmount < 60000)) dc.send(d);
     };
     r.ws = { readyState: 1, send: d => h.postMessage({ n: 0, d }), close: () => cerrarDirecto() };
-    h.postMessage({ n: 0, alta: 1 }); enviar({ t: 'yo', n: perfil.n || 'Anfitrión', c: perfil.c });
+    const her = sanos(r.previo && r.previo.records); for (const k in her) if (!RECS[k] || her[k].t < RECS[k].t) anotaRecord(k, her[k]);      // en un relevo, también se heredan los récords sin publicar
+    h.postMessage({ records: mezcla(todosRec(), sanos(r.previo && r.previo.records)) }); h.postMessage({ n: 0, alta: 1 }); enviar({ t: 'yo', n: perfil.n || 'Anfitrión', c: perfil.c, k: CLAVE });
   });
   p.on('connection', c => {
     if (r.con.size >= MAX_INVITADOS) return c.on('open', () => c.close());
@@ -1004,23 +1141,47 @@ function abrirSala(nombre, intento) {
   });
   p.on('disconnected', () => setTimeout(() => { if (r === red && !p.destroyed && p.disconnected) try { p.reconnect(); } catch (e) {} }, 3000));   // para que puedan seguir entrando
 }
-function unirse(cod) {
+function unirse(cod, prueba) {
   if (cod.length !== 5) return estadoDirecto('El código tiene 5 letras o números.');
-  estadoDirecto('Buscando la sala ' + cod + '…', true);
-  const r = red = { directo: true, codigo: cod, urls: [], id: 0, sala: null }, p = r.peer = new Peer(PREF + cod + '-' + Array.from(crypto.getRandomValues(new Uint32Array(3)), v => v.toString(36)).join(''), opPeer());
-  r.plazo = setTimeout(() => { if (r === red && !r.dentro) cerrarDirecto(r.canal ? 'La sala existe, pero los equipos no logran hablarse. Puede que la wifi los aísle entre sí: prueba por cable o usa la versión con Node.' : 'No se ha podido contactar con el servicio que une a los equipos. Comprueba que hay internet y que el filtro del centro no lo bloquea.'); }, 20000);
-  p.on('error', e => fallo(r, e));
+  if (!prueba) estadoDirecto('Buscando la sala ' + cod + '…', true);
+  const r = red = { directo: true, codigo: cod, urls: [], id: 0, sala: null, probando: !!prueba }, p = r.peer = new Peer(PREF + cod + '-' + Array.from(crypto.getRandomValues(new Uint32Array(3)), v => v.toString(36)).join(''), opPeer());
+  r.plazo = setTimeout(() => { if (prueba && !r.dentro) return sueltaPrueba(r); if (r === red && !r.dentro) cerrarDirecto(r.canal ? 'La sala existe, pero los equipos no logran hablarse. Puede que la wifi los aísle entre sí: prueba por cable o usa la versión con Node.' : 'No se ha podido contactar con el servicio que une a los equipos. Comprueba que hay internet y que el filtro del centro no lo bloquea.'); }, prueba ? 9000 : 20000);
+  p.on('error', e => prueba && !r.dentro ? sueltaPrueba(r) : fallo(r, e));
   p.on('open', () => {
     if (r !== red || r.canal) return; const c = r.canal = p.connect(PREF + cod, { serialization: 'raw', reliable: true });
     c.on('open', () => {
-      if (r !== red) return; r.dentro = true; r.oido = Date.now(); r.ws = { readyState: 1, send: d => { if (c.dataChannel.readyState === 'open') c.dataChannel.send(d); }, close: () => cerrarDirecto() };
-      enviar({ t: 'yo', n: perfil.n, c: perfil.c });
-      r.lat = setInterval(() => { if (Date.now() - r.oido > 20000) cerrarDirecto('Se ha perdido la conexión con el anfitrión.'); else enviar({ t: 'p' }); }, 4000);
+      if (r !== red) return; r.dentro = true; r.probando = false; finRelevo(); r.oido = Date.now(); r.ws = { readyState: 1, send: d => { if (c.dataChannel.readyState === 'open') c.dataChannel.send(d); }, close: () => cerrarDirecto() };
+      enviar({ t: 'yo', n: perfil.n, c: perfil.c, k: CLAVE });
+      r.lat = setInterval(() => { if (Date.now() - r.oido > 20000) perdido('Se ha perdido la conexión con el anfitrión.'); else enviar({ t: 'p' }); }, 4000);
     });
     c.on('data', d => { if (r === red) { r.oido = Date.now(); recibir(JSON.parse(d)); } });
-    c.on('close', () => { if (r === red) cerrarDirecto('El anfitrión ha cerrado la sala o se ha perdido la conexión.'); });
+    const perdido = t => { if (r === red) r.sala && r.sala.g.some(g => g.id !== r.sala.jefe) ? relevo(r) : cerrarDirecto(t); };
+    c.on('close', () => { if (prueba && !r.dentro) return sueltaPrueba(r); perdido('El anfitrión ha cerrado la sala o se ha perdido la conexión.'); });
   });
 }
+/* ---------- Relevo: si el anfitrión desaparece, se ofrece su puesto por turnos ----------
+   No hace falta ponerse de acuerdo: todos tienen la misma lista y cuentan el mismo tiempo.
+   Mientras tanto, todos buscan la sala con el mismo código y entran solos en cuanto alguien la reabre. */
+const TURNO = 12; let rel = null;
+function relevo(r) {
+  const s = r.sala, cola = s.g.filter(g => g.id !== s.jefe).sort((a, b) => a.id - b.id); cerrarDirecto('');
+  rel = { s, cod: r.codigo, cola, yo: cola.findIndex(g => g.id === r.id), t0: Date.now(), acepta: false, no: false, prox: 0, reloj: 0 };
+  $('relCod').textContent = r.codigo; ver('relevo'); rel.reloj = setInterval(turnoRelevo, 500); turnoRelevo();
+}
+function finRelevo() { if (rel) { clearInterval(rel.reloj); rel = null; } }
+function turnoRelevo() {
+  if (!rel) return; const seg0 = (Date.now() - rel.t0) / 1000, n = Math.floor(seg0 / TURNO), libre = n >= rel.cola.length, mio = n === rel.yo && !rel.no, q = rel.cola[n];
+  $('relTxt').textContent = rel.acepta ? 'Reabriendo la sala con el mismo código. Los demás entrarán solos.' : mio ? `¿Quieres seguir tú como anfitrión? Tu navegador hará de servidor. Quedan ${Math.ceil((n + 1) * TURNO - seg0)} s para decidir.` : libre ? 'Nadie ha aceptado todavía. Cualquiera puede reabrir la sala.' : n === rel.yo ? 'De acuerdo. Preguntando al siguiente…' : `Se lo estamos ofreciendo a ${q.n}. Si acepta, entrarás automáticamente.`;
+  $('relSi').classList.toggle('oculto', rel.acepta || !(mio || libre)); $('relNo').classList.toggle('oculto', rel.acepta || !mio);
+  if (Date.now() < rel.prox || (red && red.probando)) return;
+  if (rel.acepta && !rel.busca) { rel.busca = true; rel.prox = Date.now() + 1000; abrirSala(rel.s.n, 0, rel); } else { rel.busca = false; rel.prox = Date.now() + 1500; unirse(rel.cod, true); }
+}
+$('relSi').onclick = () => { rel.acepta = true; rel.prox = 0; rel.busca = false; if (red && red.probando) sueltaPrueba(red); turnoRelevo(); };
+$('relNo').onclick = () => { rel.no = true; turnoRelevo(); };
+$('relSalir').onclick = () => { if (red) sueltaPrueba(red); finRelevo(); ver('salas'); estadoDirecto(''); };
+/* Abandona un intento de conexión sin tocar la pantalla */
+function sueltaPrueba(r) { if (red === r) red = null; r.adrede = true; clearTimeout(r.plazo); try { r.peer.destroy(); } catch (e) {} if (r.hilo) r.hilo.terminate(); }
+
 $('fAbrir').onsubmit = e => { e.preventDefault(); abrirSala($('nSalaD').value.trim()); };
 $('fUnir').onsubmit = e => { e.preventDefault(); unirse(limpio($('codigo').value)); };
 $('codigo').oninput = e => { e.target.value = limpio(e.target.value); };
@@ -1034,7 +1195,7 @@ function conectar() {
   if (window.SOLO) { $('conex').textContent = ''; return; }
   $('conex').textContent = 'Conectando con el servidor…';
   const ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host), r = red = { ws, id: 0, sala: null, urls: [] };
-  ws.onopen = () => { $('conex').textContent = ''; $('zonaSalas').classList.remove('oculto'); enviar({ t: 'yo', n: perfil.n, c: perfil.c }); };
+  ws.onopen = () => { $('conex').textContent = ''; $('zonaSalas').classList.remove('oculto'); enviar({ t: 'yo', n: perfil.n, c: perfil.c, k: CLAVE }); };
   ws.onmessage = e => { if (r === red) recibir(JSON.parse(e.data)); };
   ws.onclose = () => { if (r.adrede || r !== red) return; red = null; demo(); ver('salas'); $('zonaSalas').classList.add('oculto'); $('conex').textContent = 'Sin conexión con el servidor. Comprueba que sigue abierto y pulsa Reintentar. '; const b = nodo('button', 'Reintentar'); b.onclick = conectar; $('conex').append(b); };
 }
@@ -1042,15 +1203,16 @@ function enviar(o) { if (red && red.ws.readyState === 1) red.ws.send(JSON.string
 function recibir(m) {
   const r = red;
   if (m.t === 'hola') { r.id = m.id; r.urls = m.urls; }
+  else if (m.t === 'cierre') cerrarDirecto('El anfitrión ha cerrado la sala.');
   else if (m.t === 'error') { if (r.directo && m.salas) return cerrarDirecto(m.x); avisar(m.x); if (m.salas) { r.sala = null; demo(); ver('salas'); } }
   else if (m.t === 'salas' && r.directo) {              // aquí solo hay una sala: se entra directamente
-    if (r.pedida) return; if (r.anfitrion) { r.pedida = true; enviar({ t: 'crear', n: r.nombre }); } else if (m.l.length) { r.pedida = true; enviar({ t: 'entrar', id: m.l[0].id }); }
+    if (r.pedida) return; if (r.anfitrion) { r.pedida = true; enviar({ t: 'crear', n: r.nombre, previo: r.previo || undefined }); } else if (m.l.length) { r.pedida = true; enviar({ t: 'entrar', id: m.l[0].id }); }
   }
   else if (m.t === 'salas') { r.sala = null; pintaSalas(m.l); }
   else if (m.t === 'sala') { const nueva = !r.sala || r.sala.id !== m.id; r.sala = m; if (nueva) { $('res').replaceChildren(); if (m.fase === 'sala') ver('sala'); } pintaSala(m); }
   else if (m.t === 'carrera') {
     modo = 'red'; yoId = r.id; meta = new Map(m.meta.map(k => [k.id, k])); const p = M.pista(m.pista);
-    mundo = { pista: p, coches: [], tick: -999, choques: m.choques, vueltas: m.vueltas }; r.pend = []; r.seq = 0; r.lote = []; r.srv = -999; r.tope = -1; r.cuenta = 9; r.goHasta = 0; escena(p); ver('hud'); document.activeElement.blur();
+    mundo = { pista: p, coches: [], tick: -999, choques: m.choques, vueltas: m.vueltas, tor: m.tor }; r.pend = []; r.seq = 0; r.lote = []; r.srv = -999; r.tope = -1; r.cuenta = 9; r.goHasta = 0; escena(p); ver('hud'); document.activeElement.blur();
   }
   else if (m.t === 's') foto(m);
   else if (m.t === 'fin') { demo(); ver('sala'); pintaRes(m); }
@@ -1097,19 +1259,28 @@ function pintaSala(s) {
   }
   const y = s.g.find(g => g.id === red.id); $('oMirar').checked = !!(y && y.m);
   marca($('cmCirc'), s.pista); $('ajustes').querySelectorAll('button,input').forEach(b => { b.disabled = !jefe; });
+  const T = s.modo === 'torneo', act = T && s.torneo && !s.torneo.fin, l2 = act ? s.torneo.l : s.sel;
+  $('mSuelta').setAttribute('aria-pressed', !T); $('mTorneo').setAttribute('aria-pressed', T); if (act) for (const i of ['mSuelta', 'mTorneo', 'aBots']) $(i).disabled = true;
+  if (T) [...$('cmCirc').children].forEach(b => { const i = l2.indexOf(b.dataset.id); b.setAttribute('aria-pressed', act ? i === s.torneo.i : i >= 0); if (act) b.disabled = true; b.classList.toggle('hecho', act && i >= 0 && i < s.torneo.i); });
+  [...$('cmCirc').children].forEach(b => { let n = b.querySelector('.orden'); if (!n) b.append(n = nodo('span', null, 'orden')); const i = T ? l2.indexOf(b.dataset.id) : -1; n.textContent = i >= 0 ? i + 1 : ''; n.classList.toggle('oculto', i < 0); if (!T) b.classList.remove('hecho'); });
+  $('ayTorneo').textContent = !T ? '' : act ? `Torneo en marcha: ${s.torneo.i} de ${s.torneo.l.length} carreras disputadas.` : jefe ? 'Pulsa los circuitos en el orden en que se correrán.' : 'El anfitrión está preparando el torneo.';
+  $('bEmpezar').textContent = act ? `Carrera ${s.torneo.i + 1} de ${s.torneo.l.length}: ${M.CIRCUITOS.find(k => k.id === s.torneo.l[s.torneo.i]).nombre}` : T ? 'Empezar torneo' : 'Empezar carrera';
+  $('bCancelar').classList.toggle('oculto', !(jefe && act));
   $('aVueltas').value = s.vueltas; $('aBots').value = s.bots; $('aChoques').checked = s.choques;
-  $('record').textContent = s.record ? `Mejor vuelta de la sesión: ${seg(s.record.t)}, de ${s.record.n}` : 'Nadie ha marcado aún una vuelta en este circuito.';
-  $('bEmpezar').classList.toggle('oculto', !jefe); $('bCeros').classList.toggle('oculto', !jefe); $('esperaJefe').textContent = jefe ? '' : 'El anfitrión elige el circuito y da la salida.';
+  $('record').textContent = T ? '' : 'Récord del circuito: ' + lineaRec(s.record);
+  $('bEmpezar').classList.toggle('oculto', !jefe); $('bCeros').classList.toggle('oculto', !jefe || act); $('esperaJefe').textContent = jefe ? '' : 'El anfitrión elige el circuito y da la salida.';
 }
 function pintaRes(m) {
   const t = nodo('table'); t.append(nodo('caption', m.anulada ? 'Carrera terminada por el anfitrión, sin puntos' : 'Resultado')); const h = nodo('tr'); ['', 'Piloto', 'Tiempo', 'Mejor vuelta', 'Puntos'].forEach(x => h.append(nodo('th', x))); t.append(h);
   const g = m.r.find(k => k.fin);
   m.r.forEach((k, i) => { const f = nodo('tr', null, k.id === red.id ? 'yo' : ''), n = nodo('td'); n.append(punto(k.c), ' ' + k.n); f.append(nodo('td', i + 1), n, nodo('td', k.fin ? (i ? '+' + seg(k.fin - g.fin) : seg(k.fin)) : k.v + (k.v === 1 ? ' vuelta' : ' vueltas')), nodo('td', seg(k.mejor)), nodo('td', k.pts)); t.append(f); });
-  $('res').replaceChildren(t); $('sala').scrollTop = 0;
+  const caja = [t];
+  if (m.tor) { const c = nodo('table'), k = m.tor.clas; if (m.tor.fin && k.length) caja.unshift(nodo('p', 'Gana el torneo: ' + k[0].n, 'gana')); c.append(nodo('caption', m.tor.fin ? 'Clasificación final del torneo' : `Torneo, tras ${m.tor.i} de ${m.tor.n} carreras`)); k.forEach((x, i) => { const f = nodo('tr', null, x.id === red.id ? 'yo' : ''), n = nodo('td'); n.append(punto(x.c), ' ' + x.n); f.append(nodo('td', i + 1), n, nodo('td', x.p + ' puntos')); c.append(f); }); caja.splice(m.tor.fin ? 1 : 1, 0, c); if (!m.tor.fin) caja.reverse(); }
+  $('res').replaceChildren(...caja); $('sala').scrollTop = 0;
 }
 
 /* ================= Marcadores ================= */
-let hTxt = '', cTxt = '';
+let hTxt = '', cTxt = ''; const tactil = matchMedia('(pointer: coarse)').matches;
 function hud() {
   const y = yo(), f = []; let c = '';
   const r = (a, b, k) => f.push(`<div class="r ${k || ''}"><span>${a}</span><span>${b}</span></div>`), esc = s => String(s).replace(/[&<>"]/g, q => '&#' + q.charCodeAt(0) + ';');
@@ -1118,13 +1289,15 @@ function hud() {
     f.push(`<div class="g">${k.toFixed(1).replace('.', ',')}</div>`);
     if (n.dl != null) f.push(`<div class="${n.dl <= 0 ? 'ok' : 'mal'}">${n.dl <= 0 ? '−' : '+'}${Math.abs(n.dl).toFixed(2).replace('.', ',')} s</div>`);
     r('Récord', seg(n.rec && n.rec.t), 'yo'); f.push('<hr>');
+    const gl = todosRec()[mundo.pista.id]; if (gl) r('Récord de ' + esc(gl.n), seg(gl.t));
     n.metas.forEach(q => r('Medalla de ' + q[0], seg(q[1]), n.rec && n.rec.t <= q[1] ? 'ok' : ''));
     if (n.vueltas.length) { f.push('<hr>'); n.vueltas.forEach((t, i) => r(i ? '' : 'Últimas', seg(t))); }
-    f.push('<hr>'); r('G', 'guía ' + (n.guia ? 'sí' : 'no')); r('F', 'fantasma ' + (n.fant ? 'sí' : 'no'));
+    if (!tactil) f.push('<hr>'), r('G', 'guía ' + (n.guia ? 'sí' : 'no')), r('F', 'fantasma ' + (n.fant ? 'sí' : 'no'));
     if (mundo.tick < n.hasta) { const [a, b] = n.msj.split('\n'); c = b ? `${a}<small>${b}</small>` : `<small>${a}</small>`; }
   } else if (modo === 'red') {
     const o = mundo.coches.slice().sort(M.orden), i = o.indexOf(y), v = y || o[0];
     if (v) f.push(`<div class="g">${y ? (i + 1) + '.º de ' + o.length : 'En directo'}</div>`), r('Vuelta', Math.min(mundo.vueltas, Math.max(1, v.v + 1)) + ' / ' + mundo.vueltas);
+    if (mundo.tor) r('Torneo', mundo.tor[0] + ' / ' + mundo.tor[1]);
     if (y) { r('Última', seg(y.ult)); r('Mejor', seg(y.mejor)); }
     f.push('<hr>'); o.slice(0, y ? 8 : 16).forEach((k, j) => { const q = meta.get(k.id) || {}; r(`<span class="nom">${j + 1} <span class="pt" style="background:${COL[q.c || 0]}"></span>${esc(q.n)}</span>`, k.fin ? 'meta' : k.v > 0 ? 'v' + (k.v + 1) : '', k === y ? 'yo' : ''); });
     const s = Math.ceil(-red.srv / M.HZ);
@@ -1158,6 +1331,7 @@ function bucle(t) {
   dibujar(resto / M.DT, dt); if (modo !== 'demo') { hud(); sonar(yo()); }
 }
 demo(); requestAnimationFrame(bucle);
+leeRecords(); try { $('codigo').value = sessionStorage.getItem('pi_cod') || ''; } catch (e) {}
 if (window.SOLO && limpio(location.hash).length === 5) { $('codigo').value = limpio(location.hash); conectar(); if (perfil.n) unirse(limpio(location.hash)); }
 window.__pi = { get mundo() { return mundo; }, get red() { return red; }, get modo() { return modo; } };   // para curiosear desde la consola
 })();
