@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pista Impresa</title>
+<style>:root{--seri:#2a211a;--cobre:#8f3f16;--noche:#f0e4c3;--panel:#e3d3aa;--linea:#6d5a45;--gris:#5e4d3c;
+--l:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--mano:255px 12px 225px 14px/14px 225px 12px 255px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#2b231c;color:var(--seri);font:17px/1.4 var(--l)}
+#lienzo{position:fixed;inset:0;width:100%;height:100%;display:block}
+.oculto{display:none!important}
+.pantalla{position:fixed;inset:0;overflow:auto;padding:min(5vh,40px) min(5vw,56px);display:flex}
+.centro{background:#1d1611b0}.centro .panel{margin:auto}
+.panel{background:var(--panel);padding:28px 32px 30px;width:min(400px,100%);margin:auto 0;border:3px solid var(--seri);border-radius:var(--mano);background:#e3d3aa var(--papel);box-shadow:7px 9px 0 #1d1611a0}
+.panel.ancho{width:min(980px,100%);margin:auto}
+h1{margin:0 0 6px -6px;line-height:0}h1 canvas{width:100%;height:auto}
+h2{font-size:34px;line-height:1.1;margin:0 0 18px}h3{font-size:20px;margin:0 0 10px}
+p{margin:0 0 14px}.lema{color:var(--gris);margin-bottom:24px}
+label,.rotulo{display:block;margin-bottom:6px}
+input:not([type=checkbox]),select{font:inherit;color:var(--seri);background:var(--noche);border:2px solid var(--linea);padding:9px 12px;border-radius:var(--mano);min-width:0}
+#nombre{width:100%;margin-bottom:18px;font-size:20px}
+input[type=number]{width:76px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--cobre);margin:0}
+button{font:inherit;font-weight:700;color:#fbf0d2;background:var(--cobre);border:2px solid var(--seri);padding:9px 16px;cursor:pointer;border-radius:var(--mano)}
+button:hover{background:#ab5220}
+button.sec,button.volver{background:transparent;color:var(--seri);border-color:var(--linea)}button.sec:hover,button.volver:hover{border-color:var(--cobre);background:#c79a5a55}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--seri);outline-offset:2px}
+.grande{display:block;width:100%;font-size:21px;padding:13px 18px;margin-top:12px;text-align:left}
+.fila .grande{width:auto;margin:0;padding-inline:28px}
+.volver{float:right;margin-right:18px}
+#colores{display:flex;gap:8px;margin-bottom:22px}
+#colores button{width:34px;height:34px;padding:0;border:3px solid transparent;background-clip:padding-box}
+#colores button[aria-checked=true]{border-color:var(--seri)}
+.teclas{margin:20px 0 0;color:var(--gris);font-size:15px;line-height:1.9}
+kbd{font:inherit;color:var(--seri);border:1px solid var(--linea);padding:1px 6px;margin-right:2px}
+.circuitos{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-bottom:20px;clear:both}
+.circuitos button{display:flex;flex-direction:column;background:var(--noche);color:var(--seri);border-color:var(--linea);padding:10px;text-align:left;line-height:1.25;font-weight:400}
+.circuitos button[aria-pressed=true]{border-color:var(--cobre);background:#e2b264;box-shadow:0 0 0 2px var(--cobre)}
+.circuitos button:disabled{opacity:1}.circuitos button:disabled:not([aria-pressed=true]){opacity:.35}
+.circuitos canvas{width:100%;display:block;margin-bottom:8px}.circuitos b{display:block;font-size:18px}.circuitos small{display:block;color:var(--gris);font-size:15px}
+.circuitos.mini{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}.mini button{padding:7px}.mini b{font-size:15px}
+.fila{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-bottom:18px}.fila label{margin:0}
+.check{display:flex;gap:9px;align-items:center}
+.dos{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:32px;clear:both;margin-bottom:8px}
+#gente{list-style:none;margin:0 0 14px;padding:0}
+#gente li,.sl{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--linea)}
+#gente li span:nth-child(2),.sl span:first-child{flex:1;overflow-wrap:anywhere}
+#gente button{padding:1px 8px;font-size:14px}
+.pt{width:15px;height:15px;flex:none;display:inline-block}.gr{color:var(--gris)}
+#lsalas{margin-bottom:22px}
+#urls b{color:var(--cobre);font-size:24px;user-select:all}
+#res table{border-collapse:collapse;width:100%;margin-bottom:24px;font-variant-numeric:tabular-nums}
+#res{overflow-x:auto}#res caption{text-align:left;font-size:20px;font-weight:700;margin-bottom:6px}
+#res th{text-align:left;color:var(--gris);font-weight:400}#res td,#res th{padding:5px 14px 5px 0;border-bottom:1px solid var(--linea);white-space:nowrap}
+#res tr.yo td{color:var(--cobre)}
+#hud{position:fixed;inset:0;pointer-events:none;font-variant-numeric:tabular-nums}
+#hud button{pointer-events:auto}
+#hIzq{position:absolute;border:2px solid var(--seri);border-radius:10px 4px 12px 5px;left:16px;top:16px;background:#e3d3aaf0;padding:12px 16px;min-width:190px}
+#hIzq .g{font-size:34px;line-height:1.05;font-weight:700}#hIzq .r{display:flex;justify-content:space-between;gap:18px}
+#hIzq .yo{color:var(--cobre)}#hIzq hr{border:0;border-top:1px solid var(--linea);margin:8px 0}
+#hIzq .nom{display:flex;gap:7px;align-items:center}
+.ok{color:#3d5f1c;font-weight:700}.mal{color:#a3261a;font-weight:700}
+#hCen{position:absolute;left:0;right:0;top:16%;text-align:center;font-size:46px;font-weight:700;line-height:1.1;color:#f6e8c4;-webkit-text-stroke:7px #231c17;paint-order:stroke fill}
+#hCen .num{font-size:150px;color:#ffb845;-webkit-text-stroke-width:14px}#hCen small{display:block;font-size:24px;-webkit-text-stroke-width:5px}
+#hDer{position:absolute;right:16px;top:16px;display:flex;gap:8px}#hDer button{background:#e3d3aaf0}
+#mapa{position:absolute;border:2px solid var(--seri);border-radius:10px 4px 12px 5px;right:16px;bottom:16px;background:#e3d3aaeb}
+#tactil{display:none;position:absolute;left:14px;right:14px;bottom:14px;justify-content:space-between}
+#tactil div{display:flex;gap:10px}#tactil button{width:68px;height:68px;font-size:26px;padding:0;background:#e3d3aad0;color:var(--seri);border-color:var(--linea);touch-action:none;user-select:none}
+@media(pointer:coarse){#tactil{display:flex}#mapa{bottom:96px;transform:scale(.7);transform-origin:right bottom}}
+#aviso{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--seri);color:#f0e4c3;padding:12px 20px;font-weight:700;max-width:90vw}
+@media(max-width:760px){.dos{grid-template-columns:1fr}.panel{padding:22px}.circuitos,.circuitos.mini{grid-template-columns:1fr 1fr}#hIzq{padding:8px 11px;min-width:150px;font-size:14px}#hIzq .g{font-size:24px}#hCen{font-size:30px}}
+.pt{border:1.5px solid var(--seri);border-radius:50%}#colores button{border:2px solid var(--seri);border-radius:50%}#colores button[aria-checked=true]{border-color:var(--seri);box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--cobre)}.circuitos button,.circuitos button:hover{color:var(--seri)}.circuitos button{border-radius:10px 4px 12px 5px}
+#zonaDirecta{grid-template-columns:1fr 1fr}#zonaDirecta input{width:100%}#zonaDirecta p{margin-top:14px;font-size:15px}#codigo{font-size:34px!important;letter-spacing:.18em;text-align:center}#urls .cod{font-size:38px;letter-spacing:.14em}#urls small{display:block}@media(max-width:760px){#zonaDirecta{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="lienzo" aria-label="Circuito de carreras"></canvas>
+
+<section id="menu" class="pantalla">
+  <div class="panel">
+    <h1><canvas id="titulo" width="752" height="364" role="img" aria-label="Pista Impresa"></canvas></h1>
+    <p class="lema">Carreras de cacharros en un desguace de circuitos.</p>
+    <label for="nombre">Tu nombre en la carrera</label>
+    <input id="nombre" maxlength="14" autocomplete="off" spellcheck="false">
+    <span class="rotulo" id="rotColor">Color del coche</span>
+    <div id="colores" role="radiogroup" aria-labelledby="rotColor"></div>
+    <button class="grande" id="bEntreno">Entrenamiento</button>
+    <button class="grande sec" id="bMulti">Multijugador en red</button>
+    <p class="teclas"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> o <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> para conducir. <kbd>R</kbd> te devuelve a la pista.</p>
+  </div>
+</section>
+
+<section id="entreno" class="pantalla oculto">
+  <div class="panel ancho">
+    <button class="volver" data-ir="menu">Volver</button>
+    <h2>Entrenamiento</h2>
+    <div class="circuitos" id="ceCirc"></div>
+    <div class="fila">
+      <label class="check"><input type="checkbox" id="oGuia" checked> Trazada guía</label>
+      <label class="check"><input type="checkbox" id="oFant" checked> Fantasma de mi mejor vuelta</label>
+      <label for="oBots">Rivales automáticos</label>
+      <select id="oBots"><option value="0">Ninguno</option><option>1</option><option>3</option><option>5</option><option>9</option></select>
+    </div>
+    <button class="grande" id="bRodar">Salir a rodar</button>
+  </div>
+</section>
+
+<section id="salas" class="pantalla oculto">
+  <div class="panel ancho">
+    <button class="volver" data-ir="menu">Volver</button>
+    <h2>Multijugador en red</h2>
+    <p id="conex" role="status"></p>
+    <div id="zonaDirecta" class="dos oculto">
+      <form id="fUnir"><h3>Unirse a una sala</h3><label for="codigo">Código que te da el anfitrión</label><input id="codigo" autocomplete="off" spellcheck="false" autocapitalize="characters"><button class="grande">Unirse</button></form>
+      <form id="fAbrir"><h3>Ser el anfitrión</h3><label for="nSalaD">Nombre de la sala</label><input id="nSalaD" maxlength="24" autocomplete="off" placeholder="Clase 4B"><button class="grande sec">Abrir sala y obtener código</button><p class="gr">Tu navegador hará de servidor. Hace falta internet para que los equipos se encuentren; después la partida va directa de equipo a equipo.</p></form>
+    </div>
+    <div id="zonaSalas">
+      <div id="lsalas"></div>
+      <form id="fCrear" class="fila"><label for="nSala">Sala nueva</label><input id="nSala" maxlength="24" autocomplete="off" placeholder="Nombre de la sala"><button>Crear sala</button></form>
+    </div>
+  </div>
+</section>
+
+<section id="sala" class="pantalla oculto">
+  <div class="panel ancho">
+    <button class="volver" id="bSalirSala">Salir de la sala</button>
+    <h2 id="tSala"></h2>
+    <p id="urls"></p>
+    <div id="res"></div>
+    <div class="dos">
+      <div>
+        <h3>Participantes</h3>
+        <ol id="gente"></ol>
+        <label class="check"><input type="checkbox" id="oMirar"> Solo mirar (ideal para el proyector)</label>
+      </div>
+      <div id="ajustes">
+        <h3>Carrera</h3>
+        <div class="circuitos mini" id="cmCirc"></div>
+        <p id="record"></p>
+        <div class="fila">
+          <label for="aVueltas">Vueltas</label><input type="number" id="aVueltas" min="1" max="30">
+          <label for="aBots">Bots</label><input type="number" id="aBots" min="0" max="15">
+          <label class="check"><input type="checkbox" id="aChoques"> Choques entre coches</label>
+        </div>
+      </div>
+    </div>
+    <div class="fila"><button class="grande" id="bEmpezar">Empezar carrera</button><button id="bCeros" class="sec">Poner puntos a cero</button><span id="esperaJefe"></span></div>
+  </div>
+</section>
+
+<div id="hud" class="oculto">
+  <div id="hIzq"></div>
+  <div id="hCen" role="status"></div>
+  <div id="hDer"><button id="bSon" class="sec">Sonido: no</button><button id="bPausa" class="sec">Menú</button></div>
+  <canvas id="mapa" width="220" height="150" aria-hidden="true"></canvas>
+  <div id="tactil"><div><button data-k="1" aria-label="Izquierda">◀</button><button data-k="2" aria-label="Derecha">▶</button></div><div><button data-k="16" aria-label="Volver a la pista">R</button><button data-k="8" aria-label="Frenar">▼</button><button data-k="4" aria-label="Acelerar">▲</button></div></div>
+</div>
+
+<section id="pausa" class="pantalla centro oculto">
+  <div class="panel">
+    <h2>Menú</h2>
+    <button class="grande" id="pSeguir">Seguir</button>
+    <button class="grande sec" id="pReset">Borrar mi récord en este circuito</button>
+    <button class="grande sec" id="pAcabar">Terminar la carrera para todos</button>
+    <button class="grande sec" id="pSalir">Salir</button>
+  </div>
+</section>
+<div id="aviso" class="oculto" role="alert"></div>
+<script>window.SOLO=true;</script><script id="srcMotor">/* Pista Impresa - motor compartido.
+   El mismo archivo lo usan el navegador (entrenamiento y predicción) y el servidor (carreras). */
+(function (raiz, fabrica) {
+  if (typeof module === 'object' && module.exports) module.exports = fabrica();
+  else raiz.Motor = fabrica();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const HZ = 60, DT = 1 / HZ, PASO = 10;            // PASO: píxeles entre muestras del trazado
+  const E = { IZQ: 1, DER: 2, GAS: 4, FRENO: 8, RESCATE: 16 };
+
+  /* ---- Ajustes de conducción: cambia estos números y cambia el tacto del coche ---- */
+  const F = {
+    acel: 415,        // empuje del motor
+    roce: 0.8,       // resistencia (velocidad punta = acel / roce)
+    freno: 540,
+    bloqueo: 0.3,     // agarre lateral que queda al frenar: menos = la trasera se va más
+    colada: 1.05,     // cuánto más gira el coche al frenar en curva
+    marchaAtras: 230,
+    giro: 2.7,        // rad/s
+    agarre: 6,        // rapidez con la que se corrige el derrape
+    agarreMax: 430,   // límite del neumático: por encima, el coche patina
+    fueraRoce: 2.7, fueraAgarre: 0.6,
+    pastaAgarre: 0.12,
+    turbo: 1100,
+    radio: 14
+  };
+
+  const CURVA = 1.15;   // lo que apuran las curvas la guía y los pilotos automáticos
+
+  /* ---- Circuitos: vértices de una pista de cobre; las esquinas se redondean solas.
+     La salida está en el primer tramo. s = posición 0..1 en la vuelta, o = desplazamiento lateral ---- */
+  const CIRCUITOS = [
+    { id: 'placa', nombre: 'Placa Base', nivel: 'Fácil', ancho: 156, r: 190, tam: [2400, 1500], color: '#0f6b4c', semilla: 11,
+      v: [[300,300],[1000,300],[1250,550],[1600,550],[1850,300],[2100,300],[2100,900],[1800,1200],[1300,1200],[1050,950],[750,950],[500,1200],[300,1000]],
+      turbo: [{ s: .37, o: 0 }], pasta: [{ s: .73, o: 34 }] },
+    { id: 'fuente', nombre: 'Fuente de Alimentación', nivel: 'Rápido', ancho: 170, r: 240, tam: [2850, 1600], color: '#8a5a12', semilla: 23,
+      v: [[600,200],[1500,200],[1700,400],[2100,400],[2300,200],[2600,500],[2600,1100],[2300,1400],[1700,1400],[1400,1100],[1000,1100],[700,1400],[300,1000],[300,500]],
+      turbo: [{ s: .29, o: -30 }, { s: .8, o: 0 }], pasta: [{ s: .5, o: 40 }] },
+    { id: 'bus', nombre: 'Bus de Datos', nivel: 'Medio', ancho: 146, r: 175, tam: [2600, 1600], color: '#1f4fa3', semilla: 37,
+      v: [[2350,1350],[250,1350],[250,250],[600,250],[600,1000],[950,1000],[950,250],[1300,250],[1300,1000],[1650,1000],[1650,250],[2350,250]],
+      turbo: [{ s: .06, o: 0 }], pasta: [{ s: .43, o: -30 }, { s: .69, o: 30 }] },
+    { id: 'grafica', nombre: 'Tarjeta Gráfica', nivel: 'Difícil', ancho: 136, r: 150, tam: [2700, 1700], color: '#6b3a9c', semilla: 41,
+      v: [[250,250],[1100,250],[1100,600],[700,600],[700,950],[1500,950],[1500,250],[2450,250],[2450,700],[1950,700],[1950,1050],[2450,1050],[2450,1450],[1200,1450],[1000,1250],[250,1250]],
+      turbo: [{ s: .735, o: 0 }], pasta: [{ s: .29, o: 28 }, { s: .93, o: -28 }] },
+    { id: 'disco', nombre: 'Disco Duro', nivel: 'Medio', ancho: 150, r: 210, tam: [2400, 1500], color: '#a3324a', semilla: 59,
+      v: [[250,250],[2150,250],[2150,1250],[1250,1250],[1250,900],[1750,900],[1750,600],[700,600],[700,1250],[250,1250]],
+      turbo: [{ s: .05, o: 34 }, { s: .67, o: 0 }], pasta: [{ s: .2, o: 0 }] }
+  ];
+
+  function azar(sem) { return function () { sem = (sem + 0x6D2B79F5) | 0; let t = Math.imul(sem ^ (sem >>> 15), 1 | sem); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const envolver = a => { a = (a + Math.PI) % (2 * Math.PI); return a < 0 ? a + Math.PI : a - Math.PI; };
+  const mod = (a, n) => ((a % n) + n) % n;
+
+  const cache = {};
+  function pista(id) {
+    if (cache[id]) return cache[id];
+    const c = CIRCUITOS.find(k => k.id === id) || CIRCUITOS[0];
+    if (cache[c.id]) return cache[c.id];
+    const V = c.v, n = V.length, crudo = [];
+    // La vuelta empieza al 60 % del primer tramo
+    const ini = [V[0][0] + (V[1][0] - V[0][0]) * .6, V[0][1] + (V[1][1] - V[0][1]) * .6];
+    crudo.push(ini);
+    for (let k = 1; k <= n; k++) {
+      const A = V[(k - 1) % n], B = V[k % n], C = V[(k + 1) % n];
+      const l1 = Math.hypot(B[0] - A[0], B[1] - A[1]), l2 = Math.hypot(C[0] - B[0], C[1] - B[1]);
+      const u = [(B[0] - A[0]) / l1, (B[1] - A[1]) / l1], w = [(C[0] - B[0]) / l2, (C[1] - B[1]) / l2];
+      const giro = envolver(Math.atan2(w[1], w[0]) - Math.atan2(u[1], u[0]));
+      const tg = Math.tan(Math.abs(giro) / 2);
+      const t = Math.min(c.r * tg, .49 * l1, .49 * l2, k === 1 ? l1 * .39 : 1e9), r = t / tg, sg = Math.sign(giro);
+      const p = [B[0] - u[0] * t, B[1] - u[1] * t], O = [p[0] - u[1] * r * sg, p[1] + u[0] * r * sg];
+      const a0 = Math.atan2(p[1] - O[1], p[0] - O[0]), m = Math.ceil(Math.abs(giro) * r / 4);
+      for (let i = 0; i <= m; i++) crudo.push([O[0] + r * Math.cos(a0 + giro * i / m), O[1] + r * Math.sin(a0 + giro * i / m)]);
+    }
+    crudo.push(ini);
+    // Remuestreo a distancia constante
+    let largo = 0; const ac = [0];
+    for (let i = 1; i < crudo.length; i++) ac.push(largo += Math.hypot(crudo[i][0] - crudo[i - 1][0], crudo[i][1] - crudo[i - 1][1]));
+    const N = Math.round(largo / PASO), ds = largo / N, P = [];
+    for (let i = 0, j = 0; i < N; i++) {
+      const d = i * ds; while (ac[j + 1] < d) j++;
+      const f = (d - ac[j]) / (ac[j + 1] - ac[j] || 1);
+      P.push([crudo[j][0] + (crudo[j + 1][0] - crudo[j][0]) * f, crudo[j][1] + (crudo[j + 1][1] - crudo[j][1]) * f]);
+    }
+    const T = P.map((_, i) => { const a = P[mod(i - 1, N)], b = P[(i + 1) % N], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; });
+    const p = { ...c, P, T, N, ds, largo, medio: c.ancho / 2, W: c.tam[0], H: c.tam[1] };
+    const lugar = q => { const i = Math.round(q.s * N) % N; return { x: P[i][0] - T[i][1] * q.o, y: P[i][1] + T[i][0] * q.o, a: Math.atan2(T[i][1], T[i][0]) }; };
+    p.turbos = c.turbo.map(lugar); p.pastas = c.pasta.map(q => ({ ...lugar(q), r: 36 }));
+    // Componentes sólidos fuera de la pista
+    const rnd = azar(c.semilla), sol = [];
+    for (let k = 0; k < 900 && sol.length < 46; k++) {
+      const tipo = k < 260 ? 'chip' : (rnd() < .5 ? 'cond' : 'res');
+      const w = tipo === 'chip' ? 90 + rnd() * 110 : tipo === 'cond' ? 46 : 60, h = tipo === 'chip' ? 70 + rnd() * 90 : tipo === 'cond' ? 46 : 24;
+      const g = tipo === 'res' && rnd() < .5, ww = g ? h : w, hh = g ? w : h;
+      const x = 60 + rnd() * (p.W - 120), y = 60 + rnd() * (p.H - 120), rad = Math.hypot(ww, hh) / 2;
+      if (x < ww / 2 + 16 || y < hh / 2 + 16 || x > p.W - ww / 2 - 16 || y > p.H - hh / 2 - 16) continue;
+      if (P.some(q => Math.hypot(q[0] - x, q[1] - y) < p.medio + 34 + rad)) continue;
+      if (sol.some(s => Math.abs(s.x - x) < (s.w + ww) / 2 + 22 && Math.abs(s.y - y) < (s.h + hh) / 2 + 22)) continue;
+      sol.push({ tipo, x, y, w: ww, h: hh, n: sol.length + 1 });
+    }
+    p.solidos = sol;
+    trazada(p);
+    return (cache[c.id] = p);
+  }
+
+  /* Trazada: se "tensa" la línea central como una goma dentro de la pista y se calcula a qué velocidad pasar */
+  function trazada(p) {
+    const { P, T, N, ds } = p, o = new Float64Array(N), lim = p.medio - 34, K = 4;
+    const X = i => P[i][0] - T[i][1] * o[i], Y = i => P[i][1] + T[i][0] * o[i];
+    for (let it = 0; it < 700; it++) for (let i = 0; i < N; i++) {
+      const a = mod(i - K, N), b = (i + K) % N;
+      const dx = (X(a) + X(b)) / 2 - X(i), dy = (Y(a) + Y(b)) / 2 - Y(i);
+      o[i] = Math.max(-lim, Math.min(lim, o[i] + (-dx * T[i][1] + dy * T[i][0]) * .9));
+    }
+    const lin = P.map((_, i) => [X(i), Y(i)]), v = new Float64Array(N), Q = 6;
+    for (let i = 0; i < N; i++) {
+      const a = lin[mod(i - Q, N)], b = lin[i], c = lin[(i + Q) % N];
+      const g = Math.abs(envolver(Math.atan2(c[1] - b[1], c[0] - b[0]) - Math.atan2(b[1] - a[1], b[0] - a[0])));
+      const R = g < 1e-4 ? 1e5 : Math.hypot(c[0] - a[0], c[1] - a[1]) / 2 / g;
+      v[i] = Math.min(600, Math.sqrt(F.agarreMax * CURVA * R));
+    }
+    for (let k = 2 * N; k > 0; k--) { const i = k % N, j = (i + 1) % N; v[i] = Math.min(v[i], Math.sqrt(v[j] * v[j] + 2 * 460 * ds)); }
+    p.linea = lin; p.vel = v;
+  }
+
+  function nuevoCoche(id) { return { id, x: 0, y: 0, a: 0, vx: 0, vy: 0, s: 0, e: 0, v: 0, t0: 0, mejor: 0, ult: 0, fin: 0, pen: 0, patina: 0, turbo: 0, fuera: 0 }; }
+
+  function colocar(p, c, s, o) {
+    const i = mod(Math.round(s / p.ds), p.N);
+    c.x = p.P[i][0] - p.T[i][1] * o; c.y = p.P[i][1] + p.T[i][0] * o; c.a = Math.atan2(p.T[i][1], p.T[i][0]);
+    c.vx = c.vy = 0; c.s = s;
+  }
+  // Parrilla: dos columnas al tresbolillo detrás de la línea
+  function parrilla(p, coches) { coches.forEach((c, k) => colocar(p, c, -40 - k * 30, (k % 2 ? 1 : -1) * p.medio * .4)); }
+
+  function cerca(p, x, y, i0, n) {
+    let m = 1e18, mi = 0;
+    for (let k = -n; k <= n; k++) { const i = mod(i0 + k, p.N), dx = p.P[i][0] - x, dy = p.P[i][1] - y, d = dx * dx + dy * dy; if (d < m) { m = d; mi = k; } }
+    return { d: Math.sqrt(m), k: mi };
+  }
+
+  function moverCoche(p, c, e, tick) {
+    c.e = e;
+    if (c.pen > 0) { c.pen--; c.patina = 0; return; }
+    if (e & E.RESCATE) { colocar(p, c, c.s, 0); c.pen = 45; return; }
+    // Dónde está
+    const i0 = Math.round(c.s / p.ds), q = cerca(p, c.x, c.y, i0, 30);
+    let dist = q.d;
+    if (dist > p.medio) dist = cerca(p, c.x, c.y, 0, p.N >> 1).d;
+    c.fuera = dist > p.medio + 4 ? 1 : 0;
+    let roce = F.roce, ag = 1;
+    if (c.fuera) { roce = F.fueraRoce; ag = F.fueraAgarre; }
+    for (const m of p.pastas) if (Math.hypot(m.x - c.x, m.y - c.y) < m.r) ag = F.pastaAgarre;
+    c.turbo = 0;
+    for (const t of p.turbos) { const dx = c.x - t.x, dy = c.y - t.y, cs = Math.cos(t.a), sn = Math.sin(t.a);
+      if (Math.abs(dx * cs + dy * sn) < 46 && Math.abs(-dx * sn + dy * cs) < 28) { c.vx += cs * F.turbo * DT; c.vy += sn * F.turbo * DT; c.turbo = 1; } }
+    // Motor, frenos y dirección
+    let cs = Math.cos(c.a), sn = Math.sin(c.a);
+    let av = c.vx * cs + c.vy * sn;
+    const vt = Math.hypot(c.vx, c.vy), clava = (e & E.FRENO) && vt > 35 && av > -20;   // ruedas bloqueadas
+    const g = ((e & E.DER) ? 1 : 0) - ((e & E.IZQ) ? 1 : 0);
+    if (g) c.a = envolver(c.a + g * F.giro * DT * (clava ? F.colada * Math.min(1, vt / 130) : Math.max(-1, Math.min(1, av / 130))));
+    cs = Math.cos(c.a); sn = Math.sin(c.a);
+    av = c.vx * cs + c.vy * sn; let lat = -c.vx * sn + c.vy * cs;
+    if (e & E.GAS) av += F.acel * DT;
+    if (clava) {                                   // la goma frena en contra del movimiento, no del morro
+      const k = Math.max(0, 1 - F.freno * (c.fuera ? .7 : 1) * (ag < .5 ? .3 : 1) * DT / vt); av *= k; lat *= k; ag *= F.bloqueo;
+    } else if (e & E.FRENO) av = av > 0 ? Math.max(0, av - F.freno * DT) : av - F.marchaAtras * DT;
+    av -= av * roce * DT;
+    const quiere = Math.abs(lat) * F.agarre, da = Math.min(quiere, F.agarreMax) * ag * DT;
+    c.patina = (quiere > F.agarreMax * .8 || (clava && vt > 110) || (ag < .5 && Math.abs(lat) > 30)) ? 1 : 0;
+    lat = Math.abs(lat) <= da ? 0 : lat - Math.sign(lat) * da;
+    c.vx = av * cs - lat * sn; c.vy = av * sn + lat * cs;
+    c.x += c.vx * DT; c.y += c.vy * DT;
+    // Bordes de la placa y componentes
+    const r = F.radio;
+    if (c.x < r) { c.x = r; c.vx = Math.abs(c.vx) * .4; } if (c.x > p.W - r) { c.x = p.W - r; c.vx = -Math.abs(c.vx) * .4; }
+    if (c.y < r) { c.y = r; c.vy = Math.abs(c.vy) * .4; } if (c.y > p.H - r) { c.y = p.H - r; c.vy = -Math.abs(c.vy) * .4; }
+    if (c.fuera) for (const b of p.solidos) {
+      const px = Math.max(b.x - b.w / 2, Math.min(b.x + b.w / 2, c.x)), py = Math.max(b.y - b.h / 2, Math.min(b.y + b.h / 2, c.y));
+      let dx = c.x - px, dy = c.y - py, d = Math.hypot(dx, dy);
+      if (d >= r) continue;
+      if (d < 1e-6) { dx = c.x - b.x; dy = c.y - b.y; d = Math.hypot(dx, dy) || 1; c.x += dx / d * 20; c.y += dy / d * 20; }
+      else { c.x = px + dx / d * r; c.y = py + dy / d * r; }
+      dx /= d; dy /= d; const vn = c.vx * dx + c.vy * dy; if (vn < 0) { c.vx -= 1.4 * vn * dx; c.vy -= 1.4 * vn * dy; }
+    }
+    avance(p, c, tick);
+  }
+
+  // Progreso en la vuelta. Solo cuenta si se sigue el trazado: los atajos no suman.
+  function avance(p, c, tick) {
+    const i0 = Math.round(c.s / p.ds), q = cerca(p, c.x, c.y, i0, 30);
+    if (q.d > p.medio + 70) return;
+    const j = i0 + q.k, i = mod(j, p.N);
+    const s = j * p.ds + (c.x - p.P[i][0]) * p.T[i][0] + (c.y - p.P[i][1]) * p.T[i][1], antes = c.s;
+    c.s = s;
+    const meta = (c.v + 1) * p.largo;
+    if (s >= meta && s > antes) {
+      const t = tick + 1 - Math.min(1, (s - meta) / (s - antes));   // milésimas entre dos fotogramas
+      if (c.v >= 0) { c.ult = (t - c.t0) / HZ; if (!c.mejor || c.ult < c.mejor) c.mejor = c.ult; }
+      c.t0 = t; c.v++;
+    }
+  }
+
+  function chocar(coches) {
+    const D = F.radio * 2;
+    for (let i = 0; i < coches.length; i++) for (let j = i + 1; j < coches.length; j++) {
+      const a = coches[i], b = coches[j]; if (a.pen || b.pen) continue;
+      let dx = b.x - a.x, dy = b.y - a.y; const d2 = dx * dx + dy * dy;
+      if (d2 >= D * D) continue;
+      const d = Math.sqrt(d2) || .01; if (d2 === 0) dx = .01; dx /= d; dy /= d;
+      const m = (D - d) / 2; a.x -= dx * m; a.y -= dy * m; b.x += dx * m; b.y += dy * m;
+      const vn = (b.vx - a.vx) * dx + (b.vy - a.vy) * dy;
+      if (vn < 0) { const k = vn * .7; a.vx += k * dx; a.vy += k * dy; b.vx -= k * dx; b.vy -= k * dy; }
+    }
+  }
+
+  /* Un paso de 1/60 s. m = { pista, coches, tick, choques, vueltas } */
+  function paso(m, entrada) {
+    for (const c of m.coches) {
+      moverCoche(m.pista, c, entrada(c), m.tick);
+      if (m.vueltas && !c.fin && c.v >= m.vueltas) c.fin = c.t0 / HZ;
+    }
+    if (m.choques) chocar(m.coches);
+    m.tick++;
+  }
+
+  /* Piloto automático. hab: 0..1, o: manía lateral en píxeles */
+  function piloto(p, c, hab, o) {
+    const v = Math.hypot(c.vx, c.vy), mira = 50 + v * .2, i = mod(Math.round((c.s + mira) / p.ds), p.N);
+    const tx = p.linea[i][0] - p.T[i][1] * o, ty = p.linea[i][1] + p.T[i][0] * o;
+    const d = envolver(Math.atan2(ty - c.y, tx - c.x) - c.a);
+    const ve = p.vel[mod(Math.round((c.s + v * .06) / p.ds), p.N)] * (.72 + .28 * hab);
+    let e = 0;
+    if (d > .05) e |= E.DER; else if (d < -.05) e |= E.IZQ;
+    if (v < ve && !(Math.abs(d) > 1.2 && v > 120)) e |= E.GAS; else if (v > ve * 1.06 + 8) e |= E.FRENO;
+    c.quieto = v < 14 && !c.pen ? (c.quieto || 0) + 1 : 0;
+    if (c.quieto > 100) { c.quieto = 0; e = E.RESCATE; }
+    return e;
+  }
+
+  // Tiempo de referencia (medallas): lo que tarda el piloto automático en una vuelta lanzada
+  function referencia(p) {
+    if (p.ref) return p.ref;
+    const c = nuevoCoche(0), m = { pista: p, coches: [c], tick: 0 };
+    colocar(p, c, -300, 0); c.v = -1;
+    while (c.v < 2 && m.tick < HZ * 200) paso(m, k => piloto(p, k, 1, 0));
+    return (p.ref = c.mejor || 60);
+  }
+
+  const orden = (a, b) => (a.fin && b.fin) ? a.fin - b.fin : a.fin ? -1 : b.fin ? 1 : b.s - a.s;
+  const CAMPOS = ['id', 'x', 'y', 'a', 'vx', 'vy', 's', 'e', 'v', 't0', 'mejor', 'ult', 'fin', 'pen'];
+  const empaquetar = c => CAMPOS.map(k => Math.round(c[k] * 1000) / 1000);
+  const desempaquetar = (c, a) => { CAMPOS.forEach((k, i) => { c[k] = a[i]; }); return c; };
+
+  return { HZ, DT, E, F, CIRCUITOS, pista, nuevoCoche, colocar, parrilla, paso, piloto, referencia, orden, empaquetar, desempaquetar, azar, mod, cerca };
+});
+</script><script id="srcNucleo" type="text/plain">/* Pista Impresa - salas y carreras. Es "el servidor" de verdad, sin nada de red:
+   lo ejecuta Node (servidor.js) o un hilo del navegador del anfitrión (hilo.js). */
+(function (raiz, fabrica) {
+  if (typeof module === 'object' && module.exports) module.exports = fabrica(require('./motor.js'));
+  else raiz.Nucleo = fabrica(raiz.Motor);
+})(typeof self !== 'undefined' ? self : this, function (M) {
+'use strict';
+const MAX_COCHES = 16, MAX_SALAS = 20, PUNTOS = [12, 10, 8, 7, 6, 5, 4, 3, 2, 1];
+const ESPERA_FINAL = 45;      // segundos para acabar desde que llega el primero
+const COLORES = 8;
+const BOTS = ['Resistor', 'Diodo', 'Bobina', 'Triac', 'Zener', 'Fusible', 'Relé', 'Buffer', 'Mosfet', 'Varistor', 'Puente', 'Reloj', 'Bus', 'Caché', 'Registro'];
+
+
+return function crear(op) {
+/* ---------- Jugadores y salas ---------- */
+const clientes = new Map(), salas = new Map(), records = {};
+let sigId = 1, sigSala = 1;
+const texto = (t, n, defecto) => (typeof t === 'string' ? t.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]/g, '').trim().slice(0, n) : '') || defecto;
+const entero = (v, a, b, d) => Number.isFinite(v) ? Math.max(a, Math.min(b, Math.round(v))) : d;
+
+/* env(texto, esFoto): cómo se le envía algo a este jugador. Lo pone quien conecta: WebSocket, WebRTC... */
+function nuevoCliente(env) {
+  const c = { id: sigId++, env, nombre: 'Piloto', color: 0, sala: null, mira: false, puntos: 0, cola: [], ack: 0, ultima: 0, vacio: 0, lleno: false, vivo: Date.now() };
+  clientes.set(c.id, c); enviar(c, { t: 'hola', id: c.id, urls: op.urls ? op.urls() : [] }); return c;
+}
+const enviar = (c, o) => c.env(JSON.stringify(o), false);
+function adios(c) { if (!clientes.delete(c.id)) return; salir(c); }
+
+const listaSalas = () => ({ t: 'salas', l: [...salas.values()].map(s => ({ id: s.id, n: s.nombre, p: s.pista, j: s.gente.length, f: s.fase })) });
+function avisarSalas() { const m = listaSalas(); for (const c of clientes.values()) if (!c.sala) enviar(c, m); }
+function estadoSala(s) {
+  return { t: 'sala', id: s.id, n: s.nombre, jefe: s.jefe, pista: s.pista, vueltas: s.vueltas, choques: s.choques, bots: s.bots, fase: s.fase, record: records[s.pista] || null,
+    g: s.gente.map(c => ({ id: c.id, n: c.nombre, c: c.color, m: c.mira, p: c.puntos })) };
+}
+const atodos = (s, o) => { for (const c of s.gente) enviar(c, o); };
+function avisar(s) { atodos(s, estadoSala(s)); avisarSalas(); }
+
+function entrar(c, s) {
+  salir(c); c.sala = s; c.puntos = 0; c.mira = false; s.gente.push(c);
+  avisar(s); if (s.fase === 'carrera') enviar(c, s.anuncio);
+}
+function salir(c) {
+  const s = c.sala; if (!s) return; c.sala = null;
+  s.gente = s.gente.filter(g => g !== c);
+  if (s.m) s.m.coches = s.m.coches.filter(k => k.id !== c.id);
+  if (!s.gente.length) { salas.delete(s.id); return avisarSalas(); }
+  if (s.jefe === c.id) s.jefe = s.gente[0].id;
+  avisar(s);
+}
+
+function recibir(c, m) {
+  const s = c.sala, jefe = s && s.jefe === c.id;
+  switch (m.t) {
+    case 'i': {                                  // teclas: [primer número de secuencia, teclas...]
+      if (!s || !s.m || s.m.tick < 0 || !Array.isArray(m.e) || !Number.isInteger(m.q)) return;
+      m.e.slice(0, 20).forEach((e, k) => { if (m.q + k > c.ack + c.cola.length) c.cola.push(e & 31); });
+      while (c.cola.length > 12) { c.cola.shift(); c.ack++; }       // nadie corre más deprisa que el reloj del servidor
+      return;
+    }
+    case 'p': return enviar(c, { t: 'p' });       // latido
+    case 'yo': c.nombre = texto(m.n, 14, 'Piloto ' + c.id); c.color = entero(m.c, 0, COLORES - 1, 0); if (s) avisar(s); else enviar(c, listaSalas()); return;
+    case 'crear': {
+      if (salas.size >= (op.maxSalas || MAX_SALAS)) return enviar(c, { t: 'error', x: 'Hay demasiadas salas abiertas. Entra en una de ellas.' });
+      const n = { id: sigSala++, nombre: texto(m.n, 24, 'Sala de ' + c.nombre), jefe: c.id, pista: 'placa', vueltas: 5, choques: true, bots: 0, fase: 'sala', gente: [], m: null };
+      salas.set(n.id, n); return entrar(c, n);
+    }
+    case 'entrar': { const d = salas.get(m.id); return d ? entrar(c, d) : enviar(c, listaSalas()); }
+    case 'salir': salir(c); return enviar(c, listaSalas());
+    case 'mirar': if (s && s.fase === 'sala') { c.mira = !!m.v; avisar(s); } return;
+    case 'ajustes':
+      if (!jefe || s.fase !== 'sala') return;
+      if (M.CIRCUITOS.some(k => k.id === m.pista)) s.pista = m.pista;
+      s.vueltas = entero(m.vueltas, 1, 30, s.vueltas); s.bots = entero(m.bots, 0, 15, s.bots);
+      if (typeof m.choques === 'boolean') s.choques = m.choques;
+      return avisar(s);
+    case 'ceros': if (jefe) { s.gente.forEach(g => { g.puntos = 0; }); avisar(s); } return;
+    case 'fuera': { const g = jefe && s.gente.find(k => k.id === m.id && k !== c); if (g) { salir(g); enviar(g, { t: 'error', x: 'El anfitrión te ha sacado de la sala.', salas: 1 }); enviar(g, listaSalas()); } return; }
+    case 'empezar': if (jefe && s.fase === 'sala') empezar(s, c); return;
+    case 'acabar': if (jefe && s.fase === 'carrera') terminar(s, true); return;
+  }
+}
+
+/* ---------- Carreras ---------- */
+function empezar(s, c) {
+  const pilotos = s.gente.filter(g => !g.mira).slice(0, MAX_COCHES);
+  const nb = Math.min(s.bots, MAX_COCHES - pilotos.length);
+  if (!pilotos.length && !nb) return enviar(c, { t: 'error', x: 'No hay nadie en la parrilla: añade bots o deja de ser espectador.' });
+  // Salen delante los que llevan menos puntos; a igualdad, por sorteo
+  const orden = pilotos.map(g => [g, g.puntos + Math.random() * .9]).sort((a, b) => a[1] - b[1]).map(k => k[0]);
+  const p = M.pista(s.pista), coches = [], meta = [];
+  s.bot = {};
+  for (let i = 0; i < nb; i++) { const id = -1 - i; coches.push(M.nuevoCoche(id)); meta.push({ id, n: BOTS[i % BOTS.length], c: (i * 3 + 1) % COLORES, b: 1 }); s.bot[id] = [.95 - .8 * i / Math.max(4, nb), (i % 5 - 2) * 13]; }
+  for (const g of orden) { coches.push(M.nuevoCoche(g.id)); meta.push({ id: g.id, n: g.nombre, c: g.color }); }
+  for (const g of s.gente) { g.cola = []; g.ack = 0; g.ultima = 0; g.vacio = 0; g.lleno = false; }
+  coches.reverse(); M.parrilla(p, coches);
+  s.m = { pista: p, coches, tick: -4 * M.HZ, choques: s.choques, vueltas: s.vueltas };
+  s.fase = 'carrera'; s.tope = 0; s.limite = Math.max(180, M.referencia(p) * s.vueltas * 4) * M.HZ; s.puntuados = new Set();
+  s.anuncio = { t: 'carrera', pista: s.pista, vueltas: s.vueltas, choques: s.choques, meta };
+  avisar(s); atodos(s, s.anuncio);
+}
+function teclas(s, c) {
+  if (c.id < 0) return M.piloto(s.m.pista, c, s.bot[c.id][0], s.bot[c.id][1]);
+  const g = clientes.get(c.id); if (!g) return 0;
+  // Pequeño colchón contra el vaivén de la red
+  if (!g.lleno && g.cola.length >= 2) g.lleno = true;
+  if (g.lleno && g.cola.length) { g.ultima = g.cola.shift(); g.ack++; g.vacio = 0; }
+  else { g.lleno = false; if (++g.vacio > 30) g.ultima = 0; }
+  return c.fin ? M.piloto(s.m.pista, c, .3, 0) : g.ultima;           // tras la meta, vuelta de honor automática
+}
+function tic(s) {
+  const m = s.m;
+  if (m.tick < 0) m.tick++;
+  else {
+    M.paso(m, c => teclas(s, c));
+    for (const c of m.coches) if (c.id > 0 && c.mejor && (!records[s.pista] || c.mejor < records[s.pista].t)) records[s.pista] = { t: c.mejor, n: clientes.get(c.id).nombre };
+    if (!s.tope && m.coches.some(c => c.fin)) s.tope = m.tick + ESPERA_FINAL * M.HZ;
+    const humanos = m.coches.filter(c => c.id > 0), espera = humanos.length ? humanos : m.coches;
+    if (!m.coches.length || espera.every(c => c.fin) || (s.tope && m.tick > s.tope) || m.tick > s.limite) {
+      s.cola = (s.cola || 0) + 1; if (s.cola > 2.5 * M.HZ || !m.coches.length) return terminar(s);
+    }
+  }
+  if (m.tick % 2 === 0) {
+    const k = m.coches.map(M.empaquetar);
+    const comun = JSON.stringify(k), tope = s.tope ? Math.max(0, Math.ceil((s.tope - m.tick) / M.HZ)) : -1;
+    for (const g of s.gente) g.env(`{"t":"s","k":${m.tick},"q":${g.ack},"r":${tope},"c":${comun}}`, true);
+  }
+}
+function terminar(s, anulada) {
+  const m = s.m, orden = m.coches.slice().sort(M.orden), nombre = new Map(s.anuncio.meta.map(k => [k.id, k]));
+  const r = orden.map((c, i) => {
+    const pts = !anulada && c.fin ? PUNTOS[i] || 0 : 0, g = clientes.get(c.id); if (g && g.sala === s) g.puntos += pts;
+    return { id: c.id, n: nombre.get(c.id).n, c: nombre.get(c.id).c, fin: c.fin, mejor: c.mejor, v: Math.max(0, c.v), pts };
+  });
+  s.fase = 'sala'; s.m = null; s.cola = 0;
+  avisar(s); atodos(s, { t: 'fin', r, anulada: !!anulada });
+}
+
+/* ---------- Reloj ---------- */
+let antes = performance.now(), resto = 0;
+setInterval(() => {
+  const a = performance.now(); resto = Math.min(resto + a - antes, 250); antes = a;
+  while (resto >= 1000 / M.HZ) { resto -= 1000 / M.HZ; for (const s of salas.values()) if (s.m) tic(s); }
+}, 5);
+return { clientes, nuevoCliente, adios, recibir };
+};
+});
+</script><script id="srcHilo" type="text/plain">/* Hilo (Web Worker) que hace de servidor dentro del navegador del anfitrión.
+   Mensajes de la página: { n, alta | baja | d }, donde n es el número de conexión y d el texto recibido. */
+if (!self.Nucleo) importScripts('motor.js', 'nucleo.js');
+const servidor = Nucleo({ maxSalas: 1 }), quien = new Map();
+const baja = n => { const c = quien.get(n); if (c) { quien.delete(n); servidor.adios(c); } };
+onmessage = e => {
+  const { n, d } = e.data;
+  if (e.data.alta) quien.set(n, servidor.nuevoCliente((t, foto) => postMessage({ n, d: t, foto })));
+  else if (e.data.baja) baja(n);
+  else { const c = quien.get(n); if (!c) return; c.vivo = Date.now(); let j; try { j = JSON.parse(d); } catch (x) { return; } if (j && typeof j === 'object') try { servidor.recibir(c, j); } catch (x) { console.error('Mensaje no válido:', x.message); } }
+};
+setInterval(() => { for (const [n, c] of quien) if (n && Date.now() - c.vivo > 25000) { baja(n); postMessage({ n, cortar: 1 }); } }, 5000);
+</script><script>/* PeerJS 1.5.5, licencia MIT, https://peerjs.com */
+(()=>{function e(e,t,n,r){Object.defineProperty(e,t,{get:n,set:r,enumerable:!0,configurable:!0})}function t(e){return e&&e.__esModule?e.default:e}class n{constructor(){this.chunkedMTU=16300,this._dataCount=1,this.chunk=e=>{let t=[],n=e.byteLength,r=Math.ceil(n/this.chunkedMTU),i=0,s=0;for(;s<n;){let o=Math.min(n,s+this.chunkedMTU),a=e.slice(s,o),c={__peerData:this._dataCount,n:i,data:a,total:r};t.push(c),s=o,i++}return this._dataCount++,t}}}class r{append_buffer(e){this.flush(),this._parts.push(e)}append(e){this._pieces.push(e)}flush(){if(this._pieces.length>0){let e=new Uint8Array(this._pieces);this._parts.push(e),this._pieces=[]}}toArrayBuffer(){let e=[];for(let t of this._parts)e.push(t);return function(e){let t=0;for(let n of e)t+=n.byteLength;let n=new Uint8Array(t),r=0;for(let t of e){let e=new Uint8Array(t.buffer,t.byteOffset,t.byteLength);n.set(e,r),r+=t.byteLength}return n}(e).buffer}constructor(){this.encoder=new TextEncoder,this._pieces=[],this._parts=[]}}function i(e){return new o(e).unpack()}function s(e){let t=new a,n=t.pack(e);return n instanceof Promise?n.then(()=>t.getBuffer()):t.getBuffer()}class o{unpack(){let e,t=this.unpack_uint8();if(t<128)return t;if((224^t)<32)return(224^t)-32;if((e=160^t)<=15)return this.unpack_raw(e);if((e=176^t)<=15)return this.unpack_string(e);if((e=144^t)<=15)return this.unpack_array(e);if((e=128^t)<=15)return this.unpack_map(e);switch(t){case 192:return null;case 193:case 212:case 213:case 214:case 215:return;case 194:return!1;case 195:return!0;case 202:return this.unpack_float();case 203:return this.unpack_double();case 204:return this.unpack_uint8();case 205:return this.unpack_uint16();case 206:return this.unpack_uint32();case 207:return this.unpack_uint64();case 208:return this.unpack_int8();case 209:return this.unpack_int16();case 210:return this.unpack_int32();case 211:return this.unpack_int64();case 216:return e=this.unpack_uint16(),this.unpack_string(e);case 217:return e=this.unpack_uint32(),this.unpack_string(e);case 218:return e=this.unpack_uint16(),this.unpack_raw(e);case 219:return e=this.unpack_uint32(),this.unpack_raw(e);case 220:return e=this.unpack_uint16(),this.unpack_array(e);case 221:return e=this.unpack_uint32(),this.unpack_array(e);case 222:return e=this.unpack_uint16(),this.unpack_map(e);case 223:return e=this.unpack_uint32(),this.unpack_map(e)}}unpack_uint8(){let e=255&this.dataView[this.index];return this.index++,e}unpack_uint16(){let e=this.read(2),t=(255&e[0])*256+(255&e[1]);return this.index+=2,t}unpack_uint32(){let e=this.read(4),t=((256*e[0]+e[1])*256+e[2])*256+e[3];return this.index+=4,t}unpack_uint64(){let e=this.read(8),t=((((((256*e[0]+e[1])*256+e[2])*256+e[3])*256+e[4])*256+e[5])*256+e[6])*256+e[7];return this.index+=8,t}unpack_int8(){let e=this.unpack_uint8();return e<128?e:e-256}unpack_int16(){let e=this.unpack_uint16();return e<32768?e:e-65536}unpack_int32(){let e=this.unpack_uint32();return e<0x80000000?e:e-0x100000000}unpack_int64(){let e=this.unpack_uint64();return e<0x8000000000000000?e:e-0xffffffffffffffff}unpack_raw(e){if(this.length<this.index+e)throw Error(`BinaryPackFailure: index is out of range ${this.index} ${e} ${this.length}`);let t=this.dataBuffer.slice(this.index,this.index+e);return this.index+=e,t}unpack_string(e){let t,n,r=this.read(e),i=0,s="";for(;i<e;)(t=r[i])<160?(n=t,i++):(192^t)<32?(n=(31&t)<<6|63&r[i+1],i+=2):(224^t)<16?(n=(15&t)<<12|(63&r[i+1])<<6|63&r[i+2],i+=3):(n=(7&t)<<18|(63&r[i+1])<<12|(63&r[i+2])<<6|63&r[i+3],i+=4),s+=String.fromCodePoint(n);return this.index+=e,s}unpack_array(e){let t=Array(e);for(let n=0;n<e;n++)t[n]=this.unpack();return t}unpack_map(e){let t={};for(let n=0;n<e;n++)t[this.unpack()]=this.unpack();return t}unpack_float(){let e=this.unpack_uint32();return(0==e>>31?1:-1)*(8388607&e|8388608)*2**((e>>23&255)-127-23)}unpack_double(){let e=this.unpack_uint32(),t=this.unpack_uint32(),n=(e>>20&2047)-1023;return(0==e>>31?1:-1)*((1048575&e|1048576)*2**(n-20)+t*2**(n-52))}read(e){let t=this.index;if(t+e<=this.length)return this.dataView.subarray(t,t+e);throw Error("BinaryPackFailure: read index out of range")}constructor(e){this.index=0,this.dataBuffer=e,this.dataView=new Uint8Array(this.dataBuffer),this.length=this.dataBuffer.byteLength}}class a{getBuffer(){return this._bufferBuilder.toArrayBuffer()}pack(e){if("string"==typeof e)this.pack_string(e);else if("number"==typeof e)Math.floor(e)===e?this.pack_integer(e):this.pack_double(e);else if("boolean"==typeof e)!0===e?this._bufferBuilder.append(195):!1===e&&this._bufferBuilder.append(194);else if(void 0===e)this._bufferBuilder.append(192);else if("object"==typeof e)if(null===e)this._bufferBuilder.append(192);else{let t=e.constructor;if(e instanceof Array){let t=this.pack_array(e);if(t instanceof Promise)return t.then(()=>this._bufferBuilder.flush())}else if(e instanceof ArrayBuffer)this.pack_bin(new Uint8Array(e));else if("BYTES_PER_ELEMENT"in e)this.pack_bin(new Uint8Array(e.buffer,e.byteOffset,e.byteLength));else if(e instanceof Date)this.pack_string(e.toString());else if(e instanceof Blob)return e.arrayBuffer().then(e=>{this.pack_bin(new Uint8Array(e)),this._bufferBuilder.flush()});else if(t==Object||t.toString().startsWith("class")){let t=this.pack_object(e);if(t instanceof Promise)return t.then(()=>this._bufferBuilder.flush())}else throw Error(`Type "${t.toString()}" not yet supported`)}else throw Error(`Type "${typeof e}" not yet supported`);this._bufferBuilder.flush()}pack_bin(e){let t=e.length;if(t<=15)this.pack_uint8(160+t);else if(t<=65535)this._bufferBuilder.append(218),this.pack_uint16(t);else if(t<=0xffffffff)this._bufferBuilder.append(219),this.pack_uint32(t);else throw Error("Invalid length");this._bufferBuilder.append_buffer(e)}pack_string(e){let t=this._textEncoder.encode(e),n=t.length;if(n<=15)this.pack_uint8(176+n);else if(n<=65535)this._bufferBuilder.append(216),this.pack_uint16(n);else if(n<=0xffffffff)this._bufferBuilder.append(217),this.pack_uint32(n);else throw Error("Invalid length");this._bufferBuilder.append_buffer(t)}pack_array(e){let t=e.length;if(t<=15)this.pack_uint8(144+t);else if(t<=65535)this._bufferBuilder.append(220),this.pack_uint16(t);else if(t<=0xffffffff)this._bufferBuilder.append(221),this.pack_uint32(t);else throw Error("Invalid length");let n=r=>{if(r<t){let t=this.pack(e[r]);return t instanceof Promise?t.then(()=>n(r+1)):n(r+1)}};return n(0)}pack_integer(e){if(e>=-32&&e<=127)this._bufferBuilder.append(255&e);else if(e>=0&&e<=255)this._bufferBuilder.append(204),this.pack_uint8(e);else if(e>=-128&&e<=127)this._bufferBuilder.append(208),this.pack_int8(e);else if(e>=0&&e<=65535)this._bufferBuilder.append(205),this.pack_uint16(e);else if(e>=-32768&&e<=32767)this._bufferBuilder.append(209),this.pack_int16(e);else if(e>=0&&e<=0xffffffff)this._bufferBuilder.append(206),this.pack_uint32(e);else if(e>=-0x80000000&&e<=0x7fffffff)this._bufferBuilder.append(210),this.pack_int32(e);else if(e>=-0x8000000000000000&&e<=0x8000000000000000)this._bufferBuilder.append(211),this.pack_int64(e);else if(e>=0&&e<=0xffffffffffffffff)this._bufferBuilder.append(207),this.pack_uint64(e);else throw Error("Invalid integer")}pack_double(e){let t=0;e<0&&(t=1,e=-e);let n=Math.floor(Math.log(e)/Math.LN2),r=Math.floor((e/2**n-1)*0x10000000000000),i=t<<31|n+1023<<20|r/0x100000000&1048575;this._bufferBuilder.append(203),this.pack_int32(i),this.pack_int32(r%0x100000000)}pack_object(e){let t=Object.keys(e),n=t.length;if(n<=15)this.pack_uint8(128+n);else if(n<=65535)this._bufferBuilder.append(222),this.pack_uint16(n);else if(n<=0xffffffff)this._bufferBuilder.append(223),this.pack_uint32(n);else throw Error("Invalid length");let r=n=>{if(n<t.length){let i=t[n];if(e.hasOwnProperty(i)){this.pack(i);let t=this.pack(e[i]);if(t instanceof Promise)return t.then(()=>r(n+1))}return r(n+1)}};return r(0)}pack_uint8(e){this._bufferBuilder.append(e)}pack_uint16(e){this._bufferBuilder.append(e>>8),this._bufferBuilder.append(255&e)}pack_uint32(e){let t=0|e;this._bufferBuilder.append((0xff000000&t)>>>24),this._bufferBuilder.append((0xff0000&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t)}pack_uint64(e){let t=e/0x100000000,n=e%0x100000000;this._bufferBuilder.append((0xff000000&t)>>>24),this._bufferBuilder.append((0xff0000&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t),this._bufferBuilder.append((0xff000000&n)>>>24),this._bufferBuilder.append((0xff0000&n)>>>16),this._bufferBuilder.append((65280&n)>>>8),this._bufferBuilder.append(255&n)}pack_int8(e){this._bufferBuilder.append(255&e)}pack_int16(e){this._bufferBuilder.append((65280&e)>>8),this._bufferBuilder.append(255&e)}pack_int32(e){this._bufferBuilder.append(e>>>24&255),this._bufferBuilder.append((0xff0000&e)>>>16),this._bufferBuilder.append((65280&e)>>>8),this._bufferBuilder.append(255&e)}pack_int64(e){let t=Math.floor(e/0x100000000),n=e%0x100000000;this._bufferBuilder.append((0xff000000&t)>>>24),this._bufferBuilder.append((0xff0000&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t),this._bufferBuilder.append((0xff000000&n)>>>24),this._bufferBuilder.append((0xff0000&n)>>>16),this._bufferBuilder.append((65280&n)>>>8),this._bufferBuilder.append(255&n)}constructor(){this._bufferBuilder=new r,this._textEncoder=new TextEncoder}}"use strict";let c=!0,p=!0;function d(e,t,n){let r=e.match(t);return r&&r.length>=n&&parseInt(r[n],10)}function l(e,t,n){if(!e.RTCPeerConnection)return;let r=e.RTCPeerConnection.prototype,i=r.addEventListener;r.addEventListener=function(e,r){if(e!==t)return i.apply(this,arguments);let s=e=>{let t=n(e);t&&(r.handleEvent?r.handleEvent(t):r(t))};return this._eventMap=this._eventMap||{},this._eventMap[t]||(this._eventMap[t]=new Map),this._eventMap[t].set(r,s),i.apply(this,[e,s])};let s=r.removeEventListener;r.removeEventListener=function(e,n){if(e!==t||!this._eventMap||!this._eventMap[t]||!this._eventMap[t].has(n))return s.apply(this,arguments);let r=this._eventMap[t].get(n);return this._eventMap[t].delete(n),0===this._eventMap[t].size&&delete this._eventMap[t],0===Object.keys(this._eventMap).length&&delete this._eventMap,s.apply(this,[e,r])},Object.defineProperty(r,"on"+t,{get(){return this["_on"+t]},set(e){this["_on"+t]&&(this.removeEventListener(t,this["_on"+t]),delete this["_on"+t]),e&&this.addEventListener(t,this["_on"+t]=e)},enumerable:!0,configurable:!0})}function h(e){return"boolean"!=typeof e?Error("Argument type: "+typeof e+". Please use a boolean."):(c=e,e?"adapter.js logging disabled":"adapter.js logging enabled")}function u(e){return"boolean"!=typeof e?Error("Argument type: "+typeof e+". Please use a boolean."):(p=!e,"adapter.js deprecation warnings "+(e?"disabled":"enabled"))}function f(){"object"==typeof window&&(c||"undefined"!=typeof console&&"function"==typeof console.log&&console.log.apply(console,arguments))}function m(e,t){p&&console.warn(e+" is deprecated, please use "+t+" instead.")}function _(e){return"[object Object]"===Object.prototype.toString.call(e)}function g(e,t,n){let r=n?"outbound-rtp":"inbound-rtp",i=new Map;if(null===t)return i;let s=[];return e.forEach(e=>{"track"===e.type&&e.trackIdentifier===t.id&&s.push(e)}),s.forEach(t=>{e.forEach(n=>{n.type===r&&n.trackId===t.id&&function e(t,n,r){!n||r.has(n.id)||(r.set(n.id,n),Object.keys(n).forEach(i=>{i.endsWith("Id")?e(t,t.get(n[i]),r):i.endsWith("Ids")&&n[i].forEach(n=>{e(t,t.get(n),r)})}))}(e,n,i)})}),i}"use strict";var y={};function C(e,t){let n=e&&e.navigator;if(!n.mediaDevices)return;let r=function(e){if("object"!=typeof e||e.mandatory||e.optional)return e;let t={};return Object.keys(e).forEach(n=>{if("require"===n||"advanced"===n||"mediaSource"===n)return;let r="object"==typeof e[n]?e[n]:{ideal:e[n]};void 0!==r.exact&&"number"==typeof r.exact&&(r.min=r.max=r.exact);let i=function(e,t){return e?e+t.charAt(0).toUpperCase()+t.slice(1):"deviceId"===t?"sourceId":t};if(void 0!==r.ideal){t.optional=t.optional||[];let e={};"number"==typeof r.ideal?(e[i("min",n)]=r.ideal,t.optional.push(e),(e={})[i("max",n)]=r.ideal):e[i("",n)]=r.ideal,t.optional.push(e)}void 0!==r.exact&&"number"!=typeof r.exact?(t.mandatory=t.mandatory||{},t.mandatory[i("",n)]=r.exact):["min","max"].forEach(e=>{void 0!==r[e]&&(t.mandatory=t.mandatory||{},t.mandatory[i(e,n)]=r[e])})}),e.advanced&&(t.optional=(t.optional||[]).concat(e.advanced)),t},i=function(e,i){if(t.version>=61)return i(e);if((e=JSON.parse(JSON.stringify(e)))&&"object"==typeof e.audio){let t=function(e,t,n){t in e&&!(n in e)&&(e[n]=e[t],delete e[t])};t((e=JSON.parse(JSON.stringify(e))).audio,"autoGainControl","googAutoGainControl"),t(e.audio,"noiseSuppression","googNoiseSuppression"),e.audio=r(e.audio)}if(e&&"object"==typeof e.video){let s=e.video.facingMode;s=s&&("object"==typeof s?s:{ideal:s});let o=t.version<66;if(s&&("user"===s.exact||"environment"===s.exact||"user"===s.ideal||"environment"===s.ideal)&&!(n.mediaDevices.getSupportedConstraints&&n.mediaDevices.getSupportedConstraints().facingMode&&!o)){let t;if(delete e.video.facingMode,"environment"===s.exact||"environment"===s.ideal?t=["back","rear"]:("user"===s.exact||"user"===s.ideal)&&(t=["front"]),t)return n.mediaDevices.enumerateDevices().then(n=>{let o=(n=n.filter(e=>"videoinput"===e.kind)).find(e=>t.some(t=>e.label.toLowerCase().includes(t)));return!o&&n.length&&t.includes("back")&&(o=n[n.length-1]),o&&(e.video.deviceId=s.exact?{exact:o.deviceId}:{ideal:o.deviceId}),e.video=r(e.video),f("chrome: "+JSON.stringify(e)),i(e)})}e.video=r(e.video)}return f("chrome: "+JSON.stringify(e)),i(e)},s=function(e){return t.version>=64?e:{name:({PermissionDeniedError:"NotAllowedError",PermissionDismissedError:"NotAllowedError",InvalidStateError:"NotAllowedError",DevicesNotFoundError:"NotFoundError",ConstraintNotSatisfiedError:"OverconstrainedError",TrackStartError:"NotReadableError",MediaDeviceFailedDueToShutdown:"NotAllowedError",MediaDeviceKillSwitchOn:"NotAllowedError",TabCaptureError:"AbortError",ScreenCaptureError:"AbortError",DeviceCaptureError:"AbortError"})[e.name]||e.name,message:e.message,constraint:e.constraint||e.constraintName,toString(){return this.name+(this.message&&": ")+this.message}}};if(n.getUserMedia=(function(e,t,r){i(e,e=>{n.webkitGetUserMedia(e,t,e=>{r&&r(s(e))})})}).bind(n),n.mediaDevices.getUserMedia){let e=n.mediaDevices.getUserMedia.bind(n.mediaDevices);n.mediaDevices.getUserMedia=function(t){return i(t,t=>e(t).then(e=>{if(t.audio&&!e.getAudioTracks().length||t.video&&!e.getVideoTracks().length)throw e.getTracks().forEach(e=>{e.stop()}),new DOMException("","NotFoundError");return e},e=>Promise.reject(s(e))))}}}"use strict";function v(e){e.MediaStream=e.MediaStream||e.webkitMediaStream}function b(e){if("object"!=typeof e||!e.RTCPeerConnection||"ontrack"in e.RTCPeerConnection.prototype)l(e,"track",e=>(e.transceiver||Object.defineProperty(e,"transceiver",{value:{receiver:e.receiver}}),e));else{Object.defineProperty(e.RTCPeerConnection.prototype,"ontrack",{get(){return this._ontrack},set(e){this._ontrack&&this.removeEventListener("track",this._ontrack),this.addEventListener("track",this._ontrack=e)},enumerable:!0,configurable:!0});let t=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){return this._ontrackpoly||(this._ontrackpoly=t=>{t.stream.addEventListener("addtrack",n=>{let r;r=e.RTCPeerConnection.prototype.getReceivers?this.getReceivers().find(e=>e.track&&e.track.id===n.track.id):{track:n.track};let i=new Event("track");i.track=n.track,i.receiver=r,i.transceiver={receiver:r},i.streams=[t.stream],this.dispatchEvent(i)}),t.stream.getTracks().forEach(n=>{let r;r=e.RTCPeerConnection.prototype.getReceivers?this.getReceivers().find(e=>e.track&&e.track.id===n.id):{track:n};let i=new Event("track");i.track=n,i.receiver=r,i.transceiver={receiver:r},i.streams=[t.stream],this.dispatchEvent(i)})},this.addEventListener("addstream",this._ontrackpoly)),t.apply(this,arguments)}}}function T(e){if("object"==typeof e&&e.RTCPeerConnection&&!("getSenders"in e.RTCPeerConnection.prototype)&&"createDTMFSender"in e.RTCPeerConnection.prototype){let t=function(e,t){return{track:t,get dtmf(){return void 0===this._dtmf&&("audio"===t.kind?this._dtmf=e.createDTMFSender(t):this._dtmf=null),this._dtmf},_pc:e}};if(!e.RTCPeerConnection.prototype.getSenders){e.RTCPeerConnection.prototype.getSenders=function(){return this._senders=this._senders||[],this._senders.slice()};let n=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addTrack=function(e,r){let i=n.apply(this,arguments);return i||(i=t(this,e),this._senders.push(i)),i};let r=e.RTCPeerConnection.prototype.removeTrack;e.RTCPeerConnection.prototype.removeTrack=function(e){r.apply(this,arguments);let t=this._senders.indexOf(e);-1!==t&&this._senders.splice(t,1)}}let n=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(e){this._senders=this._senders||[],n.apply(this,[e]),e.getTracks().forEach(e=>{this._senders.push(t(this,e))})};let r=e.RTCPeerConnection.prototype.removeStream;e.RTCPeerConnection.prototype.removeStream=function(e){this._senders=this._senders||[],r.apply(this,[e]),e.getTracks().forEach(e=>{let t=this._senders.find(t=>t.track===e);t&&this._senders.splice(this._senders.indexOf(t),1)})}}else if("object"==typeof e&&e.RTCPeerConnection&&"getSenders"in e.RTCPeerConnection.prototype&&"createDTMFSender"in e.RTCPeerConnection.prototype&&e.RTCRtpSender&&!("dtmf"in e.RTCRtpSender.prototype)){let t=e.RTCPeerConnection.prototype.getSenders;e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e},Object.defineProperty(e.RTCRtpSender.prototype,"dtmf",{get(){return void 0===this._dtmf&&("audio"===this.track.kind?this._dtmf=this._pc.createDTMFSender(this.track):this._dtmf=null),this._dtmf}})}}function S(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender&&e.RTCRtpReceiver))return;if(!("getStats"in e.RTCRtpSender.prototype)){let t=e.RTCPeerConnection.prototype.getSenders;t&&(e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e});let n=e.RTCPeerConnection.prototype.addTrack;n&&(e.RTCPeerConnection.prototype.addTrack=function(){let e=n.apply(this,arguments);return e._pc=this,e}),e.RTCRtpSender.prototype.getStats=function(){let e=this;return this._pc.getStats().then(t=>g(t,e.track,!0))}}if(!("getStats"in e.RTCRtpReceiver.prototype)){let t=e.RTCPeerConnection.prototype.getReceivers;t&&(e.RTCPeerConnection.prototype.getReceivers=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e}),l(e,"track",e=>(e.receiver._pc=e.srcElement,e)),e.RTCRtpReceiver.prototype.getStats=function(){let e=this;return this._pc.getStats().then(t=>g(t,e.track,!1))}}if(!("getStats"in e.RTCRtpSender.prototype&&"getStats"in e.RTCRtpReceiver.prototype))return;let t=e.RTCPeerConnection.prototype.getStats;e.RTCPeerConnection.prototype.getStats=function(){if(arguments.length>0&&arguments[0]instanceof e.MediaStreamTrack){let e,t,n,r=arguments[0];return(this.getSenders().forEach(t=>{t.track===r&&(e?n=!0:e=t)}),this.getReceivers().forEach(e=>(e.track===r&&(t?n=!0:t=e),e.track===r)),n||e&&t)?Promise.reject(new DOMException("There are more than one sender or receiver for the track.","InvalidAccessError")):e?e.getStats():t?t.getStats():Promise.reject(new DOMException("There is no sender or receiver for the track.","InvalidAccessError"))}return t.apply(this,arguments)}}function k(e){e.RTCPeerConnection.prototype.getLocalStreams=function(){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},Object.keys(this._shimmedLocalStreams).map(e=>this._shimmedLocalStreams[e][0])};let t=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addTrack=function(e,n){if(!n)return t.apply(this,arguments);this._shimmedLocalStreams=this._shimmedLocalStreams||{};let r=t.apply(this,arguments);return this._shimmedLocalStreams[n.id]?-1===this._shimmedLocalStreams[n.id].indexOf(r)&&this._shimmedLocalStreams[n.id].push(r):this._shimmedLocalStreams[n.id]=[n,r],r};let n=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(e){this._shimmedLocalStreams=this._shimmedLocalStreams||{},e.getTracks().forEach(e=>{if(this.getSenders().find(t=>t.track===e))throw new DOMException("Track already exists.","InvalidAccessError")});let t=this.getSenders();n.apply(this,arguments);let r=this.getSenders().filter(e=>-1===t.indexOf(e));this._shimmedLocalStreams[e.id]=[e].concat(r)};let r=e.RTCPeerConnection.prototype.removeStream;e.RTCPeerConnection.prototype.removeStream=function(e){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},delete this._shimmedLocalStreams[e.id],r.apply(this,arguments)};let i=e.RTCPeerConnection.prototype.removeTrack;e.RTCPeerConnection.prototype.removeTrack=function(e){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},e&&Object.keys(this._shimmedLocalStreams).forEach(t=>{let n=this._shimmedLocalStreams[t].indexOf(e);-1!==n&&this._shimmedLocalStreams[t].splice(n,1),1===this._shimmedLocalStreams[t].length&&delete this._shimmedLocalStreams[t]}),i.apply(this,arguments)}}function R(e,t){if(!e.RTCPeerConnection)return;if(e.RTCPeerConnection.prototype.addTrack&&t.version>=65)return k(e);let n=e.RTCPeerConnection.prototype.getLocalStreams;e.RTCPeerConnection.prototype.getLocalStreams=function(){let e=n.apply(this);return this._reverseStreams=this._reverseStreams||{},e.map(e=>this._reverseStreams[e.id])};let r=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(t){if(this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{},t.getTracks().forEach(e=>{if(this.getSenders().find(t=>t.track===e))throw new DOMException("Track already exists.","InvalidAccessError")}),!this._reverseStreams[t.id]){let n=new e.MediaStream(t.getTracks());this._streams[t.id]=n,this._reverseStreams[n.id]=t,t=n}r.apply(this,[t])};let i=e.RTCPeerConnection.prototype.removeStream;function s(e,t){let n=t.sdp;return Object.keys(e._reverseStreams||[]).forEach(t=>{let r=e._reverseStreams[t],i=e._streams[r.id];n=n.replace(RegExp(i.id,"g"),r.id)}),new RTCSessionDescription({type:t.type,sdp:n})}e.RTCPeerConnection.prototype.removeStream=function(e){this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{},i.apply(this,[this._streams[e.id]||e]),delete this._reverseStreams[this._streams[e.id]?this._streams[e.id].id:e.id],delete this._streams[e.id]},e.RTCPeerConnection.prototype.addTrack=function(t,n){if("closed"===this.signalingState)throw new DOMException("The RTCPeerConnection's signalingState is 'closed'.","InvalidStateError");let r=[].slice.call(arguments,1);if(1!==r.length||!r[0].getTracks().find(e=>e===t))throw new DOMException("The adapter.js addTrack polyfill only supports a single  stream which is associated with the specified track.","NotSupportedError");if(this.getSenders().find(e=>e.track===t))throw new DOMException("Track already exists.","InvalidAccessError");this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{};let i=this._streams[n.id];if(i)i.addTrack(t),Promise.resolve().then(()=>{this.dispatchEvent(new Event("negotiationneeded"))});else{let r=new e.MediaStream([t]);this._streams[n.id]=r,this._reverseStreams[r.id]=n,this.addStream(r)}return this.getSenders().find(e=>e.track===t)},["createOffer","createAnswer"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){let e=arguments,t=arguments.length&&"function"==typeof arguments[0];return t?n.apply(this,[t=>{let n=s(this,t);e[0].apply(null,[n])},t=>{e[1]&&e[1].apply(null,t)},arguments[2]]):n.apply(this,arguments).then(e=>s(this,e))}})[t]});let o=e.RTCPeerConnection.prototype.setLocalDescription;e.RTCPeerConnection.prototype.setLocalDescription=function(){var e,t;let n;return arguments.length&&arguments[0].type?(arguments[0]=(e=this,t=arguments[0],n=t.sdp,Object.keys(e._reverseStreams||[]).forEach(t=>{let r=e._reverseStreams[t],i=e._streams[r.id];n=n.replace(RegExp(r.id,"g"),i.id)}),new RTCSessionDescription({type:t.type,sdp:n})),o.apply(this,arguments)):o.apply(this,arguments)};let a=Object.getOwnPropertyDescriptor(e.RTCPeerConnection.prototype,"localDescription");Object.defineProperty(e.RTCPeerConnection.prototype,"localDescription",{get(){let e=a.get.apply(this);return""===e.type?e:s(this,e)}}),e.RTCPeerConnection.prototype.removeTrack=function(e){let t;if("closed"===this.signalingState)throw new DOMException("The RTCPeerConnection's signalingState is 'closed'.","InvalidStateError");if(!e._pc)throw new DOMException("Argument 1 of RTCPeerConnection.removeTrack does not implement interface RTCRtpSender.","TypeError");if(e._pc!==this)throw new DOMException("Sender was not created by this connection.","InvalidAccessError");this._streams=this._streams||{},Object.keys(this._streams).forEach(n=>{this._streams[n].getTracks().find(t=>e.track===t)&&(t=this._streams[n])}),t&&(1===t.getTracks().length?this.removeStream(this._reverseStreams[t.id]):t.removeTrack(e.track),this.dispatchEvent(new Event("negotiationneeded")))}}function P(e,t){!e.RTCPeerConnection&&e.webkitRTCPeerConnection&&(e.RTCPeerConnection=e.webkitRTCPeerConnection),e.RTCPeerConnection&&t.version<53&&["setLocalDescription","setRemoteDescription","addIceCandidate"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){return arguments[0]=new("addIceCandidate"===t?e.RTCIceCandidate:e.RTCSessionDescription)(arguments[0]),n.apply(this,arguments)}})[t]})}function w(e,t){l(e,"negotiationneeded",e=>{let n=e.target;if(!(t.version<72)&&(!n.getConfiguration||"plan-b"!==n.getConfiguration().sdpSemantics)||"stable"===n.signalingState)return e})}"use strict";e(y,"shimMediaStream",()=>v),e(y,"shimOnTrack",()=>b),e(y,"shimGetSendersWithDtmf",()=>T),e(y,"shimSenderReceiverGetStats",()=>S),e(y,"shimAddTrackRemoveTrackWithNative",()=>k),e(y,"shimAddTrackRemoveTrack",()=>R),e(y,"shimPeerConnection",()=>P),e(y,"fixNegotiationNeeded",()=>w),e(y,"shimGetUserMedia",()=>C);var E={};function x(e,t){let n=e&&e.navigator,r=e&&e.MediaStreamTrack;if(n.getUserMedia=function(e,t,r){m("navigator.getUserMedia","navigator.mediaDevices.getUserMedia"),n.mediaDevices.getUserMedia(e).then(t,r)},!(t.version>55&&"autoGainControl"in n.mediaDevices.getSupportedConstraints())){let e=function(e,t,n){t in e&&!(n in e)&&(e[n]=e[t],delete e[t])},t=n.mediaDevices.getUserMedia.bind(n.mediaDevices);if(n.mediaDevices.getUserMedia=function(n){return"object"==typeof n&&"object"==typeof n.audio&&(e((n=JSON.parse(JSON.stringify(n))).audio,"autoGainControl","mozAutoGainControl"),e(n.audio,"noiseSuppression","mozNoiseSuppression")),t(n)},r&&r.prototype.getSettings){let t=r.prototype.getSettings;r.prototype.getSettings=function(){let n=t.apply(this,arguments);return e(n,"mozAutoGainControl","autoGainControl"),e(n,"mozNoiseSuppression","noiseSuppression"),n}}if(r&&r.prototype.applyConstraints){let t=r.prototype.applyConstraints;r.prototype.applyConstraints=function(n){return"audio"===this.kind&&"object"==typeof n&&(e(n=JSON.parse(JSON.stringify(n)),"autoGainControl","mozAutoGainControl"),e(n,"noiseSuppression","mozNoiseSuppression")),t.apply(this,[n])}}}}"use strict";function D(e,t){e.navigator.mediaDevices&&"getDisplayMedia"in e.navigator.mediaDevices||e.navigator.mediaDevices&&(e.navigator.mediaDevices.getDisplayMedia=function(n){if(!(n&&n.video)){let e=new DOMException("getDisplayMedia without video constraints is undefined");return e.name="NotFoundError",e.code=8,Promise.reject(e)}return!0===n.video?n.video={mediaSource:t}:n.video.mediaSource=t,e.navigator.mediaDevices.getUserMedia(n)})}"use strict";function I(e){"object"==typeof e&&e.RTCTrackEvent&&"receiver"in e.RTCTrackEvent.prototype&&!("transceiver"in e.RTCTrackEvent.prototype)&&Object.defineProperty(e.RTCTrackEvent.prototype,"transceiver",{get(){return{receiver:this.receiver}}})}function M(e,t){if("object"!=typeof e||!(e.RTCPeerConnection||e.mozRTCPeerConnection))return;!e.RTCPeerConnection&&e.mozRTCPeerConnection&&(e.RTCPeerConnection=e.mozRTCPeerConnection),t.version<53&&["setLocalDescription","setRemoteDescription","addIceCandidate"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){return arguments[0]=new("addIceCandidate"===t?e.RTCIceCandidate:e.RTCSessionDescription)(arguments[0]),n.apply(this,arguments)}})[t]});let n={inboundrtp:"inbound-rtp",outboundrtp:"outbound-rtp",candidatepair:"candidate-pair",localcandidate:"local-candidate",remotecandidate:"remote-candidate"},r=e.RTCPeerConnection.prototype.getStats;e.RTCPeerConnection.prototype.getStats=function(){let[e,i,s]=arguments;return r.apply(this,[e||null]).then(e=>{if(t.version<53&&!i)try{e.forEach(e=>{e.type=n[e.type]||e.type})}catch(t){if("TypeError"!==t.name)throw t;e.forEach((t,r)=>{e.set(r,Object.assign({},t,{type:n[t.type]||t.type}))})}return e}).then(i,s)}}function O(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender)||e.RTCRtpSender&&"getStats"in e.RTCRtpSender.prototype)return;let t=e.RTCPeerConnection.prototype.getSenders;t&&(e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e});let n=e.RTCPeerConnection.prototype.addTrack;n&&(e.RTCPeerConnection.prototype.addTrack=function(){let e=n.apply(this,arguments);return e._pc=this,e}),e.RTCRtpSender.prototype.getStats=function(){return this.track?this._pc.getStats(this.track):Promise.resolve(new Map)}}function L(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender)||e.RTCRtpSender&&"getStats"in e.RTCRtpReceiver.prototype)return;let t=e.RTCPeerConnection.prototype.getReceivers;t&&(e.RTCPeerConnection.prototype.getReceivers=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e}),l(e,"track",e=>(e.receiver._pc=e.srcElement,e)),e.RTCRtpReceiver.prototype.getStats=function(){return this._pc.getStats(this.track)}}function A(e){!e.RTCPeerConnection||"removeStream"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.removeStream=function(e){m("removeStream","removeTrack"),this.getSenders().forEach(t=>{t.track&&e.getTracks().includes(t.track)&&this.removeTrack(t)})})}function j(e){e.DataChannel&&!e.RTCDataChannel&&(e.RTCDataChannel=e.DataChannel)}function B(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.addTransceiver;t&&(e.RTCPeerConnection.prototype.addTransceiver=function(){this.setParametersPromises=[];let e=arguments[1]&&arguments[1].sendEncodings;void 0===e&&(e=[]);let n=(e=[...e]).length>0;n&&e.forEach(e=>{if("rid"in e&&!/^[a-z0-9]{0,16}$/i.test(e.rid))throw TypeError("Invalid RID value provided.");if("scaleResolutionDownBy"in e&&!(parseFloat(e.scaleResolutionDownBy)>=1))throw RangeError("scale_resolution_down_by must be >= 1.0");if("maxFramerate"in e&&!(parseFloat(e.maxFramerate)>=0))throw RangeError("max_framerate must be >= 0.0")});let r=t.apply(this,arguments);if(n){let{sender:t}=r,n=t.getParameters();"encodings"in n&&(1!==n.encodings.length||0!==Object.keys(n.encodings[0]).length)||(n.encodings=e,t.sendEncodings=e,this.setParametersPromises.push(t.setParameters(n).then(()=>{delete t.sendEncodings}).catch(()=>{delete t.sendEncodings})))}return r})}function U(e){if(!("object"==typeof e&&e.RTCRtpSender))return;let t=e.RTCRtpSender.prototype.getParameters;t&&(e.RTCRtpSender.prototype.getParameters=function(){let e=t.apply(this,arguments);return"encodings"in e||(e.encodings=[].concat(this.sendEncodings||[{}])),e})}function F(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.createOffer;e.RTCPeerConnection.prototype.createOffer=function(){return this.setParametersPromises&&this.setParametersPromises.length?Promise.all(this.setParametersPromises).then(()=>t.apply(this,arguments)).finally(()=>{this.setParametersPromises=[]}):t.apply(this,arguments)}}function N(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.createAnswer;e.RTCPeerConnection.prototype.createAnswer=function(){return this.setParametersPromises&&this.setParametersPromises.length?Promise.all(this.setParametersPromises).then(()=>t.apply(this,arguments)).finally(()=>{this.setParametersPromises=[]}):t.apply(this,arguments)}}"use strict";e(E,"shimOnTrack",()=>I),e(E,"shimPeerConnection",()=>M),e(E,"shimSenderGetStats",()=>O),e(E,"shimReceiverGetStats",()=>L),e(E,"shimRemoveStream",()=>A),e(E,"shimRTCDataChannel",()=>j),e(E,"shimAddTransceiver",()=>B),e(E,"shimGetParameters",()=>U),e(E,"shimCreateOffer",()=>F),e(E,"shimCreateAnswer",()=>N),e(E,"shimGetUserMedia",()=>x),e(E,"shimGetDisplayMedia",()=>D);var z={};function $(e){if("object"==typeof e&&e.RTCPeerConnection){if("getLocalStreams"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.getLocalStreams=function(){return this._localStreams||(this._localStreams=[]),this._localStreams}),!("addStream"in e.RTCPeerConnection.prototype)){let t=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addStream=function(e){this._localStreams||(this._localStreams=[]),this._localStreams.includes(e)||this._localStreams.push(e),e.getAudioTracks().forEach(n=>t.call(this,n,e)),e.getVideoTracks().forEach(n=>t.call(this,n,e))},e.RTCPeerConnection.prototype.addTrack=function(e,...n){return n&&n.forEach(e=>{this._localStreams?this._localStreams.includes(e)||this._localStreams.push(e):this._localStreams=[e]}),t.apply(this,arguments)}}"removeStream"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.removeStream=function(e){this._localStreams||(this._localStreams=[]);let t=this._localStreams.indexOf(e);if(-1===t)return;this._localStreams.splice(t,1);let n=e.getTracks();this.getSenders().forEach(e=>{n.includes(e.track)&&this.removeTrack(e)})})}}function V(e){if("object"==typeof e&&e.RTCPeerConnection&&("getRemoteStreams"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.getRemoteStreams=function(){return this._remoteStreams?this._remoteStreams:[]}),!("onaddstream"in e.RTCPeerConnection.prototype))){Object.defineProperty(e.RTCPeerConnection.prototype,"onaddstream",{get(){return this._onaddstream},set(e){this._onaddstream&&(this.removeEventListener("addstream",this._onaddstream),this.removeEventListener("track",this._onaddstreampoly)),this.addEventListener("addstream",this._onaddstream=e),this.addEventListener("track",this._onaddstreampoly=e=>{e.streams.forEach(e=>{if(this._remoteStreams||(this._remoteStreams=[]),this._remoteStreams.includes(e))return;this._remoteStreams.push(e);let t=new Event("addstream");t.stream=e,this.dispatchEvent(t)})})}});let t=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){let e=this;return this._onaddstreampoly||this.addEventListener("track",this._onaddstreampoly=function(t){t.streams.forEach(t=>{if(e._remoteStreams||(e._remoteStreams=[]),e._remoteStreams.indexOf(t)>=0)return;e._remoteStreams.push(t);let n=new Event("addstream");n.stream=t,e.dispatchEvent(n)})}),t.apply(e,arguments)}}}function G(e){if("object"!=typeof e||!e.RTCPeerConnection)return;let t=e.RTCPeerConnection.prototype,n=t.createOffer,r=t.createAnswer,i=t.setLocalDescription,s=t.setRemoteDescription,o=t.addIceCandidate;t.createOffer=function(e,t){let r=arguments.length>=2?arguments[2]:arguments[0],i=n.apply(this,[r]);return t?(i.then(e,t),Promise.resolve()):i},t.createAnswer=function(e,t){let n=arguments.length>=2?arguments[2]:arguments[0],i=r.apply(this,[n]);return t?(i.then(e,t),Promise.resolve()):i};let a=function(e,t,n){let r=i.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r};t.setLocalDescription=a,t.setRemoteDescription=a=function(e,t,n){let r=s.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r},t.addIceCandidate=function(e,t,n){let r=o.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r}}function J(e){let t=e&&e.navigator;if(t.mediaDevices&&t.mediaDevices.getUserMedia){let e=t.mediaDevices,n=e.getUserMedia.bind(e);t.mediaDevices.getUserMedia=e=>n(W(e))}!t.getUserMedia&&t.mediaDevices&&t.mediaDevices.getUserMedia&&(t.getUserMedia=(function(e,n,r){t.mediaDevices.getUserMedia(e).then(n,r)}).bind(t))}function W(e){return e&&void 0!==e.video?Object.assign({},e,{video:function e(t){return _(t)?Object.keys(t).reduce(function(n,r){let i=_(t[r]),s=i?e(t[r]):t[r],o=i&&!Object.keys(s).length;return void 0===s||o?n:Object.assign(n,{[r]:s})},{}):t}(e.video)}):e}function Y(e){if(!e.RTCPeerConnection)return;let t=e.RTCPeerConnection;e.RTCPeerConnection=function(e,n){if(e&&e.iceServers){let t=[];for(let n=0;n<e.iceServers.length;n++){let r=e.iceServers[n];void 0===r.urls&&r.url?(m("RTCIceServer.url","RTCIceServer.urls"),(r=JSON.parse(JSON.stringify(r))).urls=r.url,delete r.url,t.push(r)):t.push(e.iceServers[n])}e.iceServers=t}return new t(e,n)},e.RTCPeerConnection.prototype=t.prototype,"generateCertificate"in t&&Object.defineProperty(e.RTCPeerConnection,"generateCertificate",{get:()=>t.generateCertificate})}function H(e){"object"==typeof e&&e.RTCTrackEvent&&"receiver"in e.RTCTrackEvent.prototype&&!("transceiver"in e.RTCTrackEvent.prototype)&&Object.defineProperty(e.RTCTrackEvent.prototype,"transceiver",{get(){return{receiver:this.receiver}}})}function K(e){let t=e.RTCPeerConnection.prototype.createOffer;e.RTCPeerConnection.prototype.createOffer=function(e){if(e){void 0!==e.offerToReceiveAudio&&(e.offerToReceiveAudio=!!e.offerToReceiveAudio);let t=this.getTransceivers().find(e=>"audio"===e.receiver.track.kind);!1===e.offerToReceiveAudio&&t?"sendrecv"===t.direction?t.setDirection?t.setDirection("sendonly"):t.direction="sendonly":"recvonly"===t.direction&&(t.setDirection?t.setDirection("inactive"):t.direction="inactive"):!0!==e.offerToReceiveAudio||t||this.addTransceiver("audio",{direction:"recvonly"}),void 0!==e.offerToReceiveVideo&&(e.offerToReceiveVideo=!!e.offerToReceiveVideo);let n=this.getTransceivers().find(e=>"video"===e.receiver.track.kind);!1===e.offerToReceiveVideo&&n?"sendrecv"===n.direction?n.setDirection?n.setDirection("sendonly"):n.direction="sendonly":"recvonly"===n.direction&&(n.setDirection?n.setDirection("inactive"):n.direction="inactive"):!0!==e.offerToReceiveVideo||n||this.addTransceiver("video",{direction:"recvonly"})}return t.apply(this,arguments)}}function X(e){"object"!=typeof e||e.AudioContext||(e.AudioContext=e.webkitAudioContext)}e(z,"shimLocalStreamsAPI",()=>$),e(z,"shimRemoteStreamsAPI",()=>V),e(z,"shimCallbacksAPI",()=>G),e(z,"shimGetUserMedia",()=>J),e(z,"shimConstraints",()=>W),e(z,"shimRTCIceServerUrls",()=>Y),e(z,"shimTrackEventTransceiver",()=>H),e(z,"shimCreateOfferLegacy",()=>K),e(z,"shimAudioContext",()=>X);var Q={};"use strict";e(Q,"shimRTCIceCandidate",()=>ee),e(Q,"shimRTCIceCandidateRelayProtocol",()=>et),e(Q,"shimMaxMessageSize",()=>en),e(Q,"shimSendThrowTypeError",()=>er),e(Q,"shimConnectionState",()=>ei),e(Q,"removeExtmapAllowMixed",()=>es),e(Q,"shimAddIceCandidateNullOrEmpty",()=>eo),e(Q,"shimParameterlessSetLocalDescription",()=>ea);var q={};"use strict";let Z={};function ee(e){if(!e.RTCIceCandidate||e.RTCIceCandidate&&"foundation"in e.RTCIceCandidate.prototype)return;let n=e.RTCIceCandidate;e.RTCIceCandidate=function(e){if("object"==typeof e&&e.candidate&&0===e.candidate.indexOf("a=")&&((e=JSON.parse(JSON.stringify(e))).candidate=e.candidate.substring(2)),e.candidate&&e.candidate.length){let r=new n(e),i=t(q).parseCandidate(e.candidate);for(let e in i)e in r||Object.defineProperty(r,e,{value:i[e]});return r.toJSON=function(){return{candidate:r.candidate,sdpMid:r.sdpMid,sdpMLineIndex:r.sdpMLineIndex,usernameFragment:r.usernameFragment}},r}return new n(e)},e.RTCIceCandidate.prototype=n.prototype,l(e,"icecandidate",t=>(t.candidate&&Object.defineProperty(t,"candidate",{value:new e.RTCIceCandidate(t.candidate),writable:"false"}),t))}function et(e){!e.RTCIceCandidate||e.RTCIceCandidate&&"relayProtocol"in e.RTCIceCandidate.prototype||l(e,"icecandidate",e=>{if(e.candidate){let n=t(q).parseCandidate(e.candidate.candidate);"relay"===n.type&&(e.candidate.relayProtocol=({0:"tls",1:"tcp",2:"udp"})[n.priority>>24])}return e})}function en(e,n){if(!e.RTCPeerConnection)return;"sctp"in e.RTCPeerConnection.prototype||Object.defineProperty(e.RTCPeerConnection.prototype,"sctp",{get(){return void 0===this._sctp?null:this._sctp}});let r=function(e){if(!e||!e.sdp)return!1;let n=t(q).splitSections(e.sdp);return n.shift(),n.some(e=>{let n=t(q).parseMLine(e);return n&&"application"===n.kind&&-1!==n.protocol.indexOf("SCTP")})},i=function(e){let t=e.sdp.match(/mozilla...THIS_IS_SDPARTA-(\d+)/);if(null===t||t.length<2)return -1;let n=parseInt(t[1],10);return n!=n?-1:n},s=function(e){let t=65536;return"firefox"===n.browser&&(t=n.version<57?-1===e?16384:0x7ffffff5:n.version<60?57===n.version?65535:65536:0x7ffffff5),t},o=function(e,r){let i=65536;"firefox"===n.browser&&57===n.version&&(i=65535);let s=t(q).matchPrefix(e.sdp,"a=max-message-size:");return s.length>0?i=parseInt(s[0].substring(19),10):"firefox"===n.browser&&-1!==r&&(i=0x7ffffff5),i},a=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){if(this._sctp=null,"chrome"===n.browser&&n.version>=76){let{sdpSemantics:e}=this.getConfiguration();"plan-b"===e&&Object.defineProperty(this,"sctp",{get(){return void 0===this._sctp?null:this._sctp},enumerable:!0,configurable:!0})}if(r(arguments[0])){let e,t=i(arguments[0]),n=s(t),r=o(arguments[0],t);e=0===n&&0===r?Number.POSITIVE_INFINITY:0===n||0===r?Math.max(n,r):Math.min(n,r);let a={};Object.defineProperty(a,"maxMessageSize",{get:()=>e}),this._sctp=a}return a.apply(this,arguments)}}function er(e){if(!(e.RTCPeerConnection&&"createDataChannel"in e.RTCPeerConnection.prototype))return;function t(e,t){let n=e.send;e.send=function(){let r=arguments[0],i=r.length||r.size||r.byteLength;if("open"===e.readyState&&t.sctp&&i>t.sctp.maxMessageSize)throw TypeError("Message too large (can send a maximum of "+t.sctp.maxMessageSize+" bytes)");return n.apply(e,arguments)}}let n=e.RTCPeerConnection.prototype.createDataChannel;e.RTCPeerConnection.prototype.createDataChannel=function(){let e=n.apply(this,arguments);return t(e,this),e},l(e,"datachannel",e=>(t(e.channel,e.target),e))}function ei(e){if(!e.RTCPeerConnection||"connectionState"in e.RTCPeerConnection.prototype)return;let t=e.RTCPeerConnection.prototype;Object.defineProperty(t,"connectionState",{get(){return({completed:"connected",checking:"connecting"})[this.iceConnectionState]||this.iceConnectionState},enumerable:!0,configurable:!0}),Object.defineProperty(t,"onconnectionstatechange",{get(){return this._onconnectionstatechange||null},set(e){this._onconnectionstatechange&&(this.removeEventListener("connectionstatechange",this._onconnectionstatechange),delete this._onconnectionstatechange),e&&this.addEventListener("connectionstatechange",this._onconnectionstatechange=e)},enumerable:!0,configurable:!0}),["setLocalDescription","setRemoteDescription"].forEach(e=>{let n=t[e];t[e]=function(){return this._connectionstatechangepoly||(this._connectionstatechangepoly=e=>{let t=e.target;if(t._lastConnectionState!==t.connectionState){t._lastConnectionState=t.connectionState;let n=new Event("connectionstatechange",e);t.dispatchEvent(n)}return e},this.addEventListener("iceconnectionstatechange",this._connectionstatechangepoly)),n.apply(this,arguments)}})}function es(e,t){if(!e.RTCPeerConnection||"chrome"===t.browser&&t.version>=71||"safari"===t.browser&&t.version>=605)return;let n=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(t){if(t&&t.sdp&&-1!==t.sdp.indexOf("\na=extmap-allow-mixed")){let n=t.sdp.split("\n").filter(e=>"a=extmap-allow-mixed"!==e.trim()).join("\n");e.RTCSessionDescription&&t instanceof e.RTCSessionDescription?arguments[0]=new e.RTCSessionDescription({type:t.type,sdp:n}):t.sdp=n}return n.apply(this,arguments)}}function eo(e,t){if(!(e.RTCPeerConnection&&e.RTCPeerConnection.prototype))return;let n=e.RTCPeerConnection.prototype.addIceCandidate;n&&0!==n.length&&(e.RTCPeerConnection.prototype.addIceCandidate=function(){return arguments[0]?("chrome"===t.browser&&t.version<78||"firefox"===t.browser&&t.version<68||"safari"===t.browser)&&arguments[0]&&""===arguments[0].candidate?Promise.resolve():n.apply(this,arguments):(arguments[1]&&arguments[1].apply(null),Promise.resolve())})}function ea(e,t){if(!(e.RTCPeerConnection&&e.RTCPeerConnection.prototype))return;let n=e.RTCPeerConnection.prototype.setLocalDescription;n&&0!==n.length&&(e.RTCPeerConnection.prototype.setLocalDescription=function(){let e=arguments[0]||{};if("object"!=typeof e||e.type&&e.sdp)return n.apply(this,arguments);if(!(e={type:e.type,sdp:e.sdp}).type)switch(this.signalingState){case"stable":case"have-local-offer":case"have-remote-pranswer":e.type="offer";break;default:e.type="answer"}return e.sdp||"offer"!==e.type&&"answer"!==e.type?n.apply(this,[e]):("offer"===e.type?this.createOffer:this.createAnswer).apply(this).then(e=>n.apply(this,[e]))})}"use strict";Z.generateIdentifier=function(){return Math.random().toString(36).substring(2,12)},Z.localCName=Z.generateIdentifier(),Z.splitLines=function(e){return e.trim().split("\n").map(e=>e.trim())},Z.splitSections=function(e){return e.split("\nm=").map((e,t)=>(t>0?"m="+e:e).trim()+"\r\n")},Z.getDescription=function(e){let t=Z.splitSections(e);return t&&t[0]},Z.getMediaSections=function(e){let t=Z.splitSections(e);return t.shift(),t},Z.matchPrefix=function(e,t){return Z.splitLines(e).filter(e=>0===e.indexOf(t))},Z.parseCandidate=function(e){let t,n={foundation:(t=0===e.indexOf("a=candidate:")?e.substring(12).split(" "):e.substring(10).split(" "))[0],component:{1:"rtp",2:"rtcp"}[t[1]]||t[1],protocol:t[2].toLowerCase(),priority:parseInt(t[3],10),ip:t[4],address:t[4],port:parseInt(t[5],10),type:t[7]};for(let e=8;e<t.length;e+=2)switch(t[e]){case"raddr":n.relatedAddress=t[e+1];break;case"rport":n.relatedPort=parseInt(t[e+1],10);break;case"tcptype":n.tcpType=t[e+1];break;case"ufrag":n.ufrag=t[e+1],n.usernameFragment=t[e+1];break;default:void 0===n[t[e]]&&(n[t[e]]=t[e+1])}return n},Z.writeCandidate=function(e){let t=[];t.push(e.foundation);let n=e.component;"rtp"===n?t.push(1):"rtcp"===n?t.push(2):t.push(n),t.push(e.protocol.toUpperCase()),t.push(e.priority),t.push(e.address||e.ip),t.push(e.port);let r=e.type;return t.push("typ"),t.push(r),"host"!==r&&e.relatedAddress&&e.relatedPort&&(t.push("raddr"),t.push(e.relatedAddress),t.push("rport"),t.push(e.relatedPort)),e.tcpType&&"tcp"===e.protocol.toLowerCase()&&(t.push("tcptype"),t.push(e.tcpType)),(e.usernameFragment||e.ufrag)&&(t.push("ufrag"),t.push(e.usernameFragment||e.ufrag)),"candidate:"+t.join(" ")},Z.parseIceOptions=function(e){return e.substring(14).split(" ")},Z.parseRtpMap=function(e){let t=e.substring(9).split(" "),n={payloadType:parseInt(t.shift(),10)};return n.name=(t=t[0].split("/"))[0],n.clockRate=parseInt(t[1],10),n.channels=3===t.length?parseInt(t[2],10):1,n.numChannels=n.channels,n},Z.writeRtpMap=function(e){let t=e.payloadType;void 0!==e.preferredPayloadType&&(t=e.preferredPayloadType);let n=e.channels||e.numChannels||1;return"a=rtpmap:"+t+" "+e.name+"/"+e.clockRate+(1!==n?"/"+n:"")+"\r\n"},Z.parseExtmap=function(e){let t=e.substring(9).split(" ");return{id:parseInt(t[0],10),direction:t[0].indexOf("/")>0?t[0].split("/")[1]:"sendrecv",uri:t[1],attributes:t.slice(2).join(" ")}},Z.writeExtmap=function(e){return"a=extmap:"+(e.id||e.preferredId)+(e.direction&&"sendrecv"!==e.direction?"/"+e.direction:"")+" "+e.uri+(e.attributes?" "+e.attributes:"")+"\r\n"},Z.parseFmtp=function(e){let t,n={},r=e.substring(e.indexOf(" ")+1).split(";");for(let e=0;e<r.length;e++)n[(t=r[e].trim().split("="))[0].trim()]=t[1];return n},Z.writeFmtp=function(e){let t="",n=e.payloadType;if(void 0!==e.preferredPayloadType&&(n=e.preferredPayloadType),e.parameters&&Object.keys(e.parameters).length){let r=[];Object.keys(e.parameters).forEach(t=>{void 0!==e.parameters[t]?r.push(t+"="+e.parameters[t]):r.push(t)}),t+="a=fmtp:"+n+" "+r.join(";")+"\r\n"}return t},Z.parseRtcpFb=function(e){let t=e.substring(e.indexOf(" ")+1).split(" ");return{type:t.shift(),parameter:t.join(" ")}},Z.writeRtcpFb=function(e){let t="",n=e.payloadType;return void 0!==e.preferredPayloadType&&(n=e.preferredPayloadType),e.rtcpFeedback&&e.rtcpFeedback.length&&e.rtcpFeedback.forEach(e=>{t+="a=rtcp-fb:"+n+" "+e.type+(e.parameter&&e.parameter.length?" "+e.parameter:"")+"\r\n"}),t},Z.parseSsrcMedia=function(e){let t=e.indexOf(" "),n={ssrc:parseInt(e.substring(7,t),10)},r=e.indexOf(":",t);return r>-1?(n.attribute=e.substring(t+1,r),n.value=e.substring(r+1)):n.attribute=e.substring(t+1),n},Z.parseSsrcGroup=function(e){let t=e.substring(13).split(" ");return{semantics:t.shift(),ssrcs:t.map(e=>parseInt(e,10))}},Z.getMid=function(e){let t=Z.matchPrefix(e,"a=mid:")[0];if(t)return t.substring(6)},Z.parseFingerprint=function(e){let t=e.substring(14).split(" ");return{algorithm:t[0].toLowerCase(),value:t[1].toUpperCase()}},Z.getDtlsParameters=function(e,t){return{role:"auto",fingerprints:Z.matchPrefix(e+t,"a=fingerprint:").map(Z.parseFingerprint)}},Z.writeDtlsParameters=function(e,t){let n="a=setup:"+t+"\r\n";return e.fingerprints.forEach(e=>{n+="a=fingerprint:"+e.algorithm+" "+e.value+"\r\n"}),n},Z.parseCryptoLine=function(e){let t=e.substring(9).split(" ");return{tag:parseInt(t[0],10),cryptoSuite:t[1],keyParams:t[2],sessionParams:t.slice(3)}},Z.writeCryptoLine=function(e){return"a=crypto:"+e.tag+" "+e.cryptoSuite+" "+("object"==typeof e.keyParams?Z.writeCryptoKeyParams(e.keyParams):e.keyParams)+(e.sessionParams?" "+e.sessionParams.join(" "):"")+"\r\n"},Z.parseCryptoKeyParams=function(e){if(0!==e.indexOf("inline:"))return null;let t=e.substring(7).split("|");return{keyMethod:"inline",keySalt:t[0],lifeTime:t[1],mkiValue:t[2]?t[2].split(":")[0]:void 0,mkiLength:t[2]?t[2].split(":")[1]:void 0}},Z.writeCryptoKeyParams=function(e){return e.keyMethod+":"+e.keySalt+(e.lifeTime?"|"+e.lifeTime:"")+(e.mkiValue&&e.mkiLength?"|"+e.mkiValue+":"+e.mkiLength:"")},Z.getCryptoParameters=function(e,t){return Z.matchPrefix(e+t,"a=crypto:").map(Z.parseCryptoLine)},Z.getIceParameters=function(e,t){let n=Z.matchPrefix(e+t,"a=ice-ufrag:")[0],r=Z.matchPrefix(e+t,"a=ice-pwd:")[0];return n&&r?{usernameFragment:n.substring(12),password:r.substring(10)}:null},Z.writeIceParameters=function(e){let t="a=ice-ufrag:"+e.usernameFragment+"\r\na=ice-pwd:"+e.password+"\r\n";return e.iceLite&&(t+="a=ice-lite\r\n"),t},Z.parseRtpParameters=function(e){let t={codecs:[],headerExtensions:[],fecMechanisms:[],rtcp:[]},n=Z.splitLines(e)[0].split(" ");t.profile=n[2];for(let r=3;r<n.length;r++){let i=n[r],s=Z.matchPrefix(e,"a=rtpmap:"+i+" ")[0];if(s){let n=Z.parseRtpMap(s),r=Z.matchPrefix(e,"a=fmtp:"+i+" ");switch(n.parameters=r.length?Z.parseFmtp(r[0]):{},n.rtcpFeedback=Z.matchPrefix(e,"a=rtcp-fb:"+i+" ").map(Z.parseRtcpFb),t.codecs.push(n),n.name.toUpperCase()){case"RED":case"ULPFEC":t.fecMechanisms.push(n.name.toUpperCase())}}}Z.matchPrefix(e,"a=extmap:").forEach(e=>{t.headerExtensions.push(Z.parseExtmap(e))});let r=Z.matchPrefix(e,"a=rtcp-fb:* ").map(Z.parseRtcpFb);return t.codecs.forEach(e=>{r.forEach(t=>{e.rtcpFeedback.find(e=>e.type===t.type&&e.parameter===t.parameter)||e.rtcpFeedback.push(t)})}),t},Z.writeRtpDescription=function(e,t){let n="";n+="m="+e+" ",n+=t.codecs.length>0?"9":"0",n+=" "+(t.profile||"UDP/TLS/RTP/SAVPF")+" ",n+=t.codecs.map(e=>void 0!==e.preferredPayloadType?e.preferredPayloadType:e.payloadType).join(" ")+"\r\n",n+="c=IN IP4 0.0.0.0\r\n",n+="a=rtcp:9 IN IP4 0.0.0.0\r\n",t.codecs.forEach(e=>{n+=Z.writeRtpMap(e),n+=Z.writeFmtp(e),n+=Z.writeRtcpFb(e)});let r=0;return t.codecs.forEach(e=>{e.maxptime>r&&(r=e.maxptime)}),r>0&&(n+="a=maxptime:"+r+"\r\n"),t.headerExtensions&&t.headerExtensions.forEach(e=>{n+=Z.writeExtmap(e)}),n},Z.parseRtpEncodingParameters=function(e){let t,n=[],r=Z.parseRtpParameters(e),i=-1!==r.fecMechanisms.indexOf("RED"),s=-1!==r.fecMechanisms.indexOf("ULPFEC"),o=Z.matchPrefix(e,"a=ssrc:").map(e=>Z.parseSsrcMedia(e)).filter(e=>"cname"===e.attribute),a=o.length>0&&o[0].ssrc,c=Z.matchPrefix(e,"a=ssrc-group:FID").map(e=>e.substring(17).split(" ").map(e=>parseInt(e,10)));c.length>0&&c[0].length>1&&c[0][0]===a&&(t=c[0][1]),r.codecs.forEach(e=>{if("RTX"===e.name.toUpperCase()&&e.parameters.apt){let r={ssrc:a,codecPayloadType:parseInt(e.parameters.apt,10)};a&&t&&(r.rtx={ssrc:t}),n.push(r),i&&((r=JSON.parse(JSON.stringify(r))).fec={ssrc:a,mechanism:s?"red+ulpfec":"red"},n.push(r))}}),0===n.length&&a&&n.push({ssrc:a});let p=Z.matchPrefix(e,"b=");return p.length&&(p=0===p[0].indexOf("b=TIAS:")?parseInt(p[0].substring(7),10):0===p[0].indexOf("b=AS:")?950*parseInt(p[0].substring(5),10)-16e3:void 0,n.forEach(e=>{e.maxBitrate=p})),n},Z.parseRtcpParameters=function(e){let t={},n=Z.matchPrefix(e,"a=ssrc:").map(e=>Z.parseSsrcMedia(e)).filter(e=>"cname"===e.attribute)[0];n&&(t.cname=n.value,t.ssrc=n.ssrc);let r=Z.matchPrefix(e,"a=rtcp-rsize");return t.reducedSize=r.length>0,t.compound=0===r.length,t.mux=Z.matchPrefix(e,"a=rtcp-mux").length>0,t},Z.writeRtcpParameters=function(e){let t="";return e.reducedSize&&(t+="a=rtcp-rsize\r\n"),e.mux&&(t+="a=rtcp-mux\r\n"),void 0!==e.ssrc&&e.cname&&(t+="a=ssrc:"+e.ssrc+" cname:"+e.cname+"\r\n"),t},Z.parseMsid=function(e){let t,n=Z.matchPrefix(e,"a=msid:");if(1===n.length)return{stream:(t=n[0].substring(7).split(" "))[0],track:t[1]};let r=Z.matchPrefix(e,"a=ssrc:").map(e=>Z.parseSsrcMedia(e)).filter(e=>"msid"===e.attribute);if(r.length>0)return{stream:(t=r[0].value.split(" "))[0],track:t[1]}},Z.parseSctpDescription=function(e){let t,n=Z.parseMLine(e),r=Z.matchPrefix(e,"a=max-message-size:");r.length>0&&(t=parseInt(r[0].substring(19),10)),isNaN(t)&&(t=65536);let i=Z.matchPrefix(e,"a=sctp-port:");if(i.length>0)return{port:parseInt(i[0].substring(12),10),protocol:n.fmt,maxMessageSize:t};let s=Z.matchPrefix(e,"a=sctpmap:");if(s.length>0){let e=s[0].substring(10).split(" ");return{port:parseInt(e[0],10),protocol:e[1],maxMessageSize:t}}},Z.writeSctpDescription=function(e,t){let n=[];return n="DTLS/SCTP"!==e.protocol?["m="+e.kind+" 9 "+e.protocol+" "+t.protocol+"\r\n","c=IN IP4 0.0.0.0\r\n","a=sctp-port:"+t.port+"\r\n"]:["m="+e.kind+" 9 "+e.protocol+" "+t.port+"\r\n","c=IN IP4 0.0.0.0\r\n","a=sctpmap:"+t.port+" "+t.protocol+" 65535\r\n"],void 0!==t.maxMessageSize&&n.push("a=max-message-size:"+t.maxMessageSize+"\r\n"),n.join("")},Z.generateSessionId=function(){return Math.random().toString().substr(2,22)},Z.writeSessionBoilerplate=function(e,t,n){return"v=0\r\no="+(n||"thisisadapterortc")+" "+(e||Z.generateSessionId())+" "+(void 0!==t?t:2)+" IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\n"},Z.getDirection=function(e,t){let n=Z.splitLines(e);for(let e=0;e<n.length;e++)switch(n[e]){case"a=sendrecv":case"a=sendonly":case"a=recvonly":case"a=inactive":return n[e].substring(2)}return t?Z.getDirection(t):"sendrecv"},Z.getKind=function(e){return Z.splitLines(e)[0].split(" ")[0].substring(2)},Z.isRejected=function(e){return"0"===e.split(" ",2)[1]},Z.parseMLine=function(e){let t=Z.splitLines(e)[0].substring(2).split(" ");return{kind:t[0],port:parseInt(t[1],10),protocol:t[2],fmt:t.slice(3).join(" ")}},Z.parseOLine=function(e){let t=Z.matchPrefix(e,"o=")[0].substring(2).split(" ");return{username:t[0],sessionId:t[1],sessionVersion:parseInt(t[2],10),netType:t[3],addressType:t[4],address:t[5]}},Z.isValidSDP=function(e){if("string"!=typeof e||0===e.length)return!1;let t=Z.splitLines(e);for(let e=0;e<t.length;e++)if(t[e].length<2||"="!==t[e].charAt(1))return!1;return!0},q=Z;let ec=function({window:e}={},t={shimChrome:!0,shimFirefox:!0,shimSafari:!0}){let n=function(e){let t={browser:null,version:null};if(void 0===e||!e.navigator||!e.navigator.userAgent)return t.browser="Not a browser.",t;let{navigator:n}=e;if(n.userAgentData&&n.userAgentData.brands){let e=n.userAgentData.brands.find(e=>"Chromium"===e.brand);if(e)return{browser:"chrome",version:parseInt(e.version,10)}}return n.mozGetUserMedia?(t.browser="firefox",t.version=d(n.userAgent,/Firefox\/(\d+)\./,1)):n.webkitGetUserMedia||!1===e.isSecureContext&&e.webkitRTCPeerConnection?(t.browser="chrome",t.version=d(n.userAgent,/Chrom(e|ium)\/(\d+)\./,2)):e.RTCPeerConnection&&n.userAgent.match(/AppleWebKit\/(\d+)\./)?(t.browser="safari",t.version=d(n.userAgent,/AppleWebKit\/(\d+)\./,1),t.supportsUnifiedPlan=e.RTCRtpTransceiver&&"currentDirection"in e.RTCRtpTransceiver.prototype):t.browser="Not a supported browser.",t}(e),r={browserDetails:n,commonShim:Q,extractVersion:d,disableLog:h,disableWarnings:u,sdp:q};switch(n.browser){case"chrome":if(!y||!y.shimPeerConnection||!t.shimChrome){f("Chrome shim is not included in this adapter release.");break}if(null===n.version){f("Chrome shim can not determine version, not shimming.");break}f("adapter.js shimming chrome."),r.browserShim=y,eo(e,n),ea(e,n),y.shimGetUserMedia(e,n),y.shimMediaStream(e,n),y.shimPeerConnection(e,n),y.shimOnTrack(e,n),y.shimAddTrackRemoveTrack(e,n),y.shimGetSendersWithDtmf(e,n),y.shimSenderReceiverGetStats(e,n),y.fixNegotiationNeeded(e,n),ee(e,n),et(e,n),ei(e,n),en(e,n),er(e,n),es(e,n);break;case"firefox":if(!E||!E.shimPeerConnection||!t.shimFirefox){f("Firefox shim is not included in this adapter release.");break}f("adapter.js shimming firefox."),r.browserShim=E,eo(e,n),ea(e,n),E.shimGetUserMedia(e,n),E.shimPeerConnection(e,n),E.shimOnTrack(e,n),E.shimRemoveStream(e,n),E.shimSenderGetStats(e,n),E.shimReceiverGetStats(e,n),E.shimRTCDataChannel(e,n),E.shimAddTransceiver(e,n),E.shimGetParameters(e,n),E.shimCreateOffer(e,n),E.shimCreateAnswer(e,n),ee(e,n),ei(e,n),en(e,n),er(e,n);break;case"safari":if(!z||!t.shimSafari){f("Safari shim is not included in this adapter release.");break}f("adapter.js shimming safari."),r.browserShim=z,eo(e,n),ea(e,n),z.shimRTCIceServerUrls(e,n),z.shimCreateOfferLegacy(e,n),z.shimCallbacksAPI(e,n),z.shimLocalStreamsAPI(e,n),z.shimRemoteStreamsAPI(e,n),z.shimTrackEventTransceiver(e,n),z.shimGetUserMedia(e,n),z.shimAudioContext(e,n),ee(e,n),et(e,n),en(e,n),er(e,n),es(e,n);break;default:f("Unsupported browser!")}return r}({window:"undefined"==typeof window?void 0:window}),ep=ec.default||ec,ed=new class{isWebRTCSupported(){return"undefined"!=typeof RTCPeerConnection}isBrowserSupported(){let e=this.getBrowser(),t=this.getVersion();return!!this.supportedBrowsers.includes(e)&&("chrome"===e?t>=this.minChromeVersion:"firefox"===e?t>=this.minFirefoxVersion:"safari"===e&&!this.isIOS&&t>=this.minSafariVersion)}getBrowser(){return ep.browserDetails.browser}getVersion(){return ep.browserDetails.version||0}isUnifiedPlanSupported(){let e,t=this.getBrowser(),n=ep.browserDetails.version||0;if("chrome"===t&&n<this.minChromeVersion)return!1;if("firefox"===t&&n>=this.minFirefoxVersion)return!0;if(!window.RTCRtpTransceiver||!("currentDirection"in RTCRtpTransceiver.prototype))return!1;let r=!1;try{(e=new RTCPeerConnection).addTransceiver("audio"),r=!0}catch(e){}finally{e&&e.close()}return r}toString(){return`Supports:
+    browser:${this.getBrowser()}
+    version:${this.getVersion()}
+    isIOS:${this.isIOS}
+    isWebRTCSupported:${this.isWebRTCSupported()}
+    isBrowserSupported:${this.isBrowserSupported()}
+    isUnifiedPlanSupported:${this.isUnifiedPlanSupported()}`}constructor(){this.isIOS="undefined"!=typeof navigator&&["iPad","iPhone","iPod"].includes(navigator.platform),this.supportedBrowsers=["firefox","chrome","safari"],this.minFirefoxVersion=59,this.minChromeVersion=72,this.minSafariVersion=605}},el=e=>!e||/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/.test(e),eh=()=>Math.random().toString(36).slice(2),eu={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:["turn:eu-0.turn.peerjs.com:3478","turn:us-0.turn.peerjs.com:3478"],username:"peerjs",credential:"peerjsp"}],sdpSemantics:"unified-plan"},ef=new class extends n{noop(){}blobToArrayBuffer(e,t){let n=new FileReader;return n.onload=function(e){e.target&&t(e.target.result)},n.readAsArrayBuffer(e),n}binaryStringToArrayBuffer(e){let t=new Uint8Array(e.length);for(let n=0;n<e.length;n++)t[n]=255&e.charCodeAt(n);return t.buffer}isSecure(){return"https:"===location.protocol}constructor(...e){super(...e),this.CLOUD_HOST="0.peerjs.com",this.CLOUD_PORT=443,this.chunkedBrowsers={Chrome:1,chrome:1},this.defaultConfig=eu,this.browser=ed.getBrowser(),this.browserVersion=ed.getVersion(),this.pack=s,this.unpack=i,this.supports=function(){let e,t={browser:ed.isBrowserSupported(),webRTC:ed.isWebRTCSupported(),audioVideo:!1,data:!1,binaryBlob:!1,reliable:!1};if(!t.webRTC)return t;try{let n;e=new RTCPeerConnection(eu),t.audioVideo=!0;try{n=e.createDataChannel("_PEERJSTEST",{ordered:!0}),t.data=!0,t.reliable=!!n.ordered;try{n.binaryType="blob",t.binaryBlob=!ed.isIOS}catch(e){}}catch(e){}finally{n&&n.close()}}catch(e){}finally{e&&e.close()}return t}(),this.validateId=el,this.randomToken=eh}};"use strict";var em=new class{get logLevel(){return this._logLevel}set logLevel(e){this._logLevel=e}log(...e){this._logLevel>=3&&this._print(3,...e)}warn(...e){this._logLevel>=2&&this._print(2,...e)}error(...e){this._logLevel>=1&&this._print(1,...e)}setLogFunction(e){this._print=e}_print(e,...t){let n=["PeerJS: ",...t];for(let e in n)n[e]instanceof Error&&(n[e]="("+n[e].name+") "+n[e].message);e>=3?console.log(...n):e>=2?console.warn("WARNING",...n):e>=1&&console.error("ERROR",...n)}constructor(){this._logLevel=0}},e_={},eg=Object.prototype.hasOwnProperty,ey="~";function eC(){}function ev(e,t,n){this.fn=e,this.context=t,this.once=n||!1}function eb(e,t,n,r,i){if("function"!=typeof n)throw TypeError("The listener must be a function");var s=new ev(n,r||e,i),o=ey?ey+t:t;return e._events[o]?e._events[o].fn?e._events[o]=[e._events[o],s]:e._events[o].push(s):(e._events[o]=s,e._eventsCount++),e}function eT(e,t){0==--e._eventsCount?e._events=new eC:delete e._events[t]}function eS(){this._events=new eC,this._eventsCount=0}Object.create&&(eC.prototype=Object.create(null),new eC().__proto__||(ey=!1)),eS.prototype.eventNames=function(){var e,t,n=[];if(0===this._eventsCount)return n;for(t in e=this._events)eg.call(e,t)&&n.push(ey?t.slice(1):t);return Object.getOwnPropertySymbols?n.concat(Object.getOwnPropertySymbols(e)):n},eS.prototype.listeners=function(e){var t=ey?ey+e:e,n=this._events[t];if(!n)return[];if(n.fn)return[n.fn];for(var r=0,i=n.length,s=Array(i);r<i;r++)s[r]=n[r].fn;return s},eS.prototype.listenerCount=function(e){var t=ey?ey+e:e,n=this._events[t];return n?n.fn?1:n.length:0},eS.prototype.emit=function(e,t,n,r,i,s){var o=ey?ey+e:e;if(!this._events[o])return!1;var a,c,p=this._events[o],d=arguments.length;if(p.fn){switch(p.once&&this.removeListener(e,p.fn,void 0,!0),d){case 1:return p.fn.call(p.context),!0;case 2:return p.fn.call(p.context,t),!0;case 3:return p.fn.call(p.context,t,n),!0;case 4:return p.fn.call(p.context,t,n,r),!0;case 5:return p.fn.call(p.context,t,n,r,i),!0;case 6:return p.fn.call(p.context,t,n,r,i,s),!0}for(c=1,a=Array(d-1);c<d;c++)a[c-1]=arguments[c];p.fn.apply(p.context,a)}else{var l,h=p.length;for(c=0;c<h;c++)switch(p[c].once&&this.removeListener(e,p[c].fn,void 0,!0),d){case 1:p[c].fn.call(p[c].context);break;case 2:p[c].fn.call(p[c].context,t);break;case 3:p[c].fn.call(p[c].context,t,n);break;case 4:p[c].fn.call(p[c].context,t,n,r);break;default:if(!a)for(l=1,a=Array(d-1);l<d;l++)a[l-1]=arguments[l];p[c].fn.apply(p[c].context,a)}}return!0},eS.prototype.on=function(e,t,n){return eb(this,e,t,n,!1)},eS.prototype.once=function(e,t,n){return eb(this,e,t,n,!0)},eS.prototype.removeListener=function(e,t,n,r){var i=ey?ey+e:e;if(!this._events[i])return this;if(!t)return eT(this,i),this;var s=this._events[i];if(s.fn)s.fn!==t||r&&!s.once||n&&s.context!==n||eT(this,i);else{for(var o=0,a=[],c=s.length;o<c;o++)(s[o].fn!==t||r&&!s[o].once||n&&s[o].context!==n)&&a.push(s[o]);a.length?this._events[i]=1===a.length?a[0]:a:eT(this,i)}return this},eS.prototype.removeAllListeners=function(e){var t;return e?(t=ey?ey+e:e,this._events[t]&&eT(this,t)):(this._events=new eC,this._eventsCount=0),this},eS.prototype.off=eS.prototype.removeListener,eS.prototype.addListener=eS.prototype.on,eS.prefixed=ey,eS.EventEmitter=eS,e_=eS;var ek=function(e){return e.Data="data",e.Media="media",e}({}),eR=function(e){return e.BrowserIncompatible="browser-incompatible",e.Disconnected="disconnected",e.InvalidID="invalid-id",e.InvalidKey="invalid-key",e.Network="network",e.PeerUnavailable="peer-unavailable",e.SslUnavailable="ssl-unavailable",e.ServerError="server-error",e.SocketError="socket-error",e.SocketClosed="socket-closed",e.UnavailableID="unavailable-id",e.WebRTC="webrtc",e}({}),eP=function(e){return e.NegotiationFailed="negotiation-failed",e.ConnectionClosed="connection-closed",e}({}),ew=function(e){return e.NotOpenYet="not-open-yet",e.MessageToBig="message-too-big",e}({}),eE=function(e){return e.Binary="binary",e.BinaryUTF8="binary-utf8",e.JSON="json",e.None="raw",e}({}),ex=function(e){return e.Message="message",e.Disconnected="disconnected",e.Error="error",e.Close="close",e}({}),eD=function(e){return e.Heartbeat="HEARTBEAT",e.Candidate="CANDIDATE",e.Offer="OFFER",e.Answer="ANSWER",e.Open="OPEN",e.Error="ERROR",e.IdTaken="ID-TAKEN",e.InvalidKey="INVALID-KEY",e.Leave="LEAVE",e.Expire="EXPIRE",e}({});let eI="1.5.5";class eM extends e_.EventEmitter{start(e,t){this._id=e;let n=`${this._baseUrl}&id=${e}&token=${t}`;!this._socket&&this._disconnected&&(this._socket=new WebSocket(n+"&version="+eI),this._disconnected=!1,this._socket.onmessage=e=>{let t;try{t=JSON.parse(e.data),em.log("Server message received:",t)}catch(t){em.log("Invalid server message",e.data);return}this.emit(ex.Message,t)},this._socket.onclose=e=>{this._disconnected||(em.log("Socket closed.",e),this._cleanup(),this._disconnected=!0,this.emit(ex.Disconnected))},this._socket.onopen=()=>{this._disconnected||(this._sendQueuedMessages(),em.log("Socket open"),this._scheduleHeartbeat())})}_scheduleHeartbeat(){this._wsPingTimer=setTimeout(()=>{this._sendHeartbeat()},this.pingInterval)}_sendHeartbeat(){if(!this._wsOpen())return void em.log("Cannot send heartbeat, because socket closed");let e=JSON.stringify({type:eD.Heartbeat});this._socket.send(e),this._scheduleHeartbeat()}_wsOpen(){return!!this._socket&&1===this._socket.readyState}_sendQueuedMessages(){let e=[...this._messagesQueue];for(let t of(this._messagesQueue=[],e))this.send(t)}send(e){if(this._disconnected)return;if(!this._id)return void this._messagesQueue.push(e);if(!e.type)return void this.emit(ex.Error,"Invalid message");if(!this._wsOpen())return;let t=JSON.stringify(e);this._socket.send(t)}close(){this._disconnected||(this._cleanup(),this._disconnected=!0)}_cleanup(){this._socket&&(this._socket.onopen=this._socket.onmessage=this._socket.onclose=null,this._socket.close(),this._socket=void 0),clearTimeout(this._wsPingTimer)}constructor(e,t,n,r,i,s=5e3){super(),this.pingInterval=s,this._disconnected=!0,this._messagesQueue=[],this._baseUrl=(e?"wss://":"ws://")+t+":"+n+r+"peerjs?key="+i}}class eO{startConnection(e){let t=this._startPeerConnection();if(this.connection.peerConnection=t,this.connection.type===ek.Media&&e._stream&&this._addTracksToConnection(e._stream,t),e.originator){let n=this.connection,r={ordered:!!e.reliable},i=t.createDataChannel(n.label,r);n._initializeDataChannel(i),this._makeOffer()}else this.handleSDP("OFFER",e.sdp)}_startPeerConnection(){em.log("Creating RTCPeerConnection.");let e=new RTCPeerConnection(this.connection.provider.options.config);return this._setupListeners(e),e}_setupListeners(e){let t=this.connection.peer,n=this.connection.connectionId,r=this.connection.type,i=this.connection.provider;em.log("Listening for ICE candidates."),e.onicecandidate=e=>{e.candidate&&e.candidate.candidate&&(em.log(`Received ICE candidates for ${t}:`,e.candidate),i.socket.send({type:eD.Candidate,payload:{candidate:e.candidate,type:r,connectionId:n},dst:t}))},e.oniceconnectionstatechange=()=>{switch(e.iceConnectionState){case"failed":em.log("iceConnectionState is failed, closing connections to "+t),this.connection.emitError(eP.NegotiationFailed,"Negotiation of connection to "+t+" failed."),this.connection.close();break;case"closed":em.log("iceConnectionState is closed, closing connections to "+t),this.connection.emitError(eP.ConnectionClosed,"Connection to "+t+" closed."),this.connection.close();break;case"disconnected":em.log("iceConnectionState changed to disconnected on the connection with "+t);break;case"completed":e.onicecandidate=()=>{}}this.connection.emit("iceStateChanged",e.iceConnectionState)},em.log("Listening for data channel"),e.ondatachannel=e=>{em.log("Received data channel");let r=e.channel;i.getConnection(t,n)._initializeDataChannel(r)},em.log("Listening for remote stream"),e.ontrack=e=>{em.log("Received remote stream");let r=e.streams[0],s=i.getConnection(t,n);s.type===ek.Media&&this._addStreamToMediaConnection(r,s)}}cleanup(){em.log("Cleaning up PeerConnection to "+this.connection.peer);let e=this.connection.peerConnection;if(!e)return;this.connection.peerConnection=null,e.onicecandidate=e.oniceconnectionstatechange=e.ondatachannel=e.ontrack=()=>{};let t="closed"!==e.signalingState,n=!1,r=this.connection.dataChannel;r&&(n=!!r.readyState&&"closed"!==r.readyState),(t||n)&&e.close()}async _makeOffer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createOffer(this.connection.options.constraints);em.log("Created offer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),em.log("Set localDescription:",n,`for:${this.connection.peer}`);let r={sdp:n,type:this.connection.type,connectionId:this.connection.connectionId,metadata:this.connection.metadata};if(this.connection.type===ek.Data){let e=this.connection;r={...r,label:e.label,reliable:e.reliable,serialization:e.serialization}}t.socket.send({type:eD.Offer,payload:r,dst:this.connection.peer})}catch(e){"OperationError: Failed to set local offer sdp: Called in wrong state: kHaveRemoteOffer"!=e&&(t.emitError(eR.WebRTC,e),em.log("Failed to setLocalDescription, ",e))}}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to createOffer, ",e)}}async _makeAnswer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createAnswer();em.log("Created answer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),em.log("Set localDescription:",n,`for:${this.connection.peer}`),t.socket.send({type:eD.Answer,payload:{sdp:n,type:this.connection.type,connectionId:this.connection.connectionId},dst:this.connection.peer})}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to setLocalDescription, ",e)}}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to create answer, ",e)}}async handleSDP(e,t){t=new RTCSessionDescription(t);let n=this.connection.peerConnection,r=this.connection.provider;em.log("Setting remote description",t);try{await n.setRemoteDescription(t),em.log(`Set remoteDescription:${e} for:${this.connection.peer}`),"OFFER"===e&&await this._makeAnswer()}catch(e){r.emitError(eR.WebRTC,e),em.log("Failed to setRemoteDescription, ",e)}}async handleCandidate(e){em.log("handleCandidate:",e);try{await this.connection.peerConnection.addIceCandidate(e),em.log(`Added ICE candidate for:${this.connection.peer}`)}catch(e){this.connection.provider.emitError(eR.WebRTC,e),em.log("Failed to handleCandidate, ",e)}}_addTracksToConnection(e,t){if(em.log(`add tracks from stream ${e.id} to peer connection`),!t.addTrack)return em.error("Your browser does't support RTCPeerConnection#addTrack. Ignored.");e.getTracks().forEach(n=>{t.addTrack(n,e)})}_addStreamToMediaConnection(e,t){em.log(`add stream ${e.id} to media connection ${t.connectionId}`),t.addStream(e)}constructor(e){this.connection=e}}class eL extends e_.EventEmitter{emitError(e,t){em.error("Error:",t),this.emit("error",new eA(`${e}`,t))}}class eA extends Error{constructor(e,t){"string"==typeof t?super(t):(super(),Object.assign(this,t)),this.type=e}}class ej extends eL{get open(){return this._open}constructor(e,t,n){super(),this.peer=e,this.provider=t,this.options=n,this._open=!1,this.metadata=n.metadata}}class eB extends ej{get type(){return ek.Media}get localStream(){return this._localStream}get remoteStream(){return this._remoteStream}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{em.log(`DC#${this.connectionId} dc connection success`),this.emit("willCloseOnRemote")},this.dataChannel.onclose=()=>{em.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}addStream(e){em.log("Receiving stream",e),this._remoteStream=e,super.emit("stream",e)}handleMessage(e){let t=e.type,n=e.payload;switch(e.type){case eD.Answer:this._negotiator.handleSDP(t,n.sdp),this._open=!0;break;case eD.Candidate:this._negotiator.handleCandidate(n.candidate);break;default:em.warn(`Unrecognized message type:${t} from peer:${this.peer}`)}}answer(e,t={}){if(this._localStream)return void em.warn("Local stream already exists on this MediaConnection. Are you answering a call twice?");for(let n of(this._localStream=e,t&&t.sdpTransform&&(this.options.sdpTransform=t.sdpTransform),this._negotiator.startConnection({...this.options._payload,_stream:e}),this.provider._getMessages(this.connectionId)))this.handleMessage(n);this._open=!0}close(){this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this._localStream=null,this._remoteStream=null,this.provider&&(this.provider._removeConnection(this),this.provider=null),this.options&&this.options._stream&&(this.options._stream=null),this.open&&(this._open=!1,super.emit("close"))}constructor(e,t,n){super(e,t,n),this._localStream=this.options._stream,this.connectionId=this.options.connectionId||eB.ID_PREFIX+ef.randomToken(),this._negotiator=new eO(this),this._localStream&&this._negotiator.startConnection({_stream:this._localStream,originator:!0})}}eB.ID_PREFIX="mc_";class eU{_buildRequest(e){let t=this._options.secure?"https":"http",{host:n,port:r,path:i,key:s}=this._options,o=new URL(`${t}://${n}:${r}${i}${s}/${e}`);return o.searchParams.set("ts",`${Date.now()}${Math.random()}`),o.searchParams.set("version",eI),fetch(o.href,{referrerPolicy:this._options.referrerPolicy})}async retrieveId(){try{let e=await this._buildRequest("id");if(200!==e.status)throw Error(`Error. Status:${e.status}`);return e.text()}catch(t){em.error("Error retrieving ID",t);let e="";throw"/"===this._options.path&&this._options.host!==ef.CLOUD_HOST&&(e=" If you passed in a `path` to your self-hosted PeerServer, you'll also need to pass in that same path when creating a new Peer."),Error("Could not get an ID from the server."+e)}}async listAllPeers(){try{let e=await this._buildRequest("peers");if(200!==e.status){if(401===e.status){let e="";throw e=this._options.host===ef.CLOUD_HOST?"It looks like you're using the cloud server. You can email team@peerjs.com to enable peer listing for your API key.":"You need to enable `allow_discovery` on your self-hosted PeerServer to use this feature.",Error("It doesn't look like you have permission to list peers IDs. "+e)}throw Error(`Error. Status:${e.status}`)}return e.json()}catch(e){throw em.error("Error retrieving list peers",e),Error("Could not get list peers from the server."+e)}}constructor(e){this._options=e}}class eF extends ej{get type(){return ek.Data}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{em.log(`DC#${this.connectionId} dc connection success`),this._open=!0,this.emit("open")},this.dataChannel.onmessage=e=>{em.log(`DC#${this.connectionId} dc onmessage:`,e.data)},this.dataChannel.onclose=()=>{em.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}close(e){if(e?.flush)return void this.send({__peerData:{type:"close"}});this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this.provider&&(this.provider._removeConnection(this),this.provider=null),this.dataChannel&&(this.dataChannel.onopen=null,this.dataChannel.onmessage=null,this.dataChannel.onclose=null,this.dataChannel=null),this.open&&(this._open=!1,super.emit("close"))}send(e,t=!1){return this.open?this._send(e,t):void this.emitError(ew.NotOpenYet,"Connection is not open. You should listen for the `open` event before sending messages.")}async handleMessage(e){let t=e.payload;switch(e.type){case eD.Answer:await this._negotiator.handleSDP(e.type,t.sdp);break;case eD.Candidate:await this._negotiator.handleCandidate(t.candidate);break;default:em.warn("Unrecognized message type:",e.type,"from peer:",this.peer)}}constructor(e,t,n){super(e,t,n),this.connectionId=this.options.connectionId||eF.ID_PREFIX+eh(),this.label=this.options.label||this.connectionId,this.reliable=!!this.options.reliable,this._negotiator=new eO(this),this._negotiator.startConnection(this.options._payload||{originator:!0,reliable:this.reliable})}}eF.ID_PREFIX="dc_",eF.MAX_BUFFERED_AMOUNT=8388608;class eN extends eF{get bufferSize(){return this._bufferSize}_initializeDataChannel(e){super._initializeDataChannel(e),this.dataChannel.binaryType="arraybuffer",this.dataChannel.addEventListener("message",e=>this._handleDataMessage(e))}_bufferedSend(e){(this._buffering||!this._trySend(e))&&(this._buffer.push(e),this._bufferSize=this._buffer.length)}_trySend(e){if(!this.open)return!1;if(this.dataChannel.bufferedAmount>eF.MAX_BUFFERED_AMOUNT)return this._buffering=!0,setTimeout(()=>{this._buffering=!1,this._tryBuffer()},50),!1;try{this.dataChannel.send(e)}catch(e){return em.error(`DC#:${this.connectionId} Error when sending:`,e),this._buffering=!0,this.close(),!1}return!0}_tryBuffer(){if(!this.open||0===this._buffer.length)return;let e=this._buffer[0];this._trySend(e)&&(this._buffer.shift(),this._bufferSize=this._buffer.length,this._tryBuffer())}close(e){if(e?.flush)return void this.send({__peerData:{type:"close"}});this._buffer=[],this._bufferSize=0,super.close()}constructor(...e){super(...e),this._buffer=[],this._bufferSize=0,this._buffering=!1}}class ez extends eN{close(e){super.close(e),this._chunkedData={}}_handleDataMessage({data:e}){let t=i(e),n=t.__peerData;if(n)return"close"===n.type?void this.close():void this._handleChunk(t);this.emit("data",t)}_handleChunk(e){let t=e.__peerData,n=this._chunkedData[t]||{data:[],count:0,total:e.total};if(n.data[e.n]=new Uint8Array(e.data),n.count++,this._chunkedData[t]=n,n.total===n.count){delete this._chunkedData[t];let e=function(e){let t=0;for(let n of e)t+=n.byteLength;let n=new Uint8Array(t),r=0;for(let t of e)n.set(t,r),r+=t.byteLength;return n}(n.data);this._handleDataMessage({data:e})}}_send(e,t){let n=s(e);return n instanceof Promise?this._send_blob(n):!t&&n.byteLength>this.chunker.chunkedMTU?void this._sendChunks(n):void this._bufferedSend(n)}async _send_blob(e){let t=await e;if(t.byteLength>this.chunker.chunkedMTU)return void this._sendChunks(t);this._bufferedSend(t)}_sendChunks(e){let t=this.chunker.chunk(e);for(let e of(em.log(`DC#${this.connectionId} Try to send ${t.length} chunks...`),t))this.send(e,!0)}constructor(e,t,r){super(e,t,r),this.chunker=new n,this.serialization=eE.Binary,this._chunkedData={}}}class e$ extends eN{_handleDataMessage({data:e}){super.emit("data",e)}_send(e,t){this._bufferedSend(e)}constructor(...e){super(...e),this.serialization=eE.None}}class eV extends eN{_handleDataMessage({data:e}){let t=this.parse(this.decoder.decode(e)),n=t.__peerData;if(n&&"close"===n.type)return void this.close();this.emit("data",t)}_send(e,t){let n=this.encoder.encode(this.stringify(e));if(n.byteLength>=ef.chunkedMTU)return void this.emitError(ew.MessageToBig,"Message too big for JSON channel");this._bufferedSend(n)}constructor(...e){super(...e),this.serialization=eE.JSON,this.encoder=new TextEncoder,this.decoder=new TextDecoder,this.stringify=JSON.stringify,this.parse=JSON.parse}}class eG extends eL{get id(){return this._id}get options(){return this._options}get open(){return this._open}get socket(){return this._socket}get connections(){let e=Object.create(null);for(let[t,n]of this._connections)e[t]=n;return e}get destroyed(){return this._destroyed}get disconnected(){return this._disconnected}_createServerConnection(){let e=new eM(this._options.secure,this._options.host,this._options.port,this._options.path,this._options.key,this._options.pingInterval);return e.on(ex.Message,e=>{this._handleMessage(e)}),e.on(ex.Error,e=>{this._abort(eR.SocketError,e)}),e.on(ex.Disconnected,()=>{this.disconnected||(this.emitError(eR.Network,"Lost connection to server."),this.disconnect())}),e.on(ex.Close,()=>{this.disconnected||this._abort(eR.SocketClosed,"Underlying socket is already closed.")}),e}_initialize(e){this._id=e,this.socket.start(e,this._options.token)}_handleMessage(e){let t=e.type,n=e.payload,r=e.src;switch(t){case eD.Open:this._lastServerId=this.id,this._open=!0,this.emit("open",this.id);break;case eD.Error:this._abort(eR.ServerError,n.msg);break;case eD.IdTaken:this._abort(eR.UnavailableID,`ID "${this.id}" is taken`);break;case eD.InvalidKey:this._abort(eR.InvalidKey,`API KEY "${this._options.key}" is invalid`);break;case eD.Leave:em.log(`Received leave message from ${r}`),this._cleanupPeer(r),this._connections.delete(r);break;case eD.Expire:this.emitError(eR.PeerUnavailable,`Could not connect to peer ${r}`);break;case eD.Offer:{let e=n.connectionId,t=this.getConnection(r,e);if(t&&(t.close(),em.warn(`Offer received for existing Connection ID:${e}`)),n.type===ek.Media){let i=new eB(r,this,{connectionId:e,_payload:n,metadata:n.metadata});t=i,this._addConnection(r,t),this.emit("call",i)}else{if(n.type!==ek.Data)return void em.warn(`Received malformed connection type:${n.type}`);let i=new this._serializers[n.serialization](r,this,{connectionId:e,_payload:n,metadata:n.metadata,label:n.label,serialization:n.serialization,reliable:n.reliable});t=i,this._addConnection(r,t),this.emit("connection",i)}for(let n of this._getMessages(e))t.handleMessage(n);break}default:{if(!n)return void em.warn(`You received a malformed message from ${r} of type ${t}`);let i=n.connectionId,s=this.getConnection(r,i);s&&s.peerConnection?s.handleMessage(e):i?this._storeMessage(i,e):em.warn("You received an unrecognized message:",e)}}}_storeMessage(e,t){this._lostMessages.has(e)||this._lostMessages.set(e,[]),this._lostMessages.get(e).push(t)}_getMessages(e){let t=this._lostMessages.get(e);return t?(this._lostMessages.delete(e),t):[]}connect(e,t={}){if(t={serialization:"default",...t},this.disconnected){em.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect, or call reconnect on this peer if you believe its ID to still be available."),this.emitError(eR.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}let n=new this._serializers[t.serialization](e,this,t);return this._addConnection(e,n),n}call(e,t,n={}){if(this.disconnected){em.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect."),this.emitError(eR.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}if(!t)return void em.error("To call a peer, you must provide a stream from your browser's `getUserMedia`.");let r=new eB(e,this,{...n,_stream:t});return this._addConnection(e,r),r}_addConnection(e,t){em.log(`add connection ${t.type}:${t.connectionId} to peerId:${e}`),this._connections.has(e)||this._connections.set(e,[]),this._connections.get(e).push(t)}_removeConnection(e){let t=this._connections.get(e.peer);if(t){let n=t.indexOf(e);-1!==n&&t.splice(n,1)}this._lostMessages.delete(e.connectionId)}getConnection(e,t){let n=this._connections.get(e);if(!n)return null;for(let e of n)if(e.connectionId===t)return e;return null}_delayedAbort(e,t){setTimeout(()=>{this._abort(e,t)},0)}_abort(e,t){em.error("Aborting!"),this.emitError(e,t),this._lastServerId?this.disconnect():this.destroy()}destroy(){this.destroyed||(em.log(`Destroy peer with ID:${this.id}`),this.disconnect(),this._cleanup(),this._destroyed=!0,this.emit("close"))}_cleanup(){for(let e of this._connections.keys())this._cleanupPeer(e),this._connections.delete(e);this.socket.removeAllListeners()}_cleanupPeer(e){let t=this._connections.get(e);if(t)for(let e of t)e.close()}disconnect(){if(this.disconnected)return;let e=this.id;em.log(`Disconnect peer with ID:${e}`),this._disconnected=!0,this._open=!1,this.socket.close(),this._lastServerId=e,this._id=null,this.emit("disconnected",e)}reconnect(){if(this.disconnected&&!this.destroyed)em.log(`Attempting reconnection to server with ID ${this._lastServerId}`),this._disconnected=!1,this._initialize(this._lastServerId);else if(this.destroyed)throw Error("This peer cannot reconnect to the server. It has already been destroyed.");else if(this.disconnected||this.open)throw Error(`Peer ${this.id} cannot reconnect because it is not disconnected from the server!`);else em.error("In a hurry? We're still trying to make the initial connection!")}listAllPeers(e=e=>{}){this._api.listAllPeers().then(t=>e(t)).catch(e=>this._abort(eR.ServerError,e))}constructor(e,t){let n;if(super(),this._serializers={raw:e$,json:eV,binary:ez,"binary-utf8":ez,default:ez},this._id=null,this._lastServerId=null,this._destroyed=!1,this._disconnected=!1,this._open=!1,this._connections=new Map,this._lostMessages=new Map,e&&e.constructor==Object?t=e:e&&(n=e.toString()),t={debug:0,host:ef.CLOUD_HOST,port:ef.CLOUD_PORT,path:"/",key:eG.DEFAULT_KEY,token:ef.randomToken(),config:ef.defaultConfig,referrerPolicy:"strict-origin-when-cross-origin",serializers:{},...t},this._options=t,this._serializers={...this._serializers,...this.options.serializers},"/"===this._options.host&&(this._options.host=window.location.hostname),this._options.path&&("/"!==this._options.path[0]&&(this._options.path="/"+this._options.path),"/"!==this._options.path[this._options.path.length-1]&&(this._options.path+="/")),void 0===this._options.secure&&this._options.host!==ef.CLOUD_HOST?this._options.secure=ef.isSecure():this._options.host==ef.CLOUD_HOST&&(this._options.secure=!0),this._options.logFunction&&em.setLogFunction(this._options.logFunction),em.logLevel=this._options.debug||0,this._api=new eU(t),this._socket=this._createServerConnection(),!ef.supports.audioVideo&&!ef.supports.data)return void this._delayedAbort(eR.BrowserIncompatible,"The current browser does not support WebRTC");if(n&&!ef.validateId(n))return void this._delayedAbort(eR.InvalidID,`ID "${n}" is invalid`);n?this._initialize(n):this._api.retrieveId().then(e=>this._initialize(e)).catch(e=>this._abort(eR.ServerError,e))}}eG.DEFAULT_KEY="peerjs",window.peerjs={Peer:eG,util:ef},window.Peer=eG})();
+</script>
+<script>/* Pista Impresa - cliente: dibujo, entrenamiento y juego en red */
+(function () {
+'use strict';
+const M = Motor, E = M.E, $ = i => document.getElementById(i);
+const COL = ['#c03a2b', '#4b88b8', '#e8bd35', '#7ba046', '#e27a28', '#94699f', '#efe5cb', '#4fb0a0'];
+const NCOL = ['rojo', 'azul', 'amarillo', 'verde', 'naranja', 'violeta', 'blanco', 'turquesa'];
+const guardar = (k, v) => { try { localStorage.setItem('pi_' + k, JSON.stringify(v)); } catch (e) {} mem[k] = v; };
+const mem = {}, leer = (k, d) => { if (k in mem) return mem[k]; try { const v = JSON.parse(localStorage.getItem('pi_' + k)); return v === null ? d : v; } catch (e) { return d; } };
+const seg = t => !t ? '--' : t >= 60 ? Math.floor(t / 60) + ':' + (t % 60).toFixed(3).padStart(6, '0').replace('.', ',') : t.toFixed(3).replace('.', ',');
+const nodo = (tag, txt, cls) => { const n = document.createElement(tag); if (txt != null) n.textContent = txt; if (cls) n.className = cls; return n; };
+const punto = c => { const n = nodo('span', null, 'pt'); n.style.background = COL[c]; return n; };
+
+/* ================= Dibujo: tinta, aguada y óxido ================= */
+const FUENTE = '"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif', ESC = 1.25, TAU = Math.PI * 2;
+const TINTA = '#231c17', PAPEL = '#dccba2', AMBAR = '#ffb845', COBRE = '#b06a3a';
+const TINTE = { placa: '#6f7f5c', fuente: '#b0893f', bus: '#5f7480', grafica: '#76636a', disco: '#94503a' };   // pintura desconchada de cada circuito
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function camino(p) { const c = new Path2D(); p.P.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); return c; }
+const lienzoN = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+
+/* Contorno irregular, como un borde de aguada */
+function borron(x, y, r, rnd, asp) { const n = 22, a = rnd() * 6, b = rnd() * 6, c = new Path2D(); for (let i = 0; i < n; i++) { const t = i / n * TAU, k = r * (.78 + .13 * Math.sin(t * 2 + a) + .1 * Math.sin(t * 5 + b) + rnd() * .14); c.lineTo(x + Math.cos(t) * k, y + Math.sin(t) * k * (asp || 1)); } c.closePath(); return c; }
+/* Mancha de acuarela: dos capas planas y el cerco oscuro que deja el agua al secar */
+function aguada(g, x, y, r, col, al, rnd, asp) { g.fillStyle = col; g.strokeStyle = col; g.globalAlpha = al; const b = borron(x, y, r, rnd, asp); g.fill(b); g.fill(borron(x + r * .1, y - r * .08, r * .7, rnd, asp)); g.lineWidth = 1.6; g.globalAlpha = al * 1.5; g.stroke(b); g.globalAlpha = 1; }
+/* Línea de plumilla: temblor y doble pasada */
+function pluma(g, pts, w, rnd, cerrar, al) {
+  g.strokeStyle = TINTA; g.lineCap = g.lineJoin = 'round'; const q = cerrar ? pts.concat([pts[0]]) : pts;
+  for (let v = 0; v < 2; v++) { g.lineWidth = v ? w * .5 : w; g.globalAlpha = (al || 1) * (v ? .55 : .92); g.beginPath();
+    for (let i = 1; i < q.length; i++) { const [x0, y0] = q[i - 1], [x1, y1] = q[i], n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / 24)); if (i === 1) g.moveTo(x0, y0); for (let k = 1; k <= n; k++) g.lineTo(x0 + (x1 - x0) * k / n + (rnd() - .5) * 1.9, y0 + (y1 - y0) * k / n + (rnd() - .5) * 1.9); }
+    g.stroke(); }
+  g.globalAlpha = 1;
+}
+/* Rayado a plumilla dentro de un rectángulo */
+function rayado(g, x, y, w, h, paso, al, rnd, inv) {
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.strokeStyle = TINTA; g.lineWidth = 1; g.globalAlpha = al; g.beginPath();
+  for (let d = -h; d < w; d += paso * (.75 + rnd() * .5)) { const a = rnd() * h * .2, b = h - rnd() * h * .25, X = inv ? w - d : d, s = inv ? -1 : 1; g.moveTo(x + X + s * a, y + a); g.lineTo(x + X + s * b, y + b); }
+  g.stroke(); g.restore();
+}
+function remache(g, x, y, r) { g.fillStyle = TINTA; g.beginPath(); g.arc(x + .8, y + 1, r + 1.1, 0, 7); g.fill(); g.fillStyle = '#a07748'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = '#d8b884'; g.fillRect(x - r * .5, y - r * .6, r * .7, r * .5); }
+function tubo(g, c, w, col) { g.lineJoin = g.lineCap = 'round'; for (const [k, s] of [[w + 4, TINTA], [w, col || COBRE], [w * .5, '#c98450'], [w * .16, '#eebd86']]) { g.lineWidth = k; g.strokeStyle = s; g.stroke(c); } }
+function abrazadera(g, x, y, a, w) { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = TINTA; g.fillRect(-6, -w / 2 - 5, 12, w + 10); g.fillStyle = '#83664a'; g.fillRect(-4, -w / 2 - 3, 8, w + 6); g.fillStyle = '#bd9a6b'; g.fillRect(-3, -w / 2 - 3, 2, w + 6); g.restore(); }
+function halo(g, x, y, r, al) { g.fillStyle = AMBAR; for (const [k, a] of [[1, .1], [.68, .13], [.4, .2]]) { g.globalAlpha = a * al; g.beginPath(); for (let i = 0; i < 18; i++) { const t = i / 18 * TAU, q = r * k * (1 + .06 * Math.sin(t * 3 + x)); g.lineTo(x + Math.cos(t) * q, y + Math.sin(t) * q); } g.fill(); } g.globalAlpha = 1; }
+
+function chapas(p, rnd) {                         // reparte la placa en planchas desiguales
+  const r = []; (function parte(x, y, w, h, n) { if (n > 6 || (w < 420 && h < 420 && rnd() < .75) || (w < 230 || h < 230)) return r.push([x, y, w, h]); const k = .35 + rnd() * .3; if (w > h) { parte(x, y, w * k, h, n + 1); parte(x + w * k, y, w * (1 - k), h, n + 1); } else { parte(x, y, w, h * k, n + 1); parte(x, y + h * k, w, h * (1 - k), n + 1); } })(0, 0, p.W, p.H, 0); return r;
+}
+function grano(g, W, H, rnd, al) {                // fibra y motas del papel
+  const t = lienzoN(256, 256), k = t.getContext('2d'), d = k.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { const v = rnd(); d.data[i] = 52; d.data[i + 1] = 38; d.data[i + 2] = 22; d.data[i + 3] = v * v * 70 * al; } k.putImageData(d, 0, 0);
+  k.strokeStyle = 'rgba(245,228,186,.22)'; for (let i = 0; i < 90; i++) { const x = rnd() * 256, y = rnd() * 256; k.beginPath(); k.moveTo(x, y); k.lineTo(x + rnd() * 14 - 7, y + rnd() * 5); k.stroke(); }
+  g.fillStyle = g.createPattern(t, 'repeat'); g.fillRect(0, 0, W, H);
+}
+
+let placas = {};
+function placa(p) {
+  if (placas[p.id]) return placas[p.id];
+  placas = {};                                   // solo se guarda una: ocupan bastante memoria
+  const cv = lienzoN(p.W * ESC, p.H * ESC), g = cv.getContext('2d'), rnd = M.azar(p.semilla * 7), cam = camino(p), tin = TINTE[p.id], lejos = (x, y) => Math.sqrt(p.P.reduce((m, q) => Math.min(m, (q[0] - x) ** 2 + (q[1] - y) ** 2), 1e12)); g.scale(ESC, ESC);
+  g.fillStyle = PAPEL; g.fillRect(0, 0, p.W, p.H);
+  // Planchas: óxido debajo, pintura desconchada encima
+  const OX = ['#a9683a', '#9a7245', '#b58548', '#8d6a4c', '#a5784d'];
+  for (const [x, y, w, h] of chapas(p, rnd)) {
+    g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+    g.globalAlpha = .62; g.fillStyle = OX[rnd() * 5 | 0]; g.fillRect(x, y, w, h); g.globalAlpha = 1;
+    for (let k = 0; k < 7; k++) aguada(g, x + rnd() * w, y + rnd() * h, 50 + rnd() * 130, ['#7a4526', '#c78a45', '#5d5148', '#d3ab6b'][rnd() * 4 | 0], .13, rnd);
+    if (rnd() < .82) { const b = borron(x + w / 2, y + h / 2, Math.max(w, h) * (.55 + rnd() * .12), rnd, Math.min(1, h / w + .15)); g.globalAlpha = .7; g.fillStyle = tin; g.fill(b); g.globalAlpha = .5; g.strokeStyle = '#eadbb4'; g.lineWidth = 3; g.stroke(b); g.globalAlpha = .7; g.strokeStyle = TINTA; g.lineWidth = 1; g.stroke(b); g.globalAlpha = 1;
+      for (let k = 0; k < 7; k++) { const X = x + rnd() * w, Y = y + rnd() * h, r = 8 + rnd() * 30, c = borron(X, Y, r, rnd, .7); g.fillStyle = '#935630'; g.globalAlpha = .85; g.fill(c); g.globalAlpha = .7; g.strokeStyle = TINTA; g.lineWidth = 1; g.stroke(c); g.globalAlpha = 1; } }
+    for (let k = 0; k < 8; k++) { const X = x + rnd() * w; g.fillStyle = '#6d3a1e'; g.globalAlpha = .22; g.fillRect(X, y + 8, 2 + rnd() * 5, 20 + rnd() * h * .35); } g.globalAlpha = 1;
+    rayado(g, x, y + h - 34, w, 34, 7, .38, rnd); rayado(g, x + w - 26, y, 26, h, 8, .3, rnd, 1);
+    if (rnd() < .6) rayado(g, x + rnd() * w * .5, y + rnd() * h * .5, 60 + rnd() * 90, 50 + rnd() * 60, 6, .26, rnd);
+    g.restore(); pluma(g, [[x + 2, y + 2], [x + w - 2, y + 2], [x + w - 2, y + h - 2], [x + 2, y + h - 2]], 2.4, rnd, 1);
+    for (let a = 16; a < w - 8; a += 62) { remache(g, x + a, y + 13, 3.2); remache(g, x + a, y + h - 13, 3.2); } for (let a = 75; a < h - 40; a += 62) { remache(g, x + 13, y + a, 3.2); remache(g, x + w - 13, y + a, 3.2); }
+  }
+  // Tuberías enredadas bajo la pista
+  for (let k = 0; k < 17; k++) {
+    let x = rnd() * p.W, y = rnd() * p.H, d = Math.floor(rnd() * 8); const n = 1 + (rnd() * 3 | 0), w = n > 1 ? 7 : 11, pts = [[x, y]];
+    for (let j = 0; j < 4; j++) { const l = 110 + rnd() * 240; x += Math.cos(d * TAU / 8) * l; y += Math.sin(d * TAU / 8) * l; d += rnd() < .5 ? 1 : -1; pts.push([x, y]); }
+    for (let i = 0; i < n; i++) { const c = new Path2D(); pts.forEach((q, j) => j ? (j < pts.length - 1 ? c.arcTo(q[0] + i * 13, q[1] - i * 13, pts[j + 1][0] + i * 13, pts[j + 1][1] - i * 13, 30) : c.lineTo(q[0] + i * 13, q[1] - i * 13)) : c.moveTo(q[0] + i * 13, q[1] - i * 13)); tubo(g, c, w, ['#a9643a', '#8d6b45', '#6f7b66'][(k + i) % 3]); }
+    for (let j = 1; j < pts.length; j++) { const a = pts[j - 1], b = pts[j]; abrazadera(g, (a[0] + b[0]) / 2 + (n - 1) * 6.5, (a[1] + b[1]) / 2 - (n - 1) * 6.5, Math.atan2(b[1] - a[1], b[0] - a[0]), w + (n - 1) * 17); }
+  }
+  // Trastos (ocupan justo el mismo sitio que en el motor)
+  p.luces = [];
+  for (const s of p.solidos) {
+    const x = s.x - s.w / 2, y = s.y - s.h / 2, w = s.w, h = s.h;
+    if (s.tipo === 'cond') {                      // manómetro
+      g.fillStyle = TINTA; g.globalAlpha = .35; g.fill(borron(s.x + 7, s.y + 9, 28, rnd)); g.globalAlpha = 1;
+      for (const [r, c] of [[24, TINTA], [22, '#96683a'], [17.5, TINTA], [16, '#e6d6ac']]) { g.fillStyle = c; g.beginPath(); g.arc(s.x, s.y, r, 0, 7); g.fill(); }
+      aguada(g, s.x + 4, s.y + 5, 10, '#a86d35', .22, rnd); g.strokeStyle = TINTA; g.lineWidth = 1.3; g.beginPath(); for (let i = 0; i < 9; i++) { const a = 2.4 + i * .56; g.moveTo(s.x + Math.cos(a) * 15, s.y + Math.sin(a) * 15); g.lineTo(s.x + Math.cos(a) * 11.5, s.y + Math.sin(a) * 11.5); } g.stroke();
+      const a = 2.4 + rnd() * 4.4; pluma(g, [[s.x, s.y], [s.x + Math.cos(a) * 12, s.y + Math.sin(a) * 12]], 2.2, rnd); g.fillStyle = '#a5321f'; g.beginPath(); g.arc(s.x, s.y, 2.6, 0, 7); g.fill();
+      for (let i = 0; i < 6; i++) remache(g, s.x + Math.cos(i * 1.047) * 20, s.y + Math.sin(i * 1.047) * 20, 1.2);
+    } else if (s.tipo === 'res') {                // bobina de cobre
+      g.save(); g.translate(s.x, s.y); if (h > w) g.rotate(Math.PI / 2); g.globalAlpha = .35; g.fillStyle = TINTA; g.fillRect(-26, -7, 60, 24); g.globalAlpha = 1;
+      g.fillStyle = TINTA; g.fillRect(-31, -13, 62, 26); g.fillStyle = '#77695a'; g.fillRect(-29, -11, 9, 22); g.fillRect(20, -11, 9, 22); g.fillStyle = '#8e5128'; g.fillRect(-18, -11, 36, 22);
+      for (let i = 0; i < 7; i++) { g.strokeStyle = '#d48d55'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(-16 + i * 5, -10); g.lineTo(-14 + i * 5, 10); g.stroke(); g.strokeStyle = TINTA; g.lineWidth = 1; g.beginPath(); g.moveTo(-13.6 + i * 5, -10); g.lineTo(-11.6 + i * 5, 10); g.stroke(); } g.restore();
+    } else {                                      // caja de maquinaria
+      g.globalAlpha = .38; g.fillStyle = TINTA; g.fillRect(x + 9, y + 11, w, h); g.globalAlpha = 1;
+      for (let q = x + 14; q < x + w - 12; q += 19) for (const Y of [y - 8, y + h - 2]) { g.fillStyle = TINTA; g.fillRect(q - 1, Y - 1, 9, 12); g.fillStyle = COBRE; g.fillRect(q + 1, Y + 1, 5, 8); }
+      g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = ['#6d655a', '#7c5a3e', '#5f6660', '#85704a'][s.n % 4]; g.fillRect(x, y, w, h);
+      for (let k = 0; k < 6; k++) aguada(g, x + rnd() * w, y + rnd() * h, 16 + rnd() * 34, ['#9c5429', '#3f3a34', '#b98a4c'][k % 3], .26, rnd);
+      rayado(g, x, y + h * .55, w, h * .45, 6, .5, rnd); rayado(g, x + w * .62, y, w * .38, h, 7, .42, rnd, 1); g.restore(); pluma(g, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], 3, rnd, 1);
+      for (const [a, b] of [[9, 9], [w - 9, 9], [9, h - 9], [w - 9, h - 9]]) remache(g, x + a, y + b, 3);
+      const t = s.n % 3, cx0 = s.x, cy0 = s.y;
+      if (t === 0) {                              // mirilla encendida
+        const r = Math.min(w, h) * .2; g.fillStyle = TINTA; g.beginPath(); g.arc(cx0, cy0, r + 6, 0, 7); g.fill(); g.fillStyle = '#8d6137'; g.beginPath(); g.arc(cx0, cy0, r + 4, 0, 7); g.fill(); g.fillStyle = '#e99a2c'; g.beginPath(); g.arc(cx0, cy0, r, 0, 7); g.fill(); g.fillStyle = '#ffd985'; g.fill(borron(cx0 - r * .15, cy0 - r * .15, r * .65, rnd)); pluma(g, [[cx0 - r, cy0], [cx0 + r, cy0]], 2, rnd); pluma(g, [[cx0, cy0 - r], [cx0, cy0 + r]], 2, rnd); p.luces.push([cx0, cy0, r * 4.2]);
+      } else if (t === 1) {                       // rejilla
+        for (let i = -2; i < 3; i++) { g.fillStyle = '#1d1815'; g.fillRect(cx0 - w * .27, cy0 + i * h * .11 - 2.5, w * .54, 5); g.fillStyle = '#a98b62'; g.fillRect(cx0 - w * .27, cy0 + i * h * .11 + 2.5, w * .54, 1.4); }
+      } else {                                    // rueda dentada
+        const r = Math.min(w, h) * .27; g.fillStyle = '#b58a4a'; g.beginPath(); for (let i = 0; i < 40; i++) { const k = i % 4 < 2 ? r : r * .8; g.lineTo(cx0 + Math.cos(i / 40 * TAU) * k, cy0 + Math.sin(i / 40 * TAU) * k); } g.closePath(); g.fill(); g.strokeStyle = TINTA; g.lineWidth = 2; g.stroke(); aguada(g, cx0, cy0, r * .6, '#7c4a24', .3, rnd); g.fillStyle = TINTA; g.beginPath(); g.arc(cx0, cy0, r * .24, 0, 7); g.fill();
+      }
+    }
+  }
+  // Farolillos junto a la pista
+  for (let i = 25; i < p.N; i += 62) for (const l of [1, -1]) { const x = p.P[i][0] - p.T[i][1] * l * (p.medio + 40), y = p.P[i][1] + p.T[i][0] * l * (p.medio + 40); if (x < 30 || y < 30 || x > p.W - 30 || y > p.H - 30 || lejos(x, y) < p.medio + 34 || p.solidos.some(s => Math.abs(s.x - x) < s.w / 2 + 20 && Math.abs(s.y - y) < s.h / 2 + 20)) continue; p.luces.push([x, y, 58]); break; }
+
+  // La pista: plancha pizarra sobre su propia capa
+  const cp = lienzoN(cv.width, cv.height), t = cp.getContext('2d'); t.scale(ESC, ESC); t.fillStyle = '#5b5e5d'; t.fillRect(0, 0, p.W, p.H);
+  for (let i = 0; i < p.N; i += 3) { const o = (rnd() - .5) * p.ancho; aguada(t, p.P[i][0] - p.T[i][1] * o, p.P[i][1] + p.T[i][0] * o, 24 + rnd() * 60, ['#474a4a', '#6c6d68', '#7a6450', '#50585c'][rnd() * 4 | 0], .13, rnd); }
+  for (let i = 0; i < p.N; i += 17) {             // juntas remachadas y manchas de aceite
+    const [x, y] = p.P[i], [a, b] = p.T[i], h = p.medio - 6; if (i > 8 && i < p.N - 8) { pluma(t, [[x - b * h, y + a * h], [x + b * h, y - a * h]], 1.5, rnd, 0, .55); for (const o of [-.8, -.4, .4, .8]) { t.globalAlpha = .55; remache(t, x - b * h * o + a * 9, y + a * h * o + b * 9, 2); t.globalAlpha = 1; } }
+    if (rnd() < .4) { const o = (rnd() - .5) * h; aguada(t, x - b * o, y + a * o, 8 + rnd() * 20, '#1d1a18', .2, rnd, .7); }
+  }
+  t.strokeStyle = TINTA; t.lineWidth = 1.1; t.lineCap = 'round'; t.globalAlpha = .6; t.beginPath();     // sombreado a plumilla en los bordes
+  for (let i = 0; i < p.N; i++) for (const l of [1, -1]) for (let k = 0; k < 2; k++) { const [a, b] = p.T[i], j = rnd() * 9, h = p.medio - 2, q = (l > 0 ? 13 : 7) + rnd() * 13, x = p.P[i][0] + a * j, y = p.P[i][1] + b * j; t.moveTo(x - b * l * h, y + a * l * h); t.lineTo(x - b * l * (h - q) + a * 7 * (k ? 1 : -1), y + a * l * (h - q) + b * 7 * (k ? 1 : -1)); }
+  t.stroke(); t.globalAlpha = 1; t.globalCompositeOperation = 'destination-in'; t.lineJoin = 'round'; t.lineWidth = p.ancho; t.stroke(cam);
+  g.lineJoin = 'round'; const trazo = (w, c, a) => { g.globalAlpha = a || 1; g.lineWidth = w; g.strokeStyle = c; g.stroke(cam); g.globalAlpha = 1; };
+  trazo(p.ancho + 44, TINTA, .22); trazo(p.ancho + 25, TINTA); trazo(p.ancho + 20, '#9b5a30'); trazo(p.ancho + 15, '#cb8850'); trazo(p.ancho + 9, '#a8653a'); trazo(p.ancho + 4, TINTA); g.drawImage(cp, 0, 0, p.W, p.H); cp.width = 0;
+  for (let i = 6; i < p.N; i += 13) for (const l of [1, -1]) { const o = l * (p.medio + 6), a = Math.atan2(p.T[i][1], p.T[i][0]); abrazadera(g, p.P[i][0] - p.T[i][1] * o, p.P[i][1] + p.T[i][0] * o, a, 11); }
+  for (let i = 12; i < p.N - 4; i += 6) { const a = p.P[i], b = p.P[i + 3] || a; if (rnd() < .14) continue; g.globalAlpha = .5; g.strokeStyle = '#d8b878'; g.lineCap = 'butt'; g.lineWidth = 3 + rnd() * 2; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.globalAlpha = 1; }
+  // Meta
+  g.save(); g.translate(p.P[0][0], p.P[0][1]); g.rotate(Math.atan2(p.T[0][1], p.T[0][0]));
+  const cu = 13, nf = Math.floor((p.ancho - 6) / cu); for (let i = 0; i < 3; i++) for (let j = 0; j < nf; j++) { g.fillStyle = (i + j) % 2 ? '#e4d3a6' : '#29211b'; g.globalAlpha = .82 + rnd() * .15; g.fillRect((i - 1.5) * cu, (j - nf / 2) * cu, cu, cu); } g.globalAlpha = 1; pluma(g, [[-20, -nf * cu / 2], [20, -nf * cu / 2], [20, nf * cu / 2], [-20, nf * cu / 2]], 2.2, rnd, 1); g.restore();
+  for (const q of p.turbos) { g.save(); g.translate(q.x, q.y); g.rotate(q.a); g.fillStyle = TINTA; g.fillRect(-48, -30, 96, 60); g.fillStyle = '#6b4524'; g.fillRect(-45, -27, 90, 54); rayado(g, -45, -27, 90, 54, 6, .5, rnd); for (let i = -1; i < 2; i++) { const x = i * 28 - 6; g.beginPath(); for (const [a, b] of [[-10, -20], [2, -20], [20, 0], [2, 20], [-10, 20], [8, 0]]) g.lineTo(x + a, b); g.closePath(); g.fillStyle = AMBAR; g.fill(); g.strokeStyle = TINTA; g.lineWidth = 2; g.stroke(); } for (const [a, b] of [[-40, -22], [40, -22], [-40, 22], [40, 22]]) remache(g, a, b, 2.4); g.restore(); }
+  for (const m of p.pastas) { const b = borron(m.x, m.y, m.r * 1.13, rnd); g.fillStyle = '#17130f'; g.globalAlpha = .88; g.fill(b); g.globalAlpha = 1; g.lineWidth = 2; g.strokeStyle = '#8b6a3c'; g.stroke(b); g.lineCap = 'round'; for (const [c, r] of [['#76818a', .66], ['#a88448', .48], ['#6d7a63', .3]]) { g.strokeStyle = c; g.lineWidth = 2.6; g.beginPath(); g.arc(m.x - 3, m.y - 3, m.r * r, 3.3, 5.6); g.stroke(); } }
+  for (const [x, y, r] of p.luces) { halo(g, x, y, r, .8); if (r === 58) { g.fillStyle = TINTA; g.beginPath(); g.arc(x, y, 11, 0, 7); g.fill(); g.fillStyle = '#8a5c33'; g.beginPath(); g.arc(x, y, 9, 0, 7); g.fill(); g.fillStyle = '#ffd27a'; g.fill(borron(x, y, 7, rnd)); } }
+  // Papel viejo: cercos, manchas y fibra por encima de todo
+  for (let k = 0; k < 16; k++) aguada(g, rnd() * p.W, rnd() * p.H, 80 + rnd() * 220, k % 3 ? '#5c4020' : '#e8d6a4', .05, rnd);
+  for (let k = 0; k < 4; k++) { g.strokeStyle = '#5a3b1c'; g.globalAlpha = .16; g.lineWidth = 5; g.stroke(borron(rnd() * p.W, rnd() * p.H, 60 + rnd() * 40, rnd)); g.globalAlpha = 1; }
+  for (let k = 0; k < 500; k++) { g.fillStyle = TINTA; g.globalAlpha = .4; g.beginPath(); g.arc(rnd() * p.W, rnd() * p.H, rnd() * 1.7, 0, 7); g.fill(); } g.globalAlpha = 1;
+  grano(g, p.W, p.H, rnd, 1);
+  return (placas[p.id] = cv);
+}
+/* Niebla: jirones planos de aguada clara que pasan despacio */
+let bruma = null;
+function niebla(g, p, t) {
+  if (!bruma) { bruma = lienzoN(420, 210); const k = bruma.getContext('2d'), r = M.azar(5); k.fillStyle = '#e9dcb8'; for (let i = 0; i < 26; i++) { k.globalAlpha = .03; k.fill(borron(210 + (r() - .5) * 130, 105 + (r() - .5) * 40, 60 + r() * 75, r, .62)); } }
+  for (let i = 0; i < 7; i++) { const w = 900 + i % 3 * 260, x = M.mod(i * 613 + t * (9 + i % 3 * 5), p.W + w) - w; g.drawImage(bruma, x, (i * 397) % p.H - 200, w, w / 2); }
+}
+function candiles(g, p, t) { if (!quieto) for (let i = 0; i < p.luces.length; i++) { const [x, y, r] = p.luces[i]; halo(g, x, y, r * .8, .35 + .3 * Math.sin(t * 2.3 + i * 1.9) * Math.sin(t * 5.1 + i)); } }
+function dibGuia(g, p) {                          // verde: a fondo, rojo: frena
+  g.lineWidth = 5; g.lineCap = 'round';
+  for (let i = 0; i < p.N; i += 3) { const v = p.vel[i], v2 = p.vel[(i + 14) % p.N], b = v2 < v - 25 && v < 480 ? '#e2563a' : v < 400 ? '#edbd4b' : '#a5c56a', a = p.linea[i], c = p.linea[(i + 1) % p.N]; g.strokeStyle = b; g.globalAlpha = .8; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(c[0], c[1]); g.stroke(); }
+  g.globalAlpha = 1;
+}
+/* Cacharro: caldera remachada, tubo de escape de cobre y un farol */
+const CUERPO = [[-20, -8], [-14, -10.5], [-3, -10], [3, -7.5], [15, -7], [22, -4], [23, 0], [22, 4.5], [15, 7], [3, 8], [-3, 10.5], [-14, 10], [-20, 8.5]];
+function dibCoche(g, x, y, a, col, e, alfa) {
+  g.save(); g.translate(x, y); g.globalAlpha = (alfa || 1) * .35; g.rotate(a); g.fillStyle = TINTA; g.fillRect(-19, -8, 42, 25); g.globalAlpha = alfa || 1;
+  const gi = (e & E.DER ? .4 : 0) - (e & E.IZQ ? .4 : 0), rueda = (X, Y, w, h, r) => { g.save(); g.translate(X, Y); g.rotate(r); g.fillStyle = TINTA; g.fillRect(-w / 2, -h / 2, w, h); g.fillStyle = '#6f6253'; for (let i = -1; i < 2; i++) g.fillRect(i * w / 3.4 - .7, -h / 2 + 1, 1.4, h - 2); g.restore(); };
+  for (const s of [-1, 1]) { rueda(-11, s * 12.5, 14, 7.5, 0); rueda(12, s * 11, 11, 6, gi); }
+  g.beginPath(); for (const q of CUERPO) g.lineTo(q[0], q[1]); g.closePath(); g.fillStyle = col; g.fill();
+  g.save(); g.clip(); g.fillStyle = 'rgba(255,240,205,.32)'; g.fillRect(-20, -9, 44, 5); g.fillStyle = 'rgba(105,52,22,.5)'; g.beginPath(); g.arc(-15, 7, 5, 0, 7); g.arc(11, 7, 3.4, 0, 7); g.fill(); g.strokeStyle = TINTA; g.lineWidth = .8; g.beginPath(); for (let i = 0; i < 12; i++) { g.moveTo(-20 + i * 4, 11); g.lineTo(-15.5 + i * 4, 3.5); } g.stroke(); g.restore();
+  g.strokeStyle = TINTA; g.lineWidth = 1.9; g.lineJoin = 'round'; g.beginPath(); for (const q of CUERPO) g.lineTo(q[0], q[1]); g.closePath(); g.stroke();
+  g.lineWidth = 1; g.beginPath(); g.moveTo(-9, -10); g.lineTo(-9, 10); g.moveTo(9, -7); g.lineTo(9, 7.4); g.stroke();
+  g.lineCap = 'round'; for (const [w, c] of [[4.6, TINTA], [2.6, '#d08a52']]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(-6, -5.5); g.lineTo(-16, -5.5); g.lineTo(-22, -3.5); g.stroke(); }
+  g.fillStyle = TINTA; g.beginPath(); g.arc(1, 0, 5.6, 0, 7); g.fill(); g.fillStyle = '#a87b45'; g.beginPath(); g.arc(1, 0, 4.2, 0, 7); g.fill(); g.fillStyle = '#41505a'; g.beginPath(); g.arc(1, 0, 2.8, 0, 7); g.fill();
+  g.fillStyle = TINTA; for (const [X, Y] of [[-17, 0], [-17, 5], [-12, 7], [-12, 0], [13, -4.5], [13, 4.5]]) { g.beginPath(); g.arc(X, Y, .95, 0, 7); g.fill(); }
+  g.beginPath(); g.arc(20.5, 0, 3.8, 0, 7); g.fill(); g.fillStyle = '#ffd27a'; g.beginPath(); g.arc(20.8, 0, 2.5, 0, 7); g.fill();
+  if (e & E.FRENO) { g.fillStyle = '#e0401f'; g.fillRect(-23, -8, 3.5, 5); g.fillRect(-23, 3, 3.5, 5); }
+  g.restore();
+}
+/* Rótulo del menú: letras hechas con tubería */
+function rotulo() {
+  const c = $('titulo'), g = c.getContext('2d'), L = { P: 'M0 60V0H26Q40 0 40 15T26 30H0', I: 'M0 0V60', S: 'M38 7Q32 0 20 0Q2 0 2 15Q2 29 20 30Q39 31 39 45Q39 60 20 60Q6 60 0 51', T: 'M0 0H42M21 0V60', A: 'M0 60L21 0L42 60M8 38H34', M: 'M0 60V0L25 34L50 0V60', R: 'M0 60V0H26Q40 0 40 15T26 30H0M18 30L40 60', E: 'M38 0H0V60H38M0 30H30' }, W = { I: 0, M: 50, T: 42, A: 42 };
+  g.scale(2, 2); [['PISTA', 14], ['IMPRESA', 104]].forEach(([s, y]) => { let x = 12; for (const k of s) { const q = new Path2D(); q.addPath(new Path2D(L[k]), new DOMMatrix([1, 0, 0, 1, x, y])); tubo(g, q, 9); x += (W[k] ?? 40) + 17; } });
+  for (const [x, y] of [[12, 44], [69, 134], [12, 134]]) abrazadera(g, x, y, Math.PI / 2, 9);
+}
+function papelUI() { const c = lienzoN(512, 512), g = c.getContext('2d'), r = M.azar(77); g.fillStyle = '#e3d3aa'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 12; i++) aguada(g, 90 + r() * 330, 90 + r() * 330, 30 + r() * 60, i % 2 ? '#a5793f' : '#f3e7c4', .05, r); grano(g, 512, 512, r, .7); document.documentElement.style.setProperty('--papel', `url(${c.toDataURL('image/png')})`); }
+papelUI(); rotulo();
+
+/* ================= Escena ================= */
+const lz = $('lienzo'), cx = lz.getContext('2d'), mp = $('mapa'), mx = mp.getContext('2d');
+let modo = 'demo', mundo = null, meta = new Map(), yoId = 0, camX = 0, camY = 0, chispas = [], huellas = null, resto = 0;
+let entreno = null, red = null;
+function escena(p) { huellas = document.createElement('canvas'); huellas.width = p.W / 2; huellas.height = p.H / 2; huellas.g = huellas.getContext('2d'); huellas.g.scale(.5, .5); huellas.g.lineWidth = 5; huellas.n = 0; chispas = []; camX = p.P[0][0]; camY = p.P[0][1]; placa(p); }
+function efectos(c) {
+  const cs = Math.cos(c.a), sn = Math.sin(c.a), g = huellas.g, v = Math.hypot(c.vx, c.vy);
+  const r = [[c.x - cs * 12 - sn * 10, c.y - sn * 12 + cs * 10], [c.x - cs * 12 + sn * 10, c.y - sn * 12 - cs * 10]];
+  if (c.patina && c.rue && v > 60 && !c.pen) { g.strokeStyle = c.fuera ? 'rgba(20,20,20,.18)' : 'rgba(8,9,12,.5)'; r.forEach((q, i) => { if (Math.hypot(q[0] - c.rue[i][0], q[1] - c.rue[i][1]) < 40) { g.beginPath(); g.moveTo(c.rue[i][0], c.rue[i][1]); g.lineTo(q[0], q[1]); g.stroke(); } }); }
+  c.rue = r;
+  if (chispas.length < 260 && ((c.patina && v > 160 && Math.random() < .35) || c.turbo || (c.fuera && v > 90 && Math.random() < .3)))
+    chispas.push({ x: r[0][0] + (r[1][0] - r[0][0]) * Math.random(), y: r[0][1] + (r[1][1] - r[0][1]) * Math.random(), vx: c.vx * .15 + (Math.random() - .5) * 60, vy: c.vy * .15 + (Math.random() - .5) * 60, t: 1, c: c.turbo ? AMBAR : c.fuera ? '#a8683a' : '#d9ccac', r: c.turbo ? 3 : 6 });
+}
+const yo = () => mundo && mundo.coches.find(c => c.id === yoId);
+const previo = c => { c.px = c.x; c.py = c.y; c.pa = c.a; };
+const dif = (a, b) => { let d = (a - b) % 6.283185307; if (d > Math.PI) d -= 6.283185307; if (d < -Math.PI) d += 6.283185307; return d; };
+
+function dibujar(alfa, dt) {
+  const dpr = Math.min(devicePixelRatio || 1, 1.5), w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
+  if (lz.width !== w || lz.height !== h) { lz.width = w; lz.height = h; }
+  if (!mundo) return;
+  const p = mundo.pista, y = yo();
+  for (const c of mundo.coches) {
+    if (c.px == null || Math.hypot(c.x - c.px, c.y - c.py) > 80) previo(c);
+    const k = Math.pow(.0008, dt); c.ex = (c.ex || 0) * k; c.ey = (c.ey || 0) * k; c.ea = (c.ea || 0) * k;   // corrección suave de la red
+    c.dx = c.px + (c.x - c.px) * alfa + c.ex; c.dy = c.py + (c.y - c.py) * alfa + c.ey; c.da = c.pa + dif(c.a, c.pa) * alfa + c.ea;
+  }
+  let z, tx, ty; const todo = modo === 'red' && !y;
+  if (todo) { z = Math.min(w / p.W, h / p.H); tx = p.W / 2; ty = p.H / 2; camX = tx; camY = ty; }
+  else {
+    z = Math.max(w / 1450, h / 880);
+    const c = y || mundo.coches.slice().sort(M.orden)[0]; if (c) { tx = c.dx + c.vx * .28; ty = c.dy + c.vy * .28; } else { tx = camX; ty = camY; }
+    if (modo === 'demo' && innerWidth > 760) tx -= 170;
+    const vw = w / z / 2, vh = h / z / 2;
+    tx = vw * 2 > p.W ? p.W / 2 : Math.max(vw, Math.min(p.W - vw, tx)); ty = vh * 2 > p.H ? p.H / 2 : Math.max(vh, Math.min(p.H - vh, ty));
+    const k = 1 - Math.pow(.002, dt); camX += (tx - camX) * k; camY += (ty - camY) * k;
+  }
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = '#2b231c'; cx.fillRect(0, 0, w, h);
+  cx.setTransform(z, 0, 0, z, w / 2 - camX * z, h / 2 - camY * z);
+  cx.drawImage(placa(p), 0, 0, p.W, p.H); cx.drawImage(huellas, 0, 0, p.W, p.H);
+  if (++huellas.n % 240 === 0) { const g = huellas.g; g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(0, 0, p.W, p.H); g.globalCompositeOperation = 'source-over'; }
+  if (modo === 'entreno' && entreno.guia) dibGuia(cx, p);
+  if (modo === 'entreno') dibFantasma(cx, alfa);
+  for (const s of chispas) { s.t -= dt * 2.2; s.x += s.vx * dt; s.y += s.vy * dt; cx.globalAlpha = Math.max(0, s.t * .7); cx.fillStyle = s.c; const r = s.r * (2 - s.t) * .6; cx.beginPath(); cx.arc(s.x, s.y, r, 0, 7); cx.fill(); }
+  cx.globalAlpha = 1; chispas = chispas.filter(s => s.t > 0);
+  for (const c of mundo.coches) if (c !== y) dibCoche(cx, c.dx, c.dy, c.da, COL[(meta.get(c.id) || {}).c || 0], c.e, c.pen ? .5 : 1);
+  if (y) dibCoche(cx, y.dx, y.dy, y.da, COL[(meta.get(y.id) || {}).c || 0], y.e, y.pen ? .5 : 1);
+  const hora = quieto ? 0 : performance.now() / 1000; cx.save(); cx.beginPath(); cx.rect(0, 0, p.W, p.H); cx.clip(); candiles(cx, p, hora); niebla(cx, p, hora); cx.restore();
+  if (modo === 'red') {
+    cx.textAlign = 'center'; cx.textBaseline = 'alphabetic'; cx.lineJoin = 'round'; const f = todo ? 24 : 16; cx.font = `700 ${f}px ${FUENTE}`; cx.lineWidth = f / 4; cx.strokeStyle = TINTA;
+    for (const c of mundo.coches) { const n = (meta.get(c.id) || {}).n || ''; cx.strokeText(n, c.dx, c.dy - 24); cx.fillStyle = c === y ? AMBAR : '#f1e6c8'; cx.fillText(n, c.dx, c.dy - 24); }
+  }
+  if (modo !== 'demo' && !todo) mapa(p, y);
+  mp.style.visibility = todo ? 'hidden' : '';
+}
+function mapa(p, y) {
+  const k = Math.min(200 / p.W, 130 / p.H); mx.setTransform(1, 0, 0, 1, 0, 0); mx.clearRect(0, 0, 220, 150); mx.setTransform(k, 0, 0, k, (220 - p.W * k) / 2, (150 - p.H * k) / 2);
+  mx.lineJoin = 'round'; p.cam = p.cam || camino(p); mx.lineWidth = 10 / k; mx.strokeStyle = TINTA; mx.stroke(p.cam); mx.lineWidth = 6.5 / k; mx.strokeStyle = '#a89a7c'; mx.stroke(p.cam);
+  const pt = (x, yy, c, r) => { mx.fillStyle = c; mx.beginPath(); mx.arc(x, yy, r / k, 0, 7); mx.fill(); };
+  for (const c of mundo.coches) if (c !== y) pt(c.x, c.y, COL[(meta.get(c.id) || {}).c || 0], 4);
+  if (y) { pt(y.x, y.y, TINTA, 7); pt(y.x, y.y, COL[(meta.get(y.id) || {}).c || 0], 4.5); }
+}
+
+/* ================= Teclado, táctil y mando ================= */
+const TEC = { ArrowUp: 4, KeyW: 4, ArrowDown: 8, KeyS: 8, Space: 8, ArrowLeft: 1, KeyA: 1, ArrowRight: 2, KeyD: 2, KeyR: 16 };
+const puls = new Set(), toq = new Map();
+addEventListener('keydown', e => {
+  if (modo === 'demo' || !$('sala').classList.contains('oculto')) return;
+  if (e.code === 'Escape') { pausar($('pausa').classList.contains('oculto')); return; }
+  if (!$('pausa').classList.contains('oculto')) return;
+  if (TEC[e.code]) { if (!(e.code === 'Space' && e.target.tagName === 'BUTTON')) { puls.add(e.code); e.preventDefault(); } }
+  if (e.repeat) return;
+  if (e.code === 'KeyM') conSonido();
+  if (modo === 'entreno') { if (e.code === 'KeyG') entreno.guia = !entreno.guia; if (e.code === 'KeyF') entreno.fant = !entreno.fant; }
+});
+addEventListener('keyup', e => puls.delete(e.code));
+addEventListener('blur', () => { puls.clear(); toq.clear(); });
+document.querySelectorAll('#tactil button').forEach(b => {
+  b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); toq.set(e.pointerId, +b.dataset.k); e.preventDefault(); });
+  for (const t of ['pointerup', 'pointercancel']) b.addEventListener(t, e => toq.delete(e.pointerId));
+});
+function teclas() {
+  let e = 0; for (const k of puls) e |= TEC[k]; for (const v of toq.values()) e |= v;
+  const gp = navigator.getGamepads && [...navigator.getGamepads()].find(Boolean);
+  if (gp) { const x = gp.axes[0] || 0, b = i => gp.buttons[i] && gp.buttons[i].pressed; if (x < -.35 || b(14)) e |= 1; if (x > .35 || b(15)) e |= 2; if (b(0) || b(7)) e |= 4; if (b(1) || b(2) || b(6)) e |= 8; if (b(3)) e |= 16; }
+  return e;
+}
+
+/* ================= Sonido (sintetizado; apagado al empezar) ================= */
+let au = null, sonido = false;
+function conSonido() {
+  sonido = !sonido; $('bSon').textContent = 'Sonido: ' + (sonido ? 'sí' : 'no');
+  if (sonido && !au) {
+    const A = new (window.AudioContext || window.webkitAudioContext)(), o = A.createOscillator(), f = A.createBiquadFilter(), g = A.createGain(), n = A.createBufferSource(), nf = A.createBiquadFilter(), ng = A.createGain(), b = A.createBuffer(1, A.sampleRate, A.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    o.type = 'sawtooth'; f.type = 'lowpass'; f.frequency.value = 500; g.gain.value = ng.gain.value = 0; n.buffer = b; n.loop = true; nf.type = 'bandpass'; nf.frequency.value = 1500; nf.Q.value = 2;
+    o.connect(f).connect(g).connect(A.destination); n.connect(nf).connect(ng).connect(A.destination); o.start(); n.start(); au = { A, o, f, g, ng };
+  }
+  if (au) sonido ? au.A.resume() : au.A.suspend();
+}
+function sonar(c) { if (!au || !sonido) return; const v = c ? Math.hypot(c.vx, c.vy) : 0, t = au.A.currentTime; au.o.frequency.setTargetAtTime(45 + v * .33, t, .05); au.f.frequency.setTargetAtTime(300 + v * 2, t, .05); au.g.gain.setTargetAtTime(c ? (c.e & 4 ? .06 : .03) : 0, t, .05); au.ng.gain.setTargetAtTime(c && c.patina && v > 80 ? .05 : 0, t, .04); }
+function pitar(f, d) { if (!au || !sonido) return; const o = au.A.createOscillator(), g = au.A.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.value = .05; o.connect(g).connect(au.A.destination); o.start(); g.gain.setTargetAtTime(0, au.A.currentTime + d, .03); o.stop(au.A.currentTime + d + .2); }
+
+/* ================= Pantallas ================= */
+const PANT = ['menu', 'entreno', 'salas', 'sala', 'hud', 'pausa'];
+function ver(...q) { PANT.forEach(p => $(p).classList.toggle('oculto', !q.includes(p))); puls.clear(); toq.clear(); }
+let tAviso; function avisar(t) { $('aviso').textContent = t; $('aviso').classList.remove('oculto'); clearTimeout(tAviso); tAviso = setTimeout(() => $('aviso').classList.add('oculto'), 4500); }
+function pausar(v) { $('pausa').classList.toggle('oculto', !v); puls.clear(); toq.clear(); $('pAcabar').classList.toggle('oculto', !(modo === 'red' && red && red.sala && red.sala.jefe === red.id)); $('pReset').classList.toggle('oculto', modo !== 'entreno'); $('pSalir').textContent = modo === 'red' ? (red && red.anfitrion ? 'Cerrar la sala para todos' : 'Salir de la sala') : 'Elegir otro circuito'; if (v) $('pSeguir').focus(); else document.activeElement.blur(); }
+const perfil = leer('yo', { n: '', c: Math.floor(Math.random() * 8) });
+$('nombre').value = perfil.n; $('nombre').oninput = () => { perfil.n = $('nombre').value.trim(); guardar('yo', perfil); };
+COL.forEach((c, i) => { const b = nodo('button'); b.style.backgroundColor = c; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', NCOL[i]); b.onclick = () => { perfil.c = i; guardar('yo', perfil); marcaColor(); }; $('colores').append(b); });
+function marcaColor() { [...$('colores').children].forEach((b, i) => b.setAttribute('aria-checked', i === perfil.c)); } marcaColor();
+
+function tarjetas(caja, alElegir) {
+  M.CIRCUITOS.forEach(k => {
+    const p = M.pista(k.id), b = nodo('button'), c = document.createElement('canvas'); b.type = 'button'; b.dataset.id = k.id; c.width = 300; c.height = 190;
+    const g = c.getContext('2d'), z = Math.min(300 / p.W, 190 / p.H); const rn = M.azar(p.semilla); g.fillStyle = TINTE[k.id]; g.fillRect(0, 0, 300, 190); for (let q = 0; q < 9; q++) aguada(g, rn() * 300, rn() * 190, 20 + rn() * 50, q % 2 ? '#8d4f29' : '#dcc794', .2, rn); rayado(g, 0, 140, 300, 50, 6, .35, rn); grano(g, 300, 190, rn, .8);
+    g.save(); g.translate((300 - p.W * z) / 2, (190 - p.H * z) / 2); g.scale(z, z); g.lineJoin = 'round'; const m = camino(p); for (const [w, q] of [[74, TINTA], [48, '#c67f48'], [14, TINTA], [-6, '#676862']]) { g.lineWidth = p.ancho + w; g.strokeStyle = q; g.stroke(m); } g.restore(); pluma(g, [[3, 3], [297, 3], [297, 187], [3, 187]], 4, rn, 1); for (const [q, w] of [[13, 13], [287, 13], [13, 177], [287, 177]]) remache(g, q, w, 4);
+    b.append(c, nodo('b', k.nombre), nodo('small', k.nivel, 'niv')); b.onclick = () => alElegir(k.id); caja.append(b);
+  });
+}
+const marca = (caja, id) => [...caja.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+let elegida = leer('pista', 'placa');
+function refrescaEntreno() {
+  marca($('ceCirc'), elegida);
+  [...$('ceCirc').children].forEach(b => { const r = leer('mejor3_' + b.dataset.id, null), n = M.CIRCUITOS.find(k => k.id === b.dataset.id).nivel; b.querySelector('.niv').textContent = n + (r ? '. Tu récord: ' + seg(r.t) + (medalla(b.dataset.id, r.t) ? ' (' + medalla(b.dataset.id, r.t) + ')' : '') : ''); });
+}
+tarjetas($('ceCirc'), id => { elegida = id; guardar('pista', id); refrescaEntreno(); });
+tarjetas($('cmCirc'), id => enviar({ t: 'ajustes', pista: id }));
+document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => { if (red && red.directo) cerrarDirecto(); if (red) { red.adrede = true; red.ws.close(); red = null; } ver(b.dataset.ir); });
+$('bEntreno').onclick = () => { refrescaEntreno(); ver('entreno'); };
+$('bRodar').onclick = () => rodar(elegida);
+$('bMulti').onclick = conectar; $('bSon').onclick = e => { conSonido(); e.target.blur(); }; $('bPausa').onclick = () => pausar(true); $('pSeguir').onclick = () => pausar(false);
+$('pSalir').onclick = () => { if (modo === 'red') dejarSala(); else { demo(); refrescaEntreno(); ver('entreno'); } };
+$('pReset').onclick = () => { guardar('mejor3_' + mundo.pista.id, null); entreno.rec = null; entreno.vueltas = []; yo().mejor = 0; pausar(false); };
+$('pAcabar').onclick = () => { enviar({ t: 'acabar' }); pausar(false); };
+
+/* ================= Demostración de fondo ================= */
+function demo() {
+  modo = 'demo'; yoId = 0; const p = M.pista(M.CIRCUITOS[Math.floor(Math.random() * M.CIRCUITOS.length)].id), cs = [];
+  meta = new Map(); for (let i = 0; i < 8; i++) { const c = M.nuevoCoche(-1 - i); cs.push(c); meta.set(c.id, { c: i }); }
+  M.parrilla(p, cs); mundo = { pista: p, coches: cs, tick: 0, choques: true }; escena(p); sonar(null);
+}
+
+/* ================= Entrenamiento ================= */
+const metas = id => { const r = M.referencia(M.pista(id)); return [['oro', r * 1.02], ['plata', r * 1.09], ['bronce', r * 1.2]]; };
+const medalla = (id, t) => { const m = metas(id).find(k => t <= k[1]); return m ? m[0] : ''; };
+function rodar(id) {
+  const p = M.pista(id), nb = +$('oBots').value, y = M.nuevoCoche(1), cs = [];
+  meta = new Map([[1, { c: perfil.c }]]);
+  for (let i = 0; i < nb; i++) { const c = M.nuevoCoche(-1 - i); c.v = -1; cs.push(c); meta.set(c.id, { c: (perfil.c + 1 + i) % 8 }); }
+  cs.push(y); M.parrilla(p, cs); M.colocar(p, y, nb ? y.s : -330, 0); y.v = -1;           // la primera vuelta ya es lanzada
+  yoId = 1; mundo = { pista: p, coches: cs, tick: 0, choques: true }; modo = 'entreno';
+  entreno = { guia: $('oGuia').checked, fant: $('oFant').checked, rec: leer('mejor3_' + id, null), g: [], vueltas: [], v: -1, msj: 'Primera vuelta al cruzar la meta', hasta: 150, dl: null, metas: metas(id) };
+  escena(p); ver('hud'); document.activeElement.blur();
+}
+// El fantasma se guarda cada 4 pasos como [x, y, ángulo*100, avance en la vuelta]
+function trasPaso(y) {
+  const n = entreno, m = mundo, p = m.pista;
+  if (y.v !== n.v) {
+    if (n.v >= 0) {
+      const t = y.ult, ant = n.rec && n.rec.t; n.vueltas.unshift(t); n.vueltas.length = Math.min(5, n.vueltas.length);
+      if (!ant || t < ant) { n.rec = { t, g: n.g }; guardar('mejor3_' + p.id, n.rec); const md = medalla(p.id, t); n.msj = `${seg(t)}\nRécord` + (md ? ', medalla de ' + md : ''); }
+      else n.msj = `${seg(t)}\n+${seg(t - ant)} sobre tu récord`;
+      n.hasta = m.tick + 150;
+    }
+    n.v = y.v; n.g = []; n.ini = m.tick; n.dl = null; n.pi = 0;
+  }
+  if (y.v < 0) return;
+  const k = m.tick - n.ini;
+  if (k % 4 === 0 && n.g.length < 4000) n.g.push([Math.round(y.x), Math.round(y.y), Math.round(y.a * 100), Math.round(y.s - y.v * p.largo)]);
+  if (n.rec && k % 6 === 0) { const g = n.rec.g, s = y.s - y.v * p.largo; while (n.pi < g.length - 1 && g[n.pi][3] < s) n.pi++; if (n.pi > 0 && n.pi < g.length - 1) n.dl = (k - n.pi * 4) / M.HZ; }
+}
+function dibFantasma(g, alfa) {
+  const n = entreno; if (!n.fant || !n.rec || n.v < 0) return;
+  const t = (mundo.tick - n.ini + alfa - 1) / 4, i = Math.max(0, Math.floor(t)), a = n.rec.g[i], b = n.rec.g[i + 1]; if (!a || !b) return; const f = t - i;
+  dibCoche(g, a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] / 100 + dif(b[2] / 100, a[2] / 100) * f, '#f1e6c8', 0, .45);
+}
+
+/* ================= Red directa entre navegadores (WebRTC) =================
+   El anfitrión ejecuta el servidor en un hilo propio (hilo.js) y los demás se conectan a su navegador.
+   PeerServer solo presenta a los equipos. Para usar uno propio: window.PI_PEER = { host, port, path, secure } */
+const PREF = 'pista-impresa-v1-', LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', MAX_INVITADOS = 24;
+const opPeer = () => Object.assign({ debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] } }, window.PI_PEER || {});
+const limpio = t => t.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+function estadoDirecto(t, ocupado) { $('conex').textContent = t; $('zonaDirecta').classList.toggle('oculto', !!ocupado); }
+function hiloServidor() {
+  const u = window.SOLO ? URL.createObjectURL(new Blob(['srcMotor', 'srcNucleo', 'srcHilo'].map(i => $(i).textContent + '\n'), { type: 'text/javascript' })) : 'hilo.js';
+  return new Worker(u);
+}
+function cerrarDirecto(msj) {
+  const r = red; if (!r || !r.directo) return; red = null; r.adrede = true; clearInterval(r.lat); clearTimeout(r.plazo);
+  for (const c of r.con ? r.con.values() : []) try { c.close(); } catch (e) {}
+  try { if (r.canal) r.canal.close(); } catch (e) {}
+  if (r.hilo) r.hilo.terminate(); if (r.peer) r.peer.destroy();
+  demo(); ver('salas'); estadoDirecto(msj || '');
+}
+function fallo(r, e) {
+  const t = e && e.type; if (r !== red) return;
+  if (r.dentro && ['network', 'disconnected', 'server-error', 'socket-error', 'socket-closed'].includes(t)) return;   // la partida ya no depende de PeerServer
+  if (r.anfitrion && r.dentro) return;                                                                          // fallo de un invitado suelto
+  cerrarDirecto(t === 'peer-unavailable' ? 'No hay ninguna sala abierta con ese código. Revísalo con el anfitrión.'
+    : t === 'browser-incompatible' ? 'Este navegador no admite conexiones directas (WebRTC).'
+    : 'No se ha podido contactar con el servicio que une a los equipos. Comprueba que hay internet y que el filtro del centro no lo bloquea.');
+}
+function abrirSala(nombre, intento) {
+  estadoDirecto('Abriendo la sala…', true);
+  const cod = Array.from(crypto.getRandomValues(new Uint32Array(5)), v => LETRAS[v % LETRAS.length]).join('');
+  const r = red = { directo: true, anfitrion: true, codigo: cod, nombre, urls: [], con: new Map(), id: 0, sala: null }; let num = 0;
+  const p = r.peer = new Peer(PREF + cod, opPeer());
+  r.plazo = setTimeout(() => { if (!r.dentro) fallo(r, {}); }, 15000);
+  p.on('error', e => { if (e.type === 'unavailable-id' && r === red && (intento || 0) < 4) { cerrarDirecto(); abrirSala(nombre, (intento || 0) + 1); } else fallo(r, e); });
+  p.on('open', () => {
+    if (r !== red || r.hilo) return; r.dentro = true;
+    const h = r.hilo = hiloServidor();
+    h.onerror = () => { if (r === red) cerrarDirecto('Este navegador no ha podido arrancar el servidor interno.'); };
+    h.onmessage = e => {
+      const { n, d, foto: f, cortar } = e.data; if (r !== red) return;
+      if (!n) return recibir(JSON.parse(d));
+      const c = r.con.get(n); if (!c) return;
+      if (cortar) { r.con.delete(n); return c.close(); }
+      const dc = c.dataChannel; if (dc && dc.readyState === 'open' && (!f || dc.bufferedAmount < 60000)) dc.send(d);
+    };
+    r.ws = { readyState: 1, send: d => h.postMessage({ n: 0, d }), close: () => cerrarDirecto() };
+    h.postMessage({ n: 0, alta: 1 }); enviar({ t: 'yo', n: perfil.n || 'Anfitrión', c: perfil.c });
+  });
+  p.on('connection', c => {
+    if (r.con.size >= MAX_INVITADOS) return c.on('open', () => c.close());
+    const n = ++num; let alta = false;
+    c.on('open', () => { alta = true; r.con.set(n, c); r.hilo.postMessage({ n, alta: 1 }); });
+    c.on('data', d => { if (alta && typeof d === 'string' && d.length < 8192) r.hilo.postMessage({ n, d }); });
+    const fin = () => { if (r.con.delete(n) && r === red) r.hilo.postMessage({ n, baja: 1 }); }; c.on('close', fin); c.on('error', fin);
+  });
+  p.on('disconnected', () => setTimeout(() => { if (r === red && !p.destroyed && p.disconnected) try { p.reconnect(); } catch (e) {} }, 3000));   // para que puedan seguir entrando
+}
+function unirse(cod) {
+  if (cod.length !== 5) return estadoDirecto('El código tiene 5 letras o números.');
+  estadoDirecto('Buscando la sala ' + cod + '…', true);
+  const r = red = { directo: true, codigo: cod, urls: [], id: 0, sala: null }, p = r.peer = new Peer(PREF + cod + '-' + Array.from(crypto.getRandomValues(new Uint32Array(3)), v => v.toString(36)).join(''), opPeer());
+  r.plazo = setTimeout(() => { if (r === red && !r.dentro) cerrarDirecto(r.canal ? 'La sala existe, pero los equipos no logran hablarse. Puede que la wifi los aísle entre sí: prueba por cable o usa la versión con Node.' : 'No se ha podido contactar con el servicio que une a los equipos. Comprueba que hay internet y que el filtro del centro no lo bloquea.'); }, 20000);
+  p.on('error', e => fallo(r, e));
+  p.on('open', () => {
+    if (r !== red || r.canal) return; const c = r.canal = p.connect(PREF + cod, { serialization: 'raw', reliable: true });
+    c.on('open', () => {
+      if (r !== red) return; r.dentro = true; r.oido = Date.now(); r.ws = { readyState: 1, send: d => { if (c.dataChannel.readyState === 'open') c.dataChannel.send(d); }, close: () => cerrarDirecto() };
+      enviar({ t: 'yo', n: perfil.n, c: perfil.c });
+      r.lat = setInterval(() => { if (Date.now() - r.oido > 20000) cerrarDirecto('Se ha perdido la conexión con el anfitrión.'); else enviar({ t: 'p' }); }, 4000);
+    });
+    c.on('data', d => { if (r === red) { r.oido = Date.now(); recibir(JSON.parse(d)); } });
+    c.on('close', () => { if (r === red) cerrarDirecto('El anfitrión ha cerrado la sala o se ha perdido la conexión.'); });
+  });
+}
+$('fAbrir').onsubmit = e => { e.preventDefault(); abrirSala($('nSalaD').value.trim()); };
+$('fUnir').onsubmit = e => { e.preventDefault(); unirse(limpio($('codigo').value)); };
+$('codigo').oninput = e => { e.target.value = limpio(e.target.value); };
+addEventListener('beforeunload', e => { if (red && red.directo && red.anfitrion && red.con.size) { e.preventDefault(); e.returnValue = ''; } });
+addEventListener('pagehide', () => { if (red && red.directo && red.peer) red.peer.destroy(); });
+
+/* ================= Red ================= */
+function conectar() {
+  ver('salas'); $('zonaSalas').classList.add('oculto');
+  $('zonaDirecta').classList.toggle('oculto', !window.SOLO);
+  if (window.SOLO) { $('conex').textContent = ''; return; }
+  $('conex').textContent = 'Conectando con el servidor…';
+  const ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host), r = red = { ws, id: 0, sala: null, urls: [] };
+  ws.onopen = () => { $('conex').textContent = ''; $('zonaSalas').classList.remove('oculto'); enviar({ t: 'yo', n: perfil.n, c: perfil.c }); };
+  ws.onmessage = e => { if (r === red) recibir(JSON.parse(e.data)); };
+  ws.onclose = () => { if (r.adrede || r !== red) return; red = null; demo(); ver('salas'); $('zonaSalas').classList.add('oculto'); $('conex').textContent = 'Sin conexión con el servidor. Comprueba que sigue abierto y pulsa Reintentar. '; const b = nodo('button', 'Reintentar'); b.onclick = conectar; $('conex').append(b); };
+}
+function enviar(o) { if (red && red.ws.readyState === 1) red.ws.send(JSON.stringify(o)); }
+function recibir(m) {
+  const r = red;
+  if (m.t === 'hola') { r.id = m.id; r.urls = m.urls; }
+  else if (m.t === 'error') { if (r.directo && m.salas) return cerrarDirecto(m.x); avisar(m.x); if (m.salas) { r.sala = null; demo(); ver('salas'); } }
+  else if (m.t === 'salas' && r.directo) {              // aquí solo hay una sala: se entra directamente
+    if (r.pedida) return; if (r.anfitrion) { r.pedida = true; enviar({ t: 'crear', n: r.nombre }); } else if (m.l.length) { r.pedida = true; enviar({ t: 'entrar', id: m.l[0].id }); }
+  }
+  else if (m.t === 'salas') { r.sala = null; pintaSalas(m.l); }
+  else if (m.t === 'sala') { const nueva = !r.sala || r.sala.id !== m.id; r.sala = m; if (nueva) { $('res').replaceChildren(); if (m.fase === 'sala') ver('sala'); } pintaSala(m); }
+  else if (m.t === 'carrera') {
+    modo = 'red'; yoId = r.id; meta = new Map(m.meta.map(k => [k.id, k])); const p = M.pista(m.pista);
+    mundo = { pista: p, coches: [], tick: -999, choques: m.choques, vueltas: m.vueltas }; r.pend = []; r.seq = 0; r.lote = []; r.srv = -999; r.tope = -1; r.cuenta = 9; r.goHasta = 0; escena(p); ver('hud'); document.activeElement.blur();
+  }
+  else if (m.t === 's') foto(m);
+  else if (m.t === 'fin') { demo(); ver('sala'); pintaRes(m); }
+}
+/* Foto del servidor: se adopta su estado y se repiten las teclas que aún no ha procesado */
+function foto(m) {
+  if (modo !== 'red') return; const r = red, viejos = new Map(mundo.coches.map(c => [c.id, c]));
+  mundo.coches = m.c.map(a => { const c = viejos.get(a[0]) || M.nuevoCoche(a[0]); c.ax = c.px == null ? null : c.x + (c.ex || 0); c.ay = c.y + (c.ey || 0); c.aa = c.a + (c.ea || 0); return M.desempaquetar(c, a); });
+  mundo.tick = m.k; r.srv = m.k; r.tope = m.r; r.pend = r.pend.filter(q => q[0] > m.q).slice(-40);
+  mundo.coches.forEach(previo);
+  const y = yo();
+  if (y && !y.fin) for (const q of r.pend) { mundo.coches.forEach(previo); M.paso(mundo, c => c.id === yoId ? q[1] : c.e); }
+  for (const c of mundo.coches) if (c.ax != null) { c.ex = c.ax - c.x; c.ey = c.ay - c.y; c.ea = dif(c.aa, c.a); if (Math.hypot(c.ex, c.ey) > 140) c.ex = c.ey = c.ea = 0; }
+}
+function pasoRed() {
+  const r = red, y = yo(); if (r.srv < 0) { mundo.tick = Math.min(-1, mundo.tick + 1); return; }
+  if (y && !y.fin) {
+    const e = $('pausa').classList.contains('oculto') ? teclas() : 0; r.seq++; r.pend.push([r.seq, e]); r.lote.push(e);
+    if (r.pend.length > 60) r.pend.shift();
+    if (r.lote.length >= 2) { enviar({ t: 'i', q: r.seq - r.lote.length + 1, e: r.lote }); r.lote = []; }
+    mundo.coches.forEach(previo); M.paso(mundo, c => c.id === yoId ? e : c.e);
+  } else { mundo.coches.forEach(previo); M.paso(mundo, c => c.e); }
+  mundo.coches.forEach(efectos);
+}
+function pintaSalas(l) {
+  const c = $('lsalas'); c.replaceChildren(); if (!l.length) c.append(nodo('p', 'Todavía no hay salas. Crea la primera y los demás la verán aquí.', 'gr'));
+  for (const s of l) { const f = nodo('div', null, 'sl'), b = nodo('button', 'Entrar'); b.setAttribute('aria-label', 'Entrar en ' + s.n); b.onclick = () => enviar({ t: 'entrar', id: s.id }); f.append(nodo('span', s.n), nodo('span', M.CIRCUITOS.find(k => k.id === s.p).nombre + ', ' + s.j + (s.j === 1 ? ' persona' : ' personas') + (s.f === 'carrera' ? ', en carrera' : ''), 'gr'), b); c.append(f); }
+}
+$('fCrear').onsubmit = e => { e.preventDefault(); enviar({ t: 'crear', n: $('nSala').value }); $('nSala').value = ''; };
+$('bSalirSala').onclick = dejarSala;
+function dejarSala() { if (red && red.directo) return cerrarDirecto(); enviar({ t: 'salir' }); demo(); ver('salas'); }
+$('oMirar').onchange = e => enviar({ t: 'mirar', v: e.target.checked });
+$('bEmpezar').onclick = () => enviar({ t: 'empezar' }); $('bCeros').onclick = () => enviar({ t: 'ceros' });
+$('aVueltas').onchange = e => enviar({ t: 'ajustes', vueltas: +e.target.value }); $('aBots').onchange = e => enviar({ t: 'ajustes', bots: +e.target.value }); $('aChoques').onchange = e => enviar({ t: 'ajustes', choques: e.target.checked });
+function pintaSala(s) {
+  const jefe = s.jefe === red.id; $('tSala').textContent = s.n;
+  const u = $('urls'); u.replaceChildren(); $('bSalirSala').textContent = red.directo && red.anfitrion ? 'Cerrar la sala' : 'Salir de la sala';
+  if (red.directo) { u.append('Código para unirse: '); const b = nodo('b', red.codigo, 'cod'); u.append(b); if (red.anfitrion) u.append(nodo('small', ' Esta pestaña es el servidor: no la cierres mientras jugáis.')); if (/^http/.test(location.protocol)) { const k = nodo('button', 'Copiar enlace', 'sec'); k.onclick = () => { const t = location.href.split('#')[0] + '#' + red.codigo; navigator.clipboard ? navigator.clipboard.writeText(t).then(() => avisar('Enlace copiado'), () => avisar(t)) : avisar(t); }; u.append(' ', k); } }
+  else if (red.urls.length) { u.append('Para unirse, abrid en el navegador '); red.urls.slice(0, 3).forEach((k, i) => { if (i) u.append(' o '); u.append(nodo('b', k.replace('http://', ''))); }); }
+  const l = $('gente'); l.replaceChildren();
+  for (const g of s.g.slice().sort((a, b) => b.p - a.p)) {
+    const li = nodo('li'); li.append(punto(g.c), nodo('span', g.n + (g.id === red.id ? ' (tú)' : ''))); li.append(nodo('span', (g.id === s.jefe ? 'anfitrión ' : '') + (g.m ? 'mira' : g.p + ' pt'), 'gr'));
+    if (jefe && g.id !== red.id) { const b = nodo('button', 'Sacar', 'sec'); b.setAttribute('aria-label', 'Sacar a ' + g.n); b.onclick = () => enviar({ t: 'fuera', id: g.id }); li.append(b); } l.append(li);
+  }
+  const y = s.g.find(g => g.id === red.id); $('oMirar').checked = !!(y && y.m);
+  marca($('cmCirc'), s.pista); $('ajustes').querySelectorAll('button,input').forEach(b => { b.disabled = !jefe; });
+  $('aVueltas').value = s.vueltas; $('aBots').value = s.bots; $('aChoques').checked = s.choques;
+  $('record').textContent = s.record ? `Mejor vuelta de la sesión: ${seg(s.record.t)}, de ${s.record.n}` : 'Nadie ha marcado aún una vuelta en este circuito.';
+  $('bEmpezar').classList.toggle('oculto', !jefe); $('bCeros').classList.toggle('oculto', !jefe); $('esperaJefe').textContent = jefe ? '' : 'El anfitrión elige el circuito y da la salida.';
+}
+function pintaRes(m) {
+  const t = nodo('table'); t.append(nodo('caption', m.anulada ? 'Carrera terminada por el anfitrión, sin puntos' : 'Resultado')); const h = nodo('tr'); ['', 'Piloto', 'Tiempo', 'Mejor vuelta', 'Puntos'].forEach(x => h.append(nodo('th', x))); t.append(h);
+  const g = m.r.find(k => k.fin);
+  m.r.forEach((k, i) => { const f = nodo('tr', null, k.id === red.id ? 'yo' : ''), n = nodo('td'); n.append(punto(k.c), ' ' + k.n); f.append(nodo('td', i + 1), n, nodo('td', k.fin ? (i ? '+' + seg(k.fin - g.fin) : seg(k.fin)) : k.v + (k.v === 1 ? ' vuelta' : ' vueltas')), nodo('td', seg(k.mejor)), nodo('td', k.pts)); t.append(f); });
+  $('res').replaceChildren(t); $('sala').scrollTop = 0;
+}
+
+/* ================= Marcadores ================= */
+let hTxt = '', cTxt = '';
+function hud() {
+  const y = yo(), f = []; let c = '';
+  const r = (a, b, k) => f.push(`<div class="r ${k || ''}"><span>${a}</span><span>${b}</span></div>`), esc = s => String(s).replace(/[&<>"]/g, q => '&#' + q.charCodeAt(0) + ';');
+  if (modo === 'entreno') {
+    const n = entreno, k = n.v >= 0 ? Math.max(0, (mundo.tick - y.t0) / M.HZ) : 0;
+    f.push(`<div class="g">${k.toFixed(1).replace('.', ',')}</div>`);
+    if (n.dl != null) f.push(`<div class="${n.dl <= 0 ? 'ok' : 'mal'}">${n.dl <= 0 ? '−' : '+'}${Math.abs(n.dl).toFixed(2).replace('.', ',')} s</div>`);
+    r('Récord', seg(n.rec && n.rec.t), 'yo'); f.push('<hr>');
+    n.metas.forEach(q => r('Medalla de ' + q[0], seg(q[1]), n.rec && n.rec.t <= q[1] ? 'ok' : ''));
+    if (n.vueltas.length) { f.push('<hr>'); n.vueltas.forEach((t, i) => r(i ? '' : 'Últimas', seg(t))); }
+    f.push('<hr>'); r('G', 'guía ' + (n.guia ? 'sí' : 'no')); r('F', 'fantasma ' + (n.fant ? 'sí' : 'no'));
+    if (mundo.tick < n.hasta) { const [a, b] = n.msj.split('\n'); c = b ? `${a}<small>${b}</small>` : `<small>${a}</small>`; }
+  } else if (modo === 'red') {
+    const o = mundo.coches.slice().sort(M.orden), i = o.indexOf(y), v = y || o[0];
+    if (v) f.push(`<div class="g">${y ? (i + 1) + '.º de ' + o.length : 'En directo'}</div>`), r('Vuelta', Math.min(mundo.vueltas, Math.max(1, v.v + 1)) + ' / ' + mundo.vueltas);
+    if (y) { r('Última', seg(y.ult)); r('Mejor', seg(y.mejor)); }
+    f.push('<hr>'); o.slice(0, y ? 8 : 16).forEach((k, j) => { const q = meta.get(k.id) || {}; r(`<span class="nom">${j + 1} <span class="pt" style="background:${COL[q.c || 0]}"></span>${esc(q.n)}</span>`, k.fin ? 'meta' : k.v > 0 ? 'v' + (k.v + 1) : '', k === y ? 'yo' : ''); });
+    const s = Math.ceil(-red.srv / M.HZ);
+    if (red.srv > -900 && red.srv < 0) { c = `<span class="num">${s > 3 ? '' : s}</span>`; if (s !== red.cuenta && s <= 3) pitar(330, .1); red.cuenta = s; }
+    else if (red.srv >= 0 && red.srv < 55) { c = '<span class="num">Ya</span>'; if (red.cuenta) pitar(660, .3); red.cuenta = 0; }
+    else if (y && y.fin) c = `${i + 1}.º<small>${seg(y.fin)}. Esperando a los demás${red.tope >= 0 ? ': ' + red.tope + ' s' : ''}</small>`;
+    else if (red.tope >= 0) c = `<small>La carrera se cierra en ${red.tope} s</small>`;
+  }
+  if (y && !c && !y.fin) {
+    const p = mundo.pista, q = M.cerca(p, y.x, y.y, 0, p.N >> 1), d = M.mod(q.k - y.s / p.ds + p.N / 2, p.N) - p.N / 2;
+    if (q.d < p.medio && Math.abs(d) * p.ds > 420) c = '<small>Te has saltado un tramo: pulsa R</small>';
+    else { const i = M.mod(Math.round(y.s / p.ds), p.N); if (y.vx * p.T[i][0] + y.vy * p.T[i][1] < -140) c = '<small>Vas en sentido contrario</small>'; }
+  }
+  const h = f.join(''); if (h !== hTxt) $('hIzq').innerHTML = hTxt = h; if (c !== cTxt) $('hCen').innerHTML = cTxt = c;
+}
+
+/* ================= Bucle ================= */
+let antes = performance.now();
+function bucle(t) {
+  requestAnimationFrame(bucle);
+  const dt = Math.min(.1, Math.max(0, (t - antes) / 1000)); antes = t; resto += dt;
+  while (resto >= M.DT) {
+    resto -= M.DT;
+    if (modo === 'red') { if (red) pasoRed(); continue; }
+    if (modo === 'entreno' && !$('pausa').classList.contains('oculto')) continue;
+    mundo.coches.forEach(previo);
+    const e = modo === 'entreno' ? teclas() : 0;
+    M.paso(mundo, c => c.id === 1 ? e : M.piloto(mundo.pista, c, .95 - .09 * (-1 - c.id), ((-c.id * 2) % 5 - 2) * 13));
+    mundo.coches.forEach(efectos); if (modo === 'entreno') trasPaso(yo());
+  }
+  dibujar(resto / M.DT, dt); if (modo !== 'demo') { hud(); sonar(yo()); }
+}
+demo(); requestAnimationFrame(bucle);
+if (window.SOLO && limpio(location.hash).length === 5) { $('codigo').value = limpio(location.hash); conectar(); if (perfil.n) unirse(limpio(location.hash)); }
+window.__pi = { get mundo() { return mundo; }, get red() { return red; }, get modo() { return modo; } };   // para curiosear desde la consola
+})();
+</script>
+</body>
+</html>
