@@ -56,39 +56,38 @@ kbd{font:inherit;color:var(--seri);border:1px solid var(--linea);padding:1px 6px
 #res tr.yo td{color:var(--cobre)}
 #hud{position:fixed;inset:0;pointer-events:none;font-variant-numeric:tabular-nums}
 #hud button{pointer-events:auto}
-#hIzq{position:absolute;border:2px solid var(--seri);border-radius:10px 4px 12px 5px;left:16px;top:16px;background:#e3d3aaf0;padding:12px 16px;min-width:190px}
-#hIzq .g{font-size:34px;line-height:1.05;font-weight:700}#hIzq .r{display:flex;justify-content:space-between;gap:18px}
-#hIzq .yo{color:var(--cobre)}#hIzq hr{border:0;border-top:1px solid var(--linea);margin:8px 0}
-#hIzq .nom{display:flex;gap:7px;align-items:center}
 .ok{color:#3d5f1c;font-weight:700}.mal{color:#a3261a;font-weight:700}
 #hCen{position:absolute;left:0;right:0;top:16%;text-align:center;font-size:46px;font-weight:700;line-height:1.1;color:#f6e8c4;-webkit-text-stroke:7px #231c17;paint-order:stroke fill}
 #hCen .num{font-size:150px;color:#ffb845;-webkit-text-stroke-width:14px}#hCen small{display:block;font-size:24px;-webkit-text-stroke-width:5px}
-#hDer{position:absolute;right:16px;top:16px;display:flex;gap:8px}#hDer button{background:#e3d3aaf0}
-#mapa{position:absolute;border:2px solid var(--seri);border-radius:10px 4px 12px 5px;right:16px;bottom:16px;background:#e3d3aaeb}
-#tactil,#bPista{display:none}
-@media(pointer:coarse){#tactil,#bPista{display:block}#mapa{top:66px;bottom:auto;transform:scale(.62);transform-origin:right top}}
 #aviso{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--seri);color:#f0e4c3;padding:12px 20px;font-weight:700;max-width:90vw}
-@media(max-width:760px){.dos{grid-template-columns:1fr}.panel{padding:22px}.circuitos,.circuitos.mini{grid-template-columns:1fr 1fr}#hIzq{padding:8px 11px;min-width:150px;font-size:14px}#hIzq .g{font-size:24px}#hCen{font-size:30px}}
+@media(max-width:760px){.dos{grid-template-columns:1fr}.panel{padding:22px}.circuitos,.circuitos.mini{grid-template-columns:1fr 1fr}#hCen{font-size:30px}}
 .pt{border:1.5px solid var(--seri);border-radius:50%}#colores button{border:2px solid var(--seri);border-radius:50%}#colores button[aria-checked=true]{border-color:var(--seri);box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--cobre)}.circuitos button,.circuitos button:hover{color:var(--seri)}.circuitos button{border-radius:10px 4px 12px 5px}
 #zonaDirecta{grid-template-columns:1fr 1fr}#zonaDirecta input{width:100%}#zonaDirecta p{margin-top:14px;font-size:15px}#codigo{font-size:34px!important;letter-spacing:.18em;text-align:center}#urls .cod{font-size:38px;letter-spacing:.14em}#urls small{display:block}@media(max-width:760px){#zonaDirecta{grid-template-columns:1fr}}
 html{touch-action:manipulation}
 .circuitos button{position:relative}.orden{position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:var(--cobre);color:#fbf0d2;border:2px solid var(--seri);font-weight:700;display:grid;place-items:center;line-height:1}.circuitos .hecho{opacity:.6!important}
 .modos{gap:8px 10px;margin-bottom:10px}.modos h3{margin:0 8px 0 0}.modos button{padding:4px 14px}.modos button[aria-pressed=true]{background:#e2b264;border-color:var(--cobre)}
 .gana{font-size:30px;font-weight:700;color:var(--cobre)}.tabla{overflow-x:auto}summary{cursor:pointer;font-weight:700;margin:8px 0 14px}#fGh input:not([type=checkbox]){width:min(460px,100%);display:block;margin-bottom:12px}#fGh .check{margin-bottom:14px}.cod{color:var(--cobre);font-size:28px;letter-spacing:.12em}#relTxt{font-size:21px}
-@media(max-height:480px){#hIzq{padding:5px 9px;min-width:130px;font-size:12px;line-height:1.25}#hIzq .g{font-size:20px}#hIzq hr{margin:3px 0}#hCen{font-size:28px}#hCen .num{font-size:90px}.pantalla{padding:10px}.panel{padding:16px 20px}}
+@media(max-height:480px){#hCen{font-size:28px}#hCen .num{font-size:90px}.pantalla{padding:10px}.panel{padding:16px 20px}}
 @media(max-width:760px) and (min-height:481px){.circuitos,.circuitos.mini{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){#hDer button{font-size:12px;padding:5px 8px}#hIzq{min-width:0;font-size:12px}#mapa{top:50px}}
-@media(max-width:480px){#hCen{top:27%;padding:0 12px}}
-#tactil{position:absolute;inset:0;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#hDer{z-index:2}
-.mando{position:absolute;width:0;height:0;opacity:.42;pointer-events:none;color:#fbf0d2;font-size:26px}.mando.activo{left:0!important;top:0!important;bottom:auto!important;right:auto!important;opacity:.8}
-#mGas{left:84px;bottom:128px}#mGiro{right:112px;bottom:92px}
-.mando::before{content:"";position:absolute;border:3px solid #fbf0d2;outline:2px solid #231c17;background:#231c1740;border-radius:60px}
-#mGas::before{left:-42px;top:-42px;width:84px;height:138px}#mGiro::before{left:-98px;top:-42px;width:196px;height:84px}
-.mando i{position:absolute;left:-31px;top:-31px;width:62px;height:62px;border-radius:50%;background:#e3d3aa99;border:3px solid #231c17}
-.mando[data-e=gas] i{background:#9fbf62b0}.mando[data-e=freno] i{background:#d9583ab8}.mando[data-e=izq] i,.mando[data-e=der] i{background:#edb350b8}
-.mando span{position:absolute;transform:translate(-50%,-50%);line-height:1;text-align:center;text-shadow:0 0 4px #000,0 1px 2px #000}.mando small{display:block;font-size:13px;font-weight:700}
-#mGas .s1{top:-2px}#mGas .s2{top:68px}#mGiro .s1{left:-72px}#mGiro .s2{left:72px}
-@media(max-width:480px){#hDer{flex-wrap:wrap;justify-content:flex-end;width:170px}#mapa{top:88px}}
+
+/* Marcador: una sola fila arriba, translúcida */
+#barra{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:14px;padding:5px 12px;background:#e3d3aa9e;border-bottom:2px solid #2a211aa0;z-index:2}
+#hIzq{flex:1;min-width:0;display:flex;align-items:baseline;gap:4px 20px;overflow:hidden;white-space:nowrap;font-weight:700;font-size:18px}
+#hIzq .g{font-size:26px;line-height:1.15;min-width:2.4em}#hIzq small{font-weight:400;font-size:15px}#hIzq .yo{color:#7a3310}#hIzq .nom{display:inline-flex;gap:5px;align-items:center}
+.ok{color:#2f4f12}.mal{color:#96190f}
+#hDer{display:flex;gap:6px;flex:none}#hDer button{padding:3px 12px;font-size:16px;background:#e3d3aaa0}
+#mapa{position:absolute;right:12px;bottom:12px;width:180px;height:auto;opacity:.6;background:#e3d3aa80;border:1px solid #2a211a90;border-radius:8px}
+#tactil,#bPista{display:none}
+/* Teclas táctiles: el borde marca exactamente dónde se puede pulsar */
+@media(pointer:coarse){#bPista{display:block}#tactil{display:block;position:absolute;inset:0;pointer-events:none}#mapa{top:46px;bottom:auto;right:8px;width:110px}#hDer button{min-height:34px}}
+.teclas2{position:absolute;bottom:max(8px,env(safe-area-inset-bottom));display:flex;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#tIzq{left:max(8px,env(safe-area-inset-left));flex-direction:column;width:clamp(112px,19vw,170px);height:min(64vh,300px)}
+#tDer{right:max(8px,env(safe-area-inset-right));width:clamp(216px,36vw,330px);height:min(46vh,190px)}
+.tec{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:16px;line-height:1.1;color:#fff3d2;text-shadow:0 0 3px #000,0 1px 3px #000;background:#231c1738;border:3px solid #fff3d2c0;box-shadow:0 0 0 2px #231c17a0,inset 0 -5px 0 #231c1740;border-radius:12px}
+.tec i{font-style:normal;font-size:34px;line-height:1}#tIzq .tec:first-child{flex:1.25}
+.tec.puls{background:#edb350a8;border-color:#231c17;color:#231c17;text-shadow:none;box-shadow:inset 0 4px 0 #231c1760}.tec.puls[data-k="8"]{background:#d9583aa8}
+@media(max-width:900px){#barra{gap:8px;padding:3px 8px}#hIzq{font-size:14px;gap:4px 12px}#hIzq .g{font-size:20px}#hIzq small{font-size:12px}#hDer button{padding:2px 9px;font-size:13px}}
+@media(max-width:480px){#hIzq .extra{display:none}#hIzq{gap:4px 9px;font-size:13px}#hIzq .g{font-size:18px;min-width:2.1em}#hDer{gap:4px}#hDer button{padding:2px 7px}#tIzq{height:250px}#tDer{height:150px}#hCen{top:22%;padding:0 12px}}
 </style>
 </head>
 <body>
@@ -196,13 +195,12 @@ html{touch-action:manipulation}
 </section>
 
 <div id="hud" class="oculto">
-  <div id="hIzq"></div>
+  <div id="barra"><div id="hIzq"></div><div id="hDer"><button id="bPista" class="sec" aria-label="Volver a la pista">Pista</button><button id="bSon" class="sec">Sonido: no</button><button id="bPausa" class="sec">Menú</button></div></div>
   <div id="hCen" role="status"></div>
-  <div id="hDer"><button id="bPista" class="sec">A la pista</button><button id="bSon" class="sec">Sonido: no</button><button id="bPausa" class="sec">Menú</button></div>
   <canvas id="mapa" width="220" height="150" aria-hidden="true"></canvas>
   <div id="tactil" aria-hidden="true">
-    <div id="mGas" class="mando"><i></i><span class="s1">▲<small>gas</small></span><span class="s2">▼<small>freno</small></span></div>
-    <div id="mGiro" class="mando"><i></i><span class="s1">◀</span><span class="s2">▶</span></div>
+    <div id="tIzq" class="teclas2"><div class="tec" data-k="4"><i>▲</i>Gas</div><div class="tec" data-k="8"><i>▼</i>Freno</div></div>
+    <div id="tDer" class="teclas2"><div class="tec" data-k="1"><i>◀</i></div><div class="tec" data-k="2"><i>▶</i></div></div>
   </div>
 </div>
 
@@ -263,15 +261,15 @@ html{touch-action:manipulation}
     { id: 'grafica', nombre: 'Tarjeta Gráfica', nivel: 'Difícil', ancho: 136, r: 150, tam: [2700, 1700], color: '#6b3a9c', semilla: 41,
       v: [[250,250],[1100,250],[1100,600],[700,600],[700,950],[1500,950],[1500,250],[2450,250],[2450,700],[1950,700],[1950,1050],[2450,1050],[2450,1450],[1200,1450],[1000,1250],[250,1250]],
       turbo: [{ s: .735, o: 0 }], pasta: [{ s: .29, o: 28 }, { s: .93, o: -28 }] },
-    { id: 'disco', nombre: 'Disco Duro', nivel: 'Medio', ancho: 150, r: 210, tam: [2400, 1500], color: '#a3324a', semilla: 59,
-      v: [[250,250],[2150,250],[2150,1250],[1250,1250],[1250,900],[1750,900],[1750,600],[700,600],[700,1250],[250,1250]],
-      turbo: [{ s: .05, o: 34 }, { s: .67, o: 0 }], pasta: [{ s: .2, o: 0 }] },
+    { id: 'disco2', nombre: 'Disco Duro', nivel: 'Medio, con puente', ancho: 150, r: 210, tam: [2400, 1890], color: '#a3324a', semilla: 59,
+      v: [[250,250],[2150,250],[2150,1200],[900,1200],[900,620],[1550,620],[1550,1640],[250,1640]],
+      puente: [[[1550,970],[1550,1425]]], turbo: [{ s: .04, o: 34 }], pasta: [{ s: .33, o: 25 }] },
     { id: 'ram', nombre: 'Memoria RAM', nivel: 'Medio', ancho: 150, r: 190, tam: [3000, 1300], color: '#2f6f6a', semilla: 67,
       v: [[250,250],[2750,250],[2750,1050],[2350,1050],[2350,620],[1950,620],[1950,1050],[1150,1050],[1150,620],[750,620],[750,1050],[250,1050]],
       turbo: [{ s: .06, o: -30 }, { s: .585, o: 30 }], pasta: [{ s: .35, o: 0 }] },
-    { id: 'red', nombre: 'Tarjeta de Red', nivel: 'Difícil', ancho: 140, r: 170, tam: [2700, 1700], color: '#4d6b8a', semilla: 73,
-      v: [[250,250],[1000,250],[1350,600],[1700,250],[2450,250],[2450,650],[2050,1050],[2450,1450],[1650,1450],[1300,1100],[950,1450],[250,1450],[250,1050],[500,850],[250,650]],
-      turbo: [{ s: .535, o: 0 }], pasta: [{ s: .2, o: -30 }, { s: .71, o: 30 }] },
+    { id: 'red2', nombre: 'Tarjeta de Red', nivel: 'Difícil, con puente', ancho: 140, r: 170, tam: [2700, 1700], color: '#4d6b8a', semilla: 73,
+      v: [[2450,1450],[2450,250],[1950,250],[750,1450],[300,1450],[300,1050],[550,850],[300,650],[300,250],[850,250],[2050,1450]],
+      puente: [[[1560,640],[1240,960]]], turbo: [{ s: .035, o: 0 }], pasta: [{ s: .55, o: -28 }] },
     { id: 'ventilador', nombre: 'Ventilador', nivel: 'Rápido', ancho: 164, r: 250, tam: [2500, 1700], color: '#7a7a3a', semilla: 83,
       v: [[700,220],[1800,220],[2280,700],[2280,1100],[1900,1480],[1550,1480],[1550,1000],[1250,700],[950,1000],[950,1480],[600,1480],[220,1100],[220,700]],
       turbo: [{ s: .05, o: 35 }], pasta: [{ s: .27, o: 30 }] },
@@ -744,7 +742,7 @@ const punto = c => { const n = nodo('span', null, 'pt'); n.style.background = CO
 /* ================= Dibujo: tinta, aguada y óxido ================= */
 const FUENTE = '"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif', ESC = 1.25, TAU = Math.PI * 2;
 const TINTA = '#231c17', PAPEL = '#dccba2', AMBAR = '#ffb845', COBRE = '#b06a3a';
-const TINTE = { placa: '#6f7f5c', fuente: '#b0893f', bus: '#5f7480', grafica: '#76636a', disco: '#94503a', ram: '#4f7a72', red: '#7d6a4e', ventilador: '#8a8048', corto: '#a06a3c', puente: '#5a7a8a' };   // pintura desconchada de cada circuito
+const TINTE = { placa: '#6f7f5c', fuente: '#b0893f', bus: '#5f7480', grafica: '#76636a', disco2: '#94503a', ram: '#4f7a72', red2: '#7d6a4e', ventilador: '#8a8048', corto: '#a06a3c', puente: '#5a7a8a' };   // pintura desconchada de cada circuito
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function camino(p) { const c = new Path2D(); p.P.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); return c; }
 const lienzoN = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -975,7 +973,7 @@ function dibujar(alfa, dt) {
     z = Math.max(w / 1450, h / 880);
     const c = y || mundo.coches.slice().sort(M.orden)[0]; if (c) { tx = c.dx + c.vx * .28; ty = c.dy + c.vy * .28; } else { tx = camX; ty = camY; }
     if (modo === 'demo' && innerWidth > 760) tx -= 170;
-    const vw = w / z / 2, vh = h / z / 2;
+    const hol = tactil && y ? .5 : 1, vw = w / z / 2 * hol, vh = h / z / 2 * hol;      // con teclas en pantalla, la cámara puede pasarse del borde para no esconder el coche debajo
     tx = vw * 2 > p.W ? p.W / 2 : Math.max(vw, Math.min(p.W - vw, tx)); ty = vh * 2 > p.H ? p.H / 2 : Math.max(vh, Math.min(p.H - vh, ty));
     const k = 1 - Math.pow(.002, dt); camX += (tx - camX) * k; camY += (ty - camY) * k;
   }
@@ -1022,34 +1020,19 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => puls.delete(e.code));
 addEventListener('blur', () => { puls.clear(); toq.clear(); });
-/* Mandos flotantes: cada mitad de la pantalla es un mando que nace donde se apoya el dedo y lo sigue si se aleja.
-   Izquierda: apoyar = gas, bajar = freno. Derecha: deslizar a los lados = girar, más cuanto más se desliza. */
-const MANDO = { freno: 20, muerta: 7, tope: 34, sigue: 42 }, zt = $('tactil'); let rescate = 0, resGiro = 0;
-zt.addEventListener('pointerdown', e => {
-  e.preventDefault(); const lado = e.clientX < innerWidth / 2 ? 'i' : 'd'; for (const [id, q] of toq) if (q.lado === lado) toq.delete(id);
-  try { zt.setPointerCapture(e.pointerId); } catch (x) {}
-  toq.set(e.pointerId, { lado, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, freno: false }); resGiro = 0;
+/* Teclas táctiles: cuatro teclas fijas que se pulsan como las de un teclado.
+   No hay huecos entre las dos de cada lado, y la tecla sigue pulsada hasta levantar el dedo, aunque se salga de ella. */
+const MARGEN = 12; let rescate = 0;      // MARGEN: píxeles que hay que pasarse para cambiar a la tecla vecina
+document.querySelectorAll('#tactil .teclas2').forEach(g => {
+  const [a, b] = g.children, vert = g.id === 'tIzq';
+  const cual = (e, act) => { const r = b.getBoundingClientRect(), d = vert ? e.clientY - r.top : e.clientX - r.left, h = act ? (act === b ? -MARGEN : MARGEN) : 0; return d > h ? b : a; };
+  g.addEventListener('pointerdown', e => { e.preventDefault(); try { g.setPointerCapture(e.pointerId); } catch (x) {} toq.set(e.pointerId, cual(e)); pintaMandos(); if (navigator.vibrate) navigator.vibrate(8); });
+  g.addEventListener('pointermove', e => { const q = toq.get(e.pointerId); if (q) toq.set(e.pointerId, cual(e, q)); });
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) g.addEventListener(t, e => { toq.delete(e.pointerId); pintaMandos(); });
+  g.addEventListener('contextmenu', e => e.preventDefault());
 });
-zt.addEventListener('pointermove', e => {
-  const q = toq.get(e.pointerId); if (!q) return; q.x = e.clientX; q.y = e.clientY;
-  if (q.lado === 'd') q.x0 = Math.max(q.x - MANDO.sigue, Math.min(q.x + MANDO.sigue, q.x0));      // la base acompaña al dedo
-  else { q.y0 = Math.max(q.y - MANDO.sigue, Math.min(q.y, q.y0)); const d = q.y - q.y0; q.freno = q.freno ? d > MANDO.freno * .6 : d > MANDO.freno; }
-});
-for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) zt.addEventListener(t, e => toq.delete(e.pointerId));
-zt.addEventListener('contextmenu', e => e.preventDefault());
-const giroDe = q => { const d = q.x - q.x0, a = Math.abs(d); return a < MANDO.muerta ? 0 : Math.sign(d) * Math.min(1, .3 + .7 * (a - MANDO.muerta) / (MANDO.tope - MANDO.muerta)); };
-function teclasTactiles() {
-  let e = 0; if (rescate > 0) { rescate--; e |= E.RESCATE; }
-  for (const q of toq.values()) if (q.lado === 'i') e |= q.freno ? E.FRENO : E.GAS;
-    else { const g = giroDe(q); if (!g) resGiro = 0; else if ((resGiro += Math.abs(g)) >= .999) { resGiro -= 1; e |= g > 0 ? E.DER : E.IZQ; } }      // giro parcial = pulsaciones muy rápidas
-  return e;
-}
-function pintaMandos() {
-  let i = null, d = null; for (const q of toq.values()) if (q.lado === 'i') i = q; else d = q;
-  const pon = (n, q, x, y, clase) => { const b = $(n); b.classList.toggle('activo', !!q); b.style.transform = q ? `translate(${q.x0}px,${q.y0}px)` : ''; b.firstElementChild.style.transform = `translate(${x}px,${y}px)`; b.dataset.e = clase; };
-  pon('mGas', i, 0, i ? Math.max(0, Math.min(MANDO.sigue, i.y - i.y0)) : 0, i ? (i.freno ? 'freno' : 'gas') : ''); const g = d ? giroDe(d) : 0;
-  pon('mGiro', d, d ? Math.max(-MANDO.sigue, Math.min(MANDO.sigue, d.x - d.x0)) : 0, 0, g > 0 ? 'der' : g < 0 ? 'izq' : '');
-}
+function teclasTactiles() { let e = 0; if (rescate > 0) { rescate--; e |= E.RESCATE; } for (const q of toq.values()) e |= +q.dataset.k; return e; }
+function pintaMandos() { const v = new Set(toq.values()); document.querySelectorAll('#tactil .tec').forEach(t => t.classList.toggle('puls', v.has(t))); }
 $('bPista').onclick = e => { rescate = 3; e.target.blur(); };
 const raizD = document.documentElement; $('pCompleta').classList.toggle('oculto', !raizD.requestFullscreen);
 $('pCompleta').onclick = () => { const q = document.fullscreenElement ? document.exitFullscreen() : raizD.requestFullscreen(); if (q && q.catch) q.catch(() => avisar('Este navegador no permite la pantalla completa.')); pausar(false); };
@@ -1063,7 +1046,7 @@ function teclas() {
 /* ================= Sonido (sintetizado; apagado al empezar) ================= */
 let au = null, sonido = false;
 function conSonido() {
-  sonido = !sonido; $('bSon').textContent = 'Sonido: ' + (sonido ? 'sí' : 'no');
+  sonido = !sonido; $('bSon').textContent = (tactil ? '♪ ' : 'Sonido: ') + (sonido ? 'sí' : 'no');
   if (sonido && !au) {
     const A = new (window.AudioContext || window.webkitAudioContext)(), o = A.createOscillator(), f = A.createBiquadFilter(), g = A.createGain(), n = A.createBufferSource(), nf = A.createBiquadFilter(), ng = A.createGain(), b = A.createBuffer(1, A.sampleRate, A.sampleRate), d = b.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -1095,7 +1078,7 @@ function tarjetas(caja, alElegir) {
   });
 }
 const marca = (caja, id) => [...caja.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
-let elegida = leer('pista', 'placa');
+let elegida = leer('pista', 'placa'); if (!M.CIRCUITOS.some(k => k.id === elegida)) elegida = 'placa';
 function refrescaEntreno() {
   marca($('ceCirc'), elegida);
   [...$('ceCirc').children].forEach(b => { const r = leer('mejor3_' + b.dataset.id, null), n = M.CIRCUITOS.find(k => k.id === b.dataset.id).nivel; b.querySelector('.niv').textContent = n + (r ? '. Tu récord: ' + seg(r.t) + (medalla(b.dataset.id, r.t) ? ' (' + medalla(b.dataset.id, r.t) + ')' : '') : ''); });
@@ -1406,23 +1389,20 @@ function pintaRes(m) {
 let hTxt = '', cTxt = ''; const tactil = matchMedia('(pointer: coarse)').matches;
 function hud() {
   const y = yo(), f = []; let c = '';
-  const r = (a, b, k) => f.push(`<div class="r ${k || ''}"><span>${a}</span><span>${b}</span></div>`), esc = s => String(s).replace(/[&<>"]/g, q => '&#' + q.charCodeAt(0) + ';');
+  const r = (a, b, k) => f.push(`<span class="d ${k || ''}"><small>${a}</small> ${b}</span>`), esc = s => String(s).replace(/[&<>"]/g, q => '&#' + q.charCodeAt(0) + ';');
   if (modo === 'entreno') {
     const n = entreno, k = n.v >= 0 ? Math.max(0, (mundo.tick - y.t0) / M.HZ) : 0;
-    f.push(`<div class="g">${k.toFixed(1).replace('.', ',')}</div>`);
-    if (n.dl != null) f.push(`<div class="${n.dl <= 0 ? 'ok' : 'mal'}">${n.dl <= 0 ? '−' : '+'}${Math.abs(n.dl).toFixed(2).replace('.', ',')} s</div>`);
-    r('Récord', seg(n.rec && n.rec.t), 'yo'); f.push('<hr>');
-    const gl = todosRec()[mundo.pista.id]; if (gl) r('Récord de ' + esc(gl.n), seg(gl.t));
-    n.metas.forEach(q => r('Medalla de ' + q[0], seg(q[1]), n.rec && n.rec.t <= q[1] ? 'ok' : ''));
-    if (n.vueltas.length) { f.push('<hr>'); n.vueltas.forEach((t, i) => r(i ? '' : 'Últimas', seg(t))); }
-    if (!tactil) f.push('<hr>'), r('G', 'guía ' + (n.guia ? 'sí' : 'no')), r('F', 'fantasma ' + (n.fant ? 'sí' : 'no'));
+    f.push(`<b class="g">${k.toFixed(1).replace('.', ',')}</b>`);
+    if (n.dl != null) f.push(`<b class="${n.dl <= 0 ? 'ok' : 'mal'}">${n.dl <= 0 ? '−' : '+'}${Math.abs(n.dl).toFixed(2).replace('.', ',')}</b>`);
+    r('Récord', seg(n.rec && n.rec.t), 'yo');
+    const sig = n.metas.slice().reverse().find(q => !n.rec || n.rec.t > q[1]); if (sig) r('Para ' + sig[0], seg(sig[1]), 'extra');      // solo la próxima medalla
     if (mundo.tick < n.hasta) { const [a, b] = n.msj.split('\n'); c = b ? `${a}<small>${b}</small>` : `<small>${a}</small>`; }
   } else if (modo === 'red') {
     const o = mundo.coches.slice().sort(M.orden), i = o.indexOf(y), v = y || o[0];
-    if (v) f.push(`<div class="g">${y ? (i + 1) + '.º de ' + o.length : 'En directo'}</div>`), r('Vuelta', Math.min(mundo.vueltas, Math.max(1, v.v + 1)) + ' / ' + mundo.vueltas);
-    if (mundo.tor) r('Torneo', mundo.tor[0] + ' / ' + mundo.tor[1]);
-    if (y) { r('Última', seg(y.ult)); r('Mejor', seg(y.mejor)); }
-    f.push('<hr>'); o.slice(0, y ? 8 : 16).forEach((k, j) => { const q = meta.get(k.id) || {}; r(`<span class="nom">${j + 1} <span class="pt" style="background:${COL[q.c || 0]}"></span>${esc(q.n)}</span>`, k.fin ? 'meta' : k.v > 0 ? 'v' + (k.v + 1) : '', k === y ? 'yo' : ''); });
+    if (v) f.push(`<b class="g">${y ? (i + 1) + '.º<small> de ' + o.length + '</small>' : 'En directo'}</b>`), r('Vuelta', Math.min(mundo.vueltas, Math.max(1, v.v + 1)) + '/' + mundo.vueltas);
+    if (y) { r('Mejor', seg(y.mejor)); if (i > 0) r('Delante', esc((meta.get(o[i - 1].id) || {}).n || ''), 'extra'); }
+    if (mundo.tor) r('Carrera', mundo.tor[0] + '/' + mundo.tor[1], 'extra');
+    if (!y) o.slice(0, 8).forEach((k, j) => { const q = meta.get(k.id) || {}; f.push(`<span class="d nom">${j + 1} <span class="pt" style="background:${COL[q.c || 0]}"></span>${esc(q.n)}</span>`); });      // clasificación, solo para quien mira
     const s = Math.ceil(-red.srv / M.HZ);
     if (red.srv > -900 && red.srv < 0) { c = `<span class="num">${s > 3 ? '' : s}</span>`; if (s !== red.cuenta && s <= 3) pitar(330, .1); red.cuenta = s; }
     else if (red.srv >= 0 && red.srv < 55) { c = '<span class="num">Ya</span>'; if (red.cuenta) pitar(660, .3); red.cuenta = 0; }
@@ -1431,7 +1411,7 @@ function hud() {
   }
   if (y && !c && !y.fin) {
     const p = mundo.pista, q = M.cerca(p, y.x, y.y, 0, p.N >> 1), d = M.mod(q.k - y.s / p.ds + p.N / 2, p.N) - p.N / 2;
-    if (!y.aire && q.d < p.medio && M.cerca(p, y.x, y.y, Math.round(y.s / p.ds), 30).d > p.medio && Math.abs(d) * p.ds > 420) c = '<small>Te has saltado un tramo: pulsa R</small>';
+    if (!y.aire && q.d < p.medio && M.cerca(p, y.x, y.y, Math.round(y.s / p.ds), 30).d > p.medio && Math.abs(d) * p.ds > 420) c = tactil ? '<small>Te has saltado un tramo: pulsa Pista</small>' : '<small>Te has saltado un tramo: pulsa R</small>';
     else { const i = M.mod(Math.round(y.s / p.ds), p.N); if (y.vx * p.T[i][0] + y.vy * p.T[i][1] < -140) c = '<small>Vas en sentido contrario</small>'; }
   }
   const h = f.join(''); if (h !== hTxt) $('hIzq').innerHTML = hTxt = h; if (c !== cTxt) $('hCen').innerHTML = cTxt = c;
@@ -1453,10 +1433,11 @@ function bucle(t) {
   }
   dibujar(resto / M.DT, dt); if (modo !== 'demo') { hud(); if (tactil) pintaMandos(); sonar(yo()); }
 }
+if (tactil) $('bSon').textContent = '♪ no';
 demo(); requestAnimationFrame(bucle);
 leeRecords(); try { $('codigo').value = sessionStorage.getItem('pi_cod') || ''; } catch (e) {}
 if (window.SOLO && limpio(location.hash).length === 5) { $('codigo').value = limpio(location.hash); conectar(); if (perfil.n) unirse(limpio(location.hash)); }
-window.__pi = { get mundo() { return mundo; }, get red() { return red; }, get modo() { return modo; } };   // para curiosear desde la consola
+window.__pi = { get mundo() { return mundo; }, get red() { return red; }, get modo() { return modo; }, pos() { const c = yo(), k = lz.width / innerWidth, z = Math.max(lz.width / 1450, lz.height / 880); return [((c.dx - camX) * z + lz.width / 2) / k, ((c.dy - camY) * z + lz.height / 2) / k]; } };   // para curiosear desde la consola
 })();
 </script>
 </body>
