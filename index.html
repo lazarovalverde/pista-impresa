@@ -130,13 +130,30 @@ html{touch-action:manipulation}
     <p id="conex" role="status"></p>
     <div id="zonaDirecta" class="dos oculto">
       <form id="fUnir"><h3>Unirse a una sala</h3><label for="codigo">Código que te da el anfitrión</label><input id="codigo" autocomplete="off" spellcheck="false" autocapitalize="characters"><button class="grande">Unirse</button></form>
-      <form id="fAbrir"><h3>Ser el anfitrión</h3><label for="nSalaD">Nombre de la sala</label><input id="nSalaD" maxlength="24" autocomplete="off" placeholder="Clase 4B"><button class="grande sec">Abrir sala y obtener código</button><p class="gr">Tu navegador hará de servidor. Hace falta internet para que los equipos se encuentren; después la partida va directa de equipo a equipo.</p></form>
+      <form id="fAbrir"><h3>Ser el anfitrión</h3><label for="nSalaD">Nombre de la sala</label><input id="nSalaD" maxlength="24" autocomplete="off" placeholder="Clase 4B"><button class="grande sec">Abrir sala y obtener código</button><button type="button" class="grande sec" id="bTorneoD">Crear un torneo</button><p class="gr">Tu navegador hará de servidor. Hace falta internet para que los equipos se encuentren; después la partida va directa de equipo a equipo.</p></form>
     </div>
     <div id="zonaSalas">
       <div id="lsalas"></div>
-      <form id="fCrear" class="fila"><label for="nSala">Sala nueva</label><input id="nSala" maxlength="24" autocomplete="off" placeholder="Nombre de la sala"><button>Crear sala</button></form>
+      <form id="fCrear" class="fila"><label for="nSala">Sala nueva</label><input id="nSala" maxlength="24" autocomplete="off" placeholder="Nombre de la sala"><button>Crear sala</button><button type="button" class="sec" id="bTorneoN">Crear un torneo</button></form>
     </div>
   </div>
+</section>
+
+<section id="torneo" class="pantalla oculto">
+  <form class="panel ancho" id="fTorneo">
+    <button type="button" class="volver" id="tVolver">Volver</button>
+    <h2>Crear un torneo</h2>
+    <p>Pulsa los circuitos en el orden en que se correrán. Los puntos se suman de una carrera a otra.</p>
+    <div class="fila"><button type="button" class="sec" id="tTodos">Todos</button><button type="button" class="sec" id="tAzar">Cuatro al azar</button><button type="button" class="sec" id="tNada">Quitar todos</button><span id="tCuantos" class="gr" role="status"></span></div>
+    <div class="circuitos mini" id="ctCirc"></div>
+    <div class="fila">
+      <label for="tNombre">Nombre</label><input id="tNombre" maxlength="24" autocomplete="off" placeholder="Copa 4B">
+      <label for="tVueltas">Vueltas por carrera</label><input type="number" id="tVueltas" min="1" max="30">
+      <label for="tBots">Bots</label><input type="number" id="tBots" min="0" max="15">
+      <label class="check"><input type="checkbox" id="tChoques"> Choques entre coches</label>
+    </div>
+    <button class="grande" id="tAbrir"></button>
+  </form>
 </section>
 
 <section id="sala" class="pantalla oculto">
@@ -223,7 +240,7 @@ html{touch-action:manipulation}
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const FISICA = 3;     // súbelo si cambias la conducción o un trazado: los récords viejos dejan de valer
+  const FISICA = 4;     // súbelo si cambias la conducción o un trazado: los récords viejos dejan de valer
   const HZ = 60, DT = 1 / HZ, PASO = 10;            // PASO: píxeles entre muestras del trazado
   const E = { IZQ: 1, DER: 2, GAS: 4, FRENO: 8, RESCATE: 16 };
 
@@ -248,38 +265,40 @@ html{touch-action:manipulation}
 
   /* ---- Circuitos: vértices de una pista de cobre; las esquinas se redondean solas.
      La salida está en el primer tramo. s = posición 0..1 en la vuelta, o = desplazamiento lateral ---- */
+  /* Turbos: van al principio de una recta larga, para que quede casi un segundo antes de tener que frenar.
+     Si no hay una recta así (Placa Base), mejor no ponerlos. */
   const CIRCUITOS = [
     { id: 'placa', nombre: 'Placa Base', nivel: 'Fácil', ancho: 156, r: 190, tam: [2400, 1500], color: '#0f6b4c', semilla: 11,
       v: [[300,300],[1000,300],[1250,550],[1600,550],[1850,300],[2100,300],[2100,900],[1800,1200],[1300,1200],[1050,950],[750,950],[500,1200],[300,1000]],
-      turbo: [{ s: .37, o: 0 }], pasta: [{ s: .73, o: 34 }] },
+      turbo: [], pasta: [{ s: .73, o: 34 }] },
     { id: 'fuente', nombre: 'Fuente de Alimentación', nivel: 'Rápido', ancho: 170, r: 240, tam: [2850, 1600], color: '#8a5a12', semilla: 23,
       v: [[600,200],[1500,200],[1700,400],[2100,400],[2300,200],[2600,500],[2600,1100],[2300,1400],[1700,1400],[1400,1100],[1000,1100],[700,1400],[300,1000],[300,500]],
-      turbo: [{ s: .29, o: -30 }, { s: .8, o: 0 }], pasta: [{ s: .5, o: 40 }] },
+      turbo: [{ s: 0.942, o: 0 }], pasta: [{ s: .5, o: 40 }] },
     { id: 'bus', nombre: 'Bus de Datos', nivel: 'Medio', ancho: 146, r: 175, tam: [2600, 1600], color: '#1f4fa3', semilla: 37,
       v: [[2350,1350],[250,1350],[250,250],[600,250],[600,1000],[950,1000],[950,250],[1300,250],[1300,1000],[1650,1000],[1650,250],[2350,250]],
-      turbo: [{ s: .06, o: 0 }], pasta: [{ s: .43, o: -30 }, { s: .69, o: 30 }] },
+      turbo: [{ s: 0.887, o: 0 }], pasta: [{ s: .43, o: -30 }, { s: .69, o: 30 }] },
     { id: 'grafica', nombre: 'Tarjeta Gráfica', nivel: 'Difícil', ancho: 136, r: 150, tam: [2700, 1700], color: '#6b3a9c', semilla: 41,
       v: [[250,250],[1100,250],[1100,600],[700,600],[700,950],[1500,950],[1500,250],[2450,250],[2450,700],[1950,700],[1950,1050],[2450,1050],[2450,1450],[1200,1450],[1000,1250],[250,1250]],
-      turbo: [{ s: .735, o: 0 }], pasta: [{ s: .29, o: 28 }, { s: .93, o: -28 }] },
+      turbo: [{ s: 0.623, o: 0 }], pasta: [{ s: .29, o: 28 }, { s: .93, o: -28 }] },
     { id: 'disco2', nombre: 'Disco Duro', nivel: 'Medio, con puente', ancho: 150, r: 210, tam: [2400, 1890], color: '#a3324a', semilla: 59,
       v: [[250,250],[2150,250],[2150,1200],[900,1200],[900,620],[1550,620],[1550,1640],[250,1640]],
-      puente: [[[1550,970],[1550,1425]]], turbo: [{ s: .04, o: 34 }], pasta: [{ s: .33, o: 25 }] },
+      puente: [[[1550,970],[1550,1425]]], turbo: [{ s: 0.224, o: 0 }, { s: 0.746, o: 0 }], pasta: [{ s: .33, o: 25 }] },
     { id: 'ram', nombre: 'Memoria RAM', nivel: 'Medio', ancho: 150, r: 190, tam: [3000, 1300], color: '#2f6f6a', semilla: 67,
       v: [[250,250],[2750,250],[2750,1050],[2350,1050],[2350,620],[1950,620],[1950,1050],[1150,1050],[1150,620],[750,620],[750,1050],[250,1050]],
-      turbo: [{ s: .06, o: -30 }, { s: .585, o: 30 }], pasta: [{ s: .35, o: 0 }] },
+      turbo: [{ s: 0.838, o: 0 }], pasta: [{ s: .35, o: 0 }] },
     { id: 'red2', nombre: 'Tarjeta de Red', nivel: 'Difícil, con puente', ancho: 140, r: 170, tam: [2700, 1700], color: '#4d6b8a', semilla: 73,
       v: [[2450,1450],[2450,250],[1950,250],[750,1450],[300,1450],[300,1050],[550,850],[300,650],[300,250],[850,250],[2050,1450]],
-      puente: [[[1560,640],[1240,960]]], turbo: [{ s: .035, o: 0 }], pasta: [{ s: .55, o: -28 }] },
+      puente: [[[1560,640],[1240,960]]], turbo: [{ s: 0.660, o: 0 }], pasta: [{ s: .55, o: -28 }] },
     { id: 'ventilador', nombre: 'Ventilador', nivel: 'Rápido', ancho: 164, r: 250, tam: [2500, 1700], color: '#7a7a3a', semilla: 83,
       v: [[700,220],[1800,220],[2280,700],[2280,1100],[1900,1480],[1550,1480],[1550,1000],[1250,700],[950,1000],[950,1480],[600,1480],[220,1100],[220,700]],
-      turbo: [{ s: .05, o: 35 }], pasta: [{ s: .27, o: 30 }] },
+      turbo: [{ s: 0.930, o: 0 }], pasta: [{ s: .27, o: 30 }] },
     /* salto: punto donde acaba la rampa. puente: puntos donde empieza y termina el tramo elevado (siempre en recta) */
     { id: 'corto', nombre: 'Cortocircuito', nivel: 'Medio, con salto', ancho: 150, r: 185, tam: [2700, 1700], color: '#8a4a2a', semilla: 97,
       v: [[2150,250],[1350,250],[1350,1450],[900,1450],[650,1200],[250,1200],[250,850],[2450,850],[2450,550]],
-      salto: [[1200,850]], turbo: [{ s: .3, o: 0 }], pasta: [{ s: .52, o: 30 }] },
+      salto: [[1200,850]], turbo: [{ s: 0.090, o: 0 }], pasta: [{ s: .52, o: 30 }] },
     { id: 'puente', nombre: 'Puente en H', nivel: 'Difícil, con puente y salto', ancho: 146, r: 160, tam: [3250, 1700], color: '#3f5f7a', semilla: 103,
       v: [[3000,250],[300,250],[300,1000],[1130,1000],[1130,620],[730,620],[730,1450],[2200,1450],[2200,600],[1560,600],[1560,1000],[3000,1000]],
-      puente: [[[730,790],[730,1250]]], salto: [[2060,1000]], turbo: [{ s: .06, o: 0 }], pasta: [{ s: .55, o: -30 }] }
+      puente: [[[730,790],[730,1250]]], salto: [[2060,1000]], turbo: [{ s: 0.390, o: 0 }, { s: 0.874, o: 0 }], pasta: [{ s: .55, o: -30 }] }
   ];
   const RAMPA = 90, H_RAMPA = 24, SUBIDA = 125, H_PUENTE = 34, GRAVEDAD = 300;   // saltos y puentes
 
@@ -396,8 +415,8 @@ html{touch-action:manipulation}
     let roce = F.roce, ag = 1;
     if (c.fuera) { roce = F.fueraRoce; ag = F.fueraAgarre; }
     for (const m of p.pastas) if (Math.hypot(m.x - c.x, m.y - c.y) < m.r) ag = F.pastaAgarre;
-    c.turbo = 0;
-    for (const t of p.turbos) { const dx = c.x - t.x, dy = c.y - t.y, cs = Math.cos(t.a), sn = Math.sin(t.a);
+    c.turbo = 0;                                   // en la parrilla (s < 0) no actúan: nadie sale con ventaja
+    if (c.s > 0) for (const t of p.turbos) { const dx = c.x - t.x, dy = c.y - t.y, cs = Math.cos(t.a), sn = Math.sin(t.a);
       if (Math.abs(dx * cs + dy * sn) < 46 && Math.abs(-dx * sn + dy * cs) < 28) { c.vx += cs * F.turbo * DT; c.vy += sn * F.turbo * DT; c.turbo = 1; } }
     // Motor, frenos y dirección
     let cs = Math.cos(c.a), sn = Math.sin(c.a);
@@ -617,6 +636,7 @@ function recibir(c, m) {
     case 'crear': {
       if (salas.size >= (op.maxSalas || MAX_SALAS)) return enviar(c, { t: 'error', x: 'Hay demasiadas salas abiertas. Entra en una de ellas.' });
       const n = { id: sigSala++, nombre: texto(m.n, 24, 'Sala de ' + c.nombre), jefe: c.id, pista: 'placa', vueltas: 5, choques: true, bots: 0, fase: 'sala', gente: [], m: null, modo: 'suelta', sel: [], torneo: null, pb: {}, previo: new Map() };
+      if (m.tor && typeof m.tor === 'object') ajustar(n, Object.assign({}, m.tor, { modo: 'torneo' }));      // sala que nace ya como torneo
       if (directo && m.previo) heredar(n, m.previo);
       salas.set(n.id, n); return entrar(c, n);
     }
@@ -957,6 +977,10 @@ const yo = () => mundo && mundo.coches.find(c => c.id === yoId);
 const previo = c => { c.px = c.x; c.py = c.y; c.pa = c.a; };
 const dif = (a, b) => { let d = (a - b) % 6.283185307; if (d > Math.PI) d -= 6.283185307; if (d < -Math.PI) d += 6.283185307; return d; };
 
+/* Aumento de la cámara. En un móvil tumbado se usa el mismo que de pie: si no, el coche se ve diminuto. */
+const ADELANTO = .25;     // en móvil: cuánto se adelanta la cámara al coche, en parte del lado corto de la pantalla
+const movil = (w, h) => Math.min(w, h) / (lz.width / innerWidth) <= 600;
+function aumento(w, h) { return tactil && w > h && movil(w, h) ? Math.max(h / 1450, w / 880) : Math.max(w / 1450, h / 880); }
 function dibujar(alfa, dt) {
   const dpr = Math.min(devicePixelRatio || 1, 1.5), w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
   if (lz.width !== w || lz.height !== h) { lz.width = w; lz.height = h; }
@@ -970,8 +994,8 @@ function dibujar(alfa, dt) {
   let z, tx, ty; const todo = modo === 'red' && !y;
   if (todo) { z = Math.min(w / p.W, h / p.H); tx = p.W / 2; ty = p.H / 2; camX = tx; camY = ty; }
   else {
-    z = Math.max(w / 1450, h / 880);
-    const c = y || mundo.coches.slice().sort(M.orden)[0]; if (c) { tx = c.dx + c.vx * .28; ty = c.dy + c.vy * .28; } else { tx = camX; ty = camY; }
+    z = aumento(w, h); const cerca = tactil && y && w > h && movil(w, h);
+    const c = y || mundo.coches.slice().sort(M.orden)[0]; if (c) { const q = cerca ? Math.min(.28, ADELANTO * Math.min(w, h) / z / (Math.hypot(c.vx, c.vy) || 1)) : .28; tx = c.dx + c.vx * q; ty = c.dy + c.vy * q; } else { tx = camX; ty = camY; }
     if (modo === 'demo' && innerWidth > 760) tx -= 170;
     const hol = tactil && y ? .5 : 1, vw = w / z / 2 * hol, vh = h / z / 2 * hol;      // con teclas en pantalla, la cámara puede pasarse del borde para no esconder el coche debajo
     tx = vw * 2 > p.W ? p.W / 2 : Math.max(vw, Math.min(p.W - vw, tx)); ty = vh * 2 > p.H ? p.H / 2 : Math.max(vh, Math.min(p.H - vh, ty));
@@ -1059,7 +1083,7 @@ function sonar(c) { if (!au || !sonido) return; const v = c ? Math.hypot(c.vx, c
 function pitar(f, d) { if (!au || !sonido) return; const o = au.A.createOscillator(), g = au.A.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.value = .05; o.connect(g).connect(au.A.destination); o.start(); g.gain.setTargetAtTime(0, au.A.currentTime + d, .03); o.stop(au.A.currentTime + d + .2); }
 
 /* ================= Pantallas ================= */
-const PANT = ['menu', 'entreno', 'salas', 'sala', 'hud', 'pausa', 'records', 'relevo'];
+const PANT = ['menu', 'entreno', 'salas', 'sala', 'hud', 'pausa', 'records', 'relevo', 'torneo'];
 function ver(...q) { PANT.forEach(p => $(p).classList.toggle('oculto', !q.includes(p))); puls.clear(); toq.clear(); }
 let tAviso; function avisar(t) { $('aviso').textContent = t; $('aviso').classList.remove('oculto'); clearTimeout(tAviso); tAviso = setTimeout(() => $('aviso').classList.add('oculto'), 4500); }
 function pausar(v) { $('pausa').classList.toggle('oculto', !v); puls.clear(); toq.clear(); $('pAcabar').classList.toggle('oculto', !(modo === 'red' && red && red.sala && red.sala.jefe === red.id)); $('pReset').classList.toggle('oculto', modo !== 'entreno'); $('pSalir').textContent = modo === 'red' ? (red && red.anfitrion ? 'Cerrar la sala para todos' : 'Salir de la sala') : 'Elegir otro circuito'; if (v) $('pSeguir').focus(); else document.activeElement.blur(); }
@@ -1081,17 +1105,36 @@ const marca = (caja, id) => [...caja.children].forEach(b => b.setAttribute('aria
 let elegida = leer('pista', 'placa'); if (!M.CIRCUITOS.some(k => k.id === elegida)) elegida = 'placa';
 function refrescaEntreno() {
   marca($('ceCirc'), elegida);
-  [...$('ceCirc').children].forEach(b => { const r = leer('mejor3_' + b.dataset.id, null), n = M.CIRCUITOS.find(k => k.id === b.dataset.id).nivel; b.querySelector('.niv').textContent = n + (r ? '. Tu récord: ' + seg(r.t) + (medalla(b.dataset.id, r.t) ? ' (' + medalla(b.dataset.id, r.t) + ')' : '') : ''); });
+  [...$('ceCirc').children].forEach(b => { const r = leer('mejor4_' + b.dataset.id, null), n = M.CIRCUITOS.find(k => k.id === b.dataset.id).nivel; b.querySelector('.niv').textContent = n + (r ? '. Tu récord: ' + seg(r.t) + (medalla(b.dataset.id, r.t) ? ' (' + medalla(b.dataset.id, r.t) + ')' : '') : ''); });
 }
 tarjetas($('ceCirc'), id => { elegida = id; guardar('pista', id); refrescaEntreno(); });
 tarjetas($('cmCirc'), id => { const s = red && red.sala; if (!s) return; if (s.modo !== 'torneo') return enviar({ t: 'ajustes', pista: id }); enviar({ t: 'ajustes', sel: s.sel.includes(id) ? s.sel.filter(k => k !== id) : s.sel.concat(id) }); });
 $('mSuelta').onclick = () => enviar({ t: 'ajustes', modo: 'suelta' }); $('mTorneo').onclick = () => enviar({ t: 'ajustes', modo: 'torneo' }); $('bCancelar').onclick = () => enviar({ t: 'cancelar' });
+/* Crear un torneo antes de abrir la sala: circuitos en orden, vueltas y bots */
+const TOR = Object.assign({ sel: [], vueltas: 3, bots: 0, choques: true, n: '' }, leer('torneo', {})); TOR.sel = (Array.isArray(TOR.sel) ? TOR.sel : []).filter(id => M.CIRCUITOS.some(k => k.id === id));
+tarjetas($('ctCirc'), id => { TOR.sel = TOR.sel.includes(id) ? TOR.sel.filter(k => k !== id) : TOR.sel.concat(id); pintaTorneo(); });
+[...$('ctCirc').children].forEach(b => b.append(nodo('span', null, 'orden')));
+function pintaTorneo() {
+  [...$('ctCirc').children].forEach(b => { const i = TOR.sel.indexOf(b.dataset.id), n = b.querySelector('.orden'); b.setAttribute('aria-pressed', i >= 0); n.textContent = i >= 0 ? i + 1 : ''; n.classList.toggle('oculto', i < 0); });
+  const n = TOR.sel.length; $('tCuantos').textContent = n < 2 ? 'Elige al menos dos circuitos.' : n + ' carreras.'; $('tAbrir').disabled = n < 2; $('tAbrir').textContent = window.SOLO ? 'Abrir el torneo y obtener código' : 'Crear el torneo';
+}
+function verTorneo() { $('tNombre').value = TOR.n; $('tVueltas').value = TOR.vueltas; $('tBots').value = TOR.bots; $('tChoques').checked = TOR.choques; pintaTorneo(); ver('torneo'); $('torneo').scrollTop = 0; }
+const barajar = l => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; }, todosCirc = () => M.CIRCUITOS.map(k => k.id);
+$('bTorneoD').onclick = () => { if ($('nSalaD').value.trim()) TOR.n = $('nSalaD').value.trim(); verTorneo(); }; $('bTorneoN').onclick = () => { if ($('nSala').value.trim()) TOR.n = $('nSala').value.trim(); verTorneo(); };
+$('tTodos').onclick = () => { TOR.sel = todosCirc(); pintaTorneo(); }; $('tAzar').onclick = () => { TOR.sel = barajar(todosCirc()).slice(0, 4); pintaTorneo(); }; $('tNada').onclick = () => { TOR.sel = []; pintaTorneo(); };
+$('tVolver').onclick = () => ver('salas');
+$('fTorneo').onsubmit = e => {
+  e.preventDefault(); if (TOR.sel.length < 2) return; const num = (i, a, b, d) => { const v = Math.round(+$(i).value); return $(i).value && v >= a && v <= b ? v : d; };
+  TOR.n = $('tNombre').value.trim(); TOR.vueltas = num('tVueltas', 1, 30, 3); TOR.bots = num('tBots', 0, 15, 0); TOR.choques = $('tChoques').checked; guardar('torneo', TOR);
+  const tor = { sel: TOR.sel, vueltas: TOR.vueltas, bots: TOR.bots, choques: TOR.choques }, n = TOR.n || 'Torneo';
+  if (window.SOLO) { ver('salas'); abrirSala(n, 0, null, tor); } else enviar({ t: 'crear', n, tor });
+};
 document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => { if (red && red.directo) cerrarDirecto(); if (red) { red.adrede = true; red.ws.close(); red = null; } ver(b.dataset.ir); });
 $('bEntreno').onclick = () => { refrescaEntreno(); ver('entreno'); };
 $('bRodar').onclick = () => rodar(elegida);
 $('bMulti').onclick = conectar; $('bSon').onclick = e => { conSonido(); e.target.blur(); }; $('bPausa').onclick = () => pausar(true); $('pSeguir').onclick = () => pausar(false);
 $('pSalir').onclick = () => { if (modo === 'red') dejarSala(); else { demo(); refrescaEntreno(); ver('entreno'); } };
-$('pReset').onclick = () => { guardar('mejor3_' + mundo.pista.id, null); entreno.rec = null; entreno.vueltas = []; yo().mejor = 0; pausar(false); };
+$('pReset').onclick = () => { guardar('mejor4_' + mundo.pista.id, null); entreno.rec = null; entreno.vueltas = []; yo().mejor = 0; pausar(false); };
 $('pAcabar').onclick = () => { enviar({ t: 'acabar' }); pausar(false); };
 
 /* ================= Demostración de fondo ================= */
@@ -1110,7 +1153,7 @@ function rodar(id) {
   for (let i = 0; i < nb; i++) { const c = M.nuevoCoche(-1 - i); c.v = -1; cs.push(c); meta.set(c.id, { c: (perfil.c + 1 + i) % 8 }); }
   cs.push(y); M.parrilla(p, cs); M.colocar(p, y, nb ? y.s : -330, 0); y.v = -1;           // la primera vuelta ya es lanzada
   yoId = 1; mundo = { pista: p, coches: cs, tick: 0, choques: true }; modo = 'entreno';
-  entreno = { guia: $('oGuia').checked, fant: $('oFant').checked, rec: leer('mejor3_' + id, null), g: [], vueltas: [], v: -1, msj: 'Primera vuelta al cruzar la meta', hasta: 150, dl: null, metas: metas(id) };
+  entreno = { guia: $('oGuia').checked, fant: $('oFant').checked, rec: leer('mejor4_' + id, null), g: [], vueltas: [], v: -1, msj: 'Primera vuelta al cruzar la meta', hasta: 150, dl: null, metas: metas(id) };
   escena(p); ver('hud'); document.activeElement.blur();
 }
 // El fantasma se guarda cada 4 pasos como [x, y, ángulo*100, avance en la vuelta]
@@ -1119,7 +1162,7 @@ function trasPaso(y) {
   if (y.v !== n.v) {
     if (n.v >= 0) {
       const t = y.ult, ant = n.rec && n.rec.t; n.vueltas.unshift(t); n.vueltas.length = Math.min(5, n.vueltas.length);
-      if (!ant || t < ant) { n.rec = { t, g: n.g }; guardar('mejor3_' + p.id, n.rec); const md = medalla(p.id, t); n.msj = `${seg(t)}\nRécord` + (md ? ', medalla de ' + md : ''); }
+      if (!ant || t < ant) { n.rec = { t, g: n.g }; guardar('mejor4_' + p.id, n.rec); const md = medalla(p.id, t); n.msj = `${seg(t)}\nRécord` + (md ? ', medalla de ' + md : ''); }
       else n.msj = `${seg(t)}\n+${seg(t - ant)} sobre tu récord`;
       n.hasta = m.tick + 150;
     }
@@ -1190,7 +1233,7 @@ $('bRecords').onclick = () => { $('zonaGh').classList.toggle('oculto', !window.S
 /* ================= Red directa entre navegadores (WebRTC) =================
    El anfitrión ejecuta el servidor en un hilo propio (hilo.js) y los demás se conectan a su navegador.
    PeerServer solo presenta a los equipos. Para usar uno propio: window.PI_PEER = { host, port, path, secure } */
-const PREF = 'pista-impresa-v3-', LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', MAX_INVITADOS = 24;
+const PREF = 'pista-impresa-v4-', LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', MAX_INVITADOS = 24;
 const opPeer = () => Object.assign({ debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] } }, window.PI_PEER || {});
 const limpio = t => t.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
 function estadoDirecto(t, ocupado) { $('conex').textContent = t; $('zonaDirecta').classList.toggle('oculto', !!ocupado); }
@@ -1215,14 +1258,14 @@ function fallo(r, e) {
     : t === 'browser-incompatible' ? 'Este navegador no admite conexiones directas (WebRTC).'
     : 'No se ha podido contactar con el servicio que une a los equipos. Comprueba que hay internet y que el filtro del centro no lo bloquea.');
 }
-function abrirSala(nombre, intento, rl) {
+function abrirSala(nombre, intento, rl, tor) {
   if (!rl) estadoDirecto('Abriendo la sala…', true);
   const cod = rl ? rl.cod : Array.from(crypto.getRandomValues(new Uint32Array(5)), v => LETRAS[v % LETRAS.length]).join('');
-  const r = red = { directo: true, anfitrion: true, codigo: cod, nombre, urls: [], con: new Map(), id: 0, sala: null, probando: !!rl, previo: rl && rl.s }; let num = 0;
+  const r = red = { directo: true, anfitrion: true, codigo: cod, nombre, urls: [], con: new Map(), id: 0, sala: null, probando: !!rl, previo: rl && rl.s, tor }; let num = 0;
   const p = r.peer = new Peer(PREF + cod, opPeer());
   r.plazo = setTimeout(() => { if (!r.dentro) rl ? sueltaPrueba(r) : fallo(r, {}); }, 15000);
   p.on('error', e => { if (rl && !r.dentro) return sueltaPrueba(r);      // el código aún figura ocupado: se busca la sala y se reintenta
-    if (e.type === 'unavailable-id' && r === red && (intento || 0) < 4) { cerrarDirecto(); abrirSala(nombre, (intento || 0) + 1); } else fallo(r, e); });
+    if (e.type === 'unavailable-id' && r === red && (intento || 0) < 4) { cerrarDirecto(); abrirSala(nombre, (intento || 0) + 1, null, tor); } else fallo(r, e); });
   p.on('open', () => {
     if (r !== red || r.hilo) return; r.dentro = true; r.probando = false; finRelevo(); try { sessionStorage.setItem('pi_cod', cod); } catch (e) {}
     const h = r.hilo = hiloServidor();
@@ -1312,7 +1355,7 @@ function recibir(m) {
   else if (m.t === 'cierre') cerrarDirecto('El anfitrión ha cerrado la sala.');
   else if (m.t === 'error') { if (r.directo && m.salas) return cerrarDirecto(m.x); avisar(m.x); if (m.salas) { r.sala = null; demo(); ver('salas'); } }
   else if (m.t === 'salas' && r.directo) {              // aquí solo hay una sala: se entra directamente
-    if (r.pedida) return; if (r.anfitrion) { r.pedida = true; enviar({ t: 'crear', n: r.nombre, previo: r.previo || undefined }); } else if (m.l.length) { r.pedida = true; enviar({ t: 'entrar', id: m.l[0].id }); }
+    if (r.pedida) return; if (r.anfitrion) { r.pedida = true; enviar({ t: 'crear', n: r.nombre, previo: r.previo || undefined, tor: r.tor }); } else if (m.l.length) { r.pedida = true; enviar({ t: 'entrar', id: m.l[0].id }); }
   }
   else if (m.t === 'salas') { r.sala = null; pintaSalas(m.l); }
   else if (m.t === 'sala') { const nueva = !r.sala || r.sala.id !== m.id; r.sala = m; if (nueva) { $('res').replaceChildren(); if (m.fase === 'sala') ver('sala'); } pintaSala(m); }
@@ -1437,7 +1480,7 @@ if (tactil) $('bSon').textContent = '♪ no';
 demo(); requestAnimationFrame(bucle);
 leeRecords(); try { $('codigo').value = sessionStorage.getItem('pi_cod') || ''; } catch (e) {}
 if (window.SOLO && limpio(location.hash).length === 5) { $('codigo').value = limpio(location.hash); conectar(); if (perfil.n) unirse(limpio(location.hash)); }
-window.__pi = { get mundo() { return mundo; }, get red() { return red; }, get modo() { return modo; }, pos() { const c = yo(), k = lz.width / innerWidth, z = Math.max(lz.width / 1450, lz.height / 880); return [((c.dx - camX) * z + lz.width / 2) / k, ((c.dy - camY) * z + lz.height / 2) / k]; } };   // para curiosear desde la consola
+window.__pi = { get mundo() { return mundo; }, get red() { return red; }, get modo() { return modo; }, pos() { const c = yo(), k = lz.width / innerWidth, z = aumento(lz.width, lz.height); return [((c.dx - camX) * z + lz.width / 2) / k, ((c.dy - camY) * z + lz.height / 2) / k]; } };   // para curiosear desde la consola
 })();
 </script>
 </body>
